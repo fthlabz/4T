@@ -15,7 +15,9 @@ app.use(express.json({ limit: "1mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 function validReference(value) {
-  return typeof value === "string" && /^\d{1,3}:\d{1,3}$/.test(value);
+  if (typeof value !== "string" || !/^\d{1,3}:\d{1,3}$/.test(value)) return false;
+  const [surah, ayah] = value.split(":").map(Number);
+  return surah >= 1 && surah <= 114 && ayah >= 1 && ayah <= 286;
 }
 
 function archivePath(reference) {
