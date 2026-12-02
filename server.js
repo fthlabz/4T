@@ -313,8 +313,7 @@ Yalnızca JSON döndür:
   "belagat": "",
   "ontolojik_ahlaki_hukuki": "",
   "isari_tasavvufi": "",
-  "semantik_karsitlik": {"tibak":"","mukabele":"","mesani":""},
-  "odak_kelime": {"kelime":"","lehce":"","kok":"","islam_oncesi_kullanim":"","mastar":"","gramer":""}
+  "semantik_karsitlik": {"tibak":"","mukabele":"","mesani":""}
  },
  "sources": [],
  "uncertainties": []
