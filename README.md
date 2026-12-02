@@ -6,7 +6,7 @@ A mobile-first Qur'an research workspace. This repository is separate from the o
 - Responsive, dark, iPhone-first home screen.
 - KFGQPC Hafs Smart v8 Arabic source, pinned to a fixed upstream commit.
 - Hafs Smart font is used to render the source's original font-encoded `aya_text`.
-- Search and surah browsing display source Arabic verse-by-verse, with a separate Türkiye Diyanet Vakfı meal line when the meal provider is available.
+- Search and surah browsing display source Arabic verse-by-verse, with a separate, exact-ayah Diyanet İşleri Başkanlığı Meali retrieved from the official Diyanet Quran portal.
 - Each verse has its own “Detaylı” control; research is generated on first request as bullet points, then read from its immutable GitHub JSON archive.
 - The home screen does not expose a random-verse feature.
 - Express API keeps all credentials on the server.
@@ -17,7 +17,7 @@ A mobile-first Qur'an research workspace. This repository is separate from the o
 - `GET /api/health` — service status.
 - `GET /api/source/2:255` — source text from KFGQPC.
 - `GET /api/source/surah/2` — complete surah, verse by verse.
-- `GET /api/translation/2:255` and `/api/translation/surah/2` — Türkiye Diyanet Vakfı meal data via the documented KuranApp data service.
+- `GET /api/translation/2:255` and `/api/translation/surah/2` — exact-ayah Diyanet İşleri Başkanlığı Meali from the official Diyanet portal.
 - `GET /api/ayah/2:255` — archived analysis.
 - `POST /api/analyze` — return archived analysis first; if absent, generate and archive only when the AI provider is configured.
 
@@ -35,9 +35,11 @@ Connect this repository as a Node Web Service. Build command: `npm install`; sta
 - `GITHUB_OWNER=fthlabz`
 - `GITHUB_REPO=4T`
 - `GITHUB_BRANCH=main`
-- `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`: leave blank until the exact analysis provider/model is approved.
+- `AI_BASE_URL=https://api.openai.com/v1`
+- `AI_MODEL=gpt-6-luna`
+- `AI_API_KEY`: OpenAI API key stored only in Render Environment.
 - `AI_MAX_TOKENS`: server-side hard cap, maximum 3,500.
 
-Never place credentials in frontend code or commit real secrets. AI is not enabled until provider configuration is supplied. The Arabic source text is never generated, rewritten, or corrected by AI.
+Never place credentials in frontend code or commit real secrets. The configured analysis model is GPT-6 Luna. The API request uses reasoning effort `low`, JSON response mode, and a 3,500-token completion cap. The Arabic source text and displayed Diyanet meal are never generated, rewritten, or corrected by AI.
 
-See [SOURCES.md](SOURCES.md) for source provenance and integrity rules. The meal endpoint is a third-party data service, not an official Diyanet API; verify its returned text against the Türkiye Diyanet Vakfı publication before treating it as canonical.
+See [SOURCES.md](SOURCES.md) for source provenance and integrity rules. The Turkish meal is retrieved from the official Diyanet portal and isolated by ayah number; it is never substituted with adjacent verses or AI-generated text.
