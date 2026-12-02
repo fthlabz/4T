@@ -14,7 +14,7 @@
     body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 36%,rgba(110,87,48,.12),transparent 48%),linear-gradient(145deg,#151513,#0c0c0b 72%)}
     body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:repeating-linear-gradient(45deg,transparent 0 17px,rgba(198,169,107,.09) 18px,transparent 19px 36px),repeating-linear-gradient(-45deg,transparent 0 17px,rgba(198,169,107,.06) 18px,transparent 19px 36px);mask-image:linear-gradient(to bottom,black,transparent 88%)}
     main{position:relative;min-height:100svh;max-width:720px;margin:auto;padding:calc(env(safe-area-inset-top) + 30px) 26px calc(env(safe-area-inset-bottom) + 34px);display:flex;flex-direction:column;align-items:center}
-    .mark{margin-top:clamp(62px,17svh,150px);font-family:"Geeza Pro","Noto Naskh Arabic","Times New Roman",serif;font-size:clamp(112px,29vw,166px);line-height:1.08;font-weight:400;color:var(--gold);text-shadow:0 5px 36px rgba(198,169,107,.14)}
+    @font-face{font-family:"hafssmart8";src:url("https://cdn.jsdelivr.net/gh/ibnhazm/KFGQPC@25f2f8886d6ad0b47190f252d9d7fb1e296f3231/hafs-smart/font/hafssmart.8.woff2") format("woff2");font-display:swap}\n    .mark{margin-top:clamp(62px,17svh,150px);font-family:"hafssmart8","Geeza Pro","Noto Naskh Arabic","Times New Roman",serif;font-size:clamp(112px,29vw,166px);line-height:1.08;font-weight:400;color:var(--gold);text-shadow:0 5px 36px rgba(198,169,107,.14)}
     .name{margin-top:14px;font-size:13px;letter-spacing:.22em;color:#e5dcc9;text-align:center}
     .terms{margin-top:13px;color:var(--muted);font-size:11px;letter-spacing:.09em;text-align:center;line-height:2}
     .rule{width:46px;height:1px;background:var(--gold);opacity:.6;margin:35px 0 29px}
@@ -28,7 +28,7 @@
     #message{min-height:24px;margin-top:18px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
     .result{width:100%;max-width:560px;margin-top:24px;display:none;border-top:1px solid var(--line);padding-top:22px}
     .result h2{font-size:16px;font-weight:500;color:var(--gold)}
-    .result pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#c9c1b3;font:12px/1.7 ui-monospace,monospace}
+    .result .ayah{font-family:"hafssmart8","Geeza Pro","Noto Naskh Arabic",serif;font-size:clamp(27px,7vw,38px);line-height:2.15;text-align:right;direction:rtl;color:var(--paper);margin:24px 0}\n    .result .translation{font-size:15px;line-height:1.9;color:#d0c8ba}\n    .result .meta{font-size:11px;color:var(--muted);letter-spacing:.04em}\n    .result .section-title{font-size:12px;letter-spacing:.12em;color:var(--gold);margin-top:28px}\n    .result pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#c9c1b3;font:12px/1.7 ui-monospace,monospace}
     .arabic-verse{font-family:"HafsSmart",serif;font-size:clamp(30px,8vw,42px);line-height:2.1;text-align:right;color:var(--paper);direction:rtl;margin:22px 0}
     .source-note{color:var(--muted);font-size:11px;line-height:1.7;text-align:left}
     @media(max-height:700px){.mark{margin-top:45px}.search{padding-top:50px}}
@@ -56,31 +56,41 @@
   </main>
   <script>
     const form=document.getElementById("search"),field=document.getElementById("reference"),message=document.getElementById("message"),result=document.getElementById("result");
+    const heading=document.getElementById("heading"),content=document.getElementById("content");
+    async function requestJSON(url){const response=await fetch(url);const data=await response.json();if(!response.ok)throw new Error(data.error||"İstek tamamlanamadı.");return data;}
+    function renderAyah(data, archived){
+      heading.textContent=data.reference;
+      content.replaceChildren();
+      const arabic=document.createElement("div");arabic.className="ayah";arabic.lang="ar";arabic.dir="rtl";arabic.textContent=data.arabic;content.append(arabic);
+      const meta=document.createElement("div");meta.className="meta";meta.textContent="KAYNAK: "+data.source+" · Sure "+data.surah+" / Ayet "+data.ayah;content.append(meta);
+      if(archived){
+        const title=document.createElement("div");title.className="section-title";title.textContent="ARŞİVLENMİŞ ARAŞTIRMA";content.append(title);
+        const pre=document.createElement("pre");pre.textContent=JSON.stringify(archived.sections||archived,null,2);content.append(pre);
+        message.textContent="Ayet metni doğrulanmış kaynaktan, araştırma GitHub arşivinden yüklendi.";
+      }else{
+        const note=document.createElement("p");note.className="translation";note.textContent="Bu ayetin araştırması henüz arşivde yok. Orijinal metin KFGQPC kaynağından yüklendi. Analiz motoru henüz etkinleştirilmedi.";content.append(note);
+        message.textContent="Kaynak metin yüklendi · Araştırma henüz arşivlenmemiş.";
+      }
+      result.style.display="block";
+    }
     async function openAyah(ref){
-      message.textContent="Arşiv kontrol ediliyor…";result.style.display="none";
+      message.textContent="KFGQPC Hafs kaynağı doğrulanıyor…";result.style.display="none";
       try{
-        const archived=await fetch("/api/ayah/"+encodeURIComponent(ref));
-        if(archived.ok){const data=await archived.json();document.getElementById("heading").textContent=data.reference||ref;document.getElementById("content").className="";document.getElementById("content").textContent=JSON.stringify(data,null,2);result.querySelector(".source-note")?.remove();result.style.display="block";message.textContent="Arşivlenmiş araştırma yüklendi.";return;}
-        const sourceResponse=await fetch("/api/source/"+encodeURIComponent(ref));const source=await sourceResponse.json();
-        if(!sourceResponse.ok)throw new Error(source.error||"Ayet kaynağına ulaşılamadı.");
-        document.getElementById("heading").textContent=source.reference+" · "+source.surahName;
-        const content=document.getElementById("content");content.className="arabic-verse";content.lang="ar";content.dir="rtl";content.textContent=source.arabic;
-        result.querySelector(".source-note")?.remove();
-        const note=document.createElement("p");note.className="source-note";note.textContent="Kaynak: "+source.source+" · Bu ayetin araştırma kaydı henüz arşivde yok.";
-        content.after(note);result.style.display="block";message.textContent="Orijinal ayet metni yüklendi.";
-      }catch(error){message.textContent=error.message}
+        const source=await requestJSON("/api/source/"+encodeURIComponent(ref));
+        let archived=null;
+        try{archived=await requestJSON("/api/ayah/"+encodeURIComponent(ref));}catch(error){if(!/arşivde yok/i.test(error.message)) throw error;}
+        renderAyah(source,archived);
+      }catch(error){message.textContent=error.message;}
     }
     form.addEventListener("submit",event=>{
-      event.preventDefault();
-      const ref=field.value.trim().replace("/",":");
-      if(!/^\d{1,3}:\d{1,3}$/.test(ref)){message.textContent="Sure:Ayet biçiminde yaz. Örnek: 2:255";return}
+      event.preventDefault();const ref=field.value.trim().replace("/",":");
+      if(!/^\\d{1,3}:\\d{1,3}$/.test(ref)){message.textContent="Sure:Ayet biçiminde yaz. Örnek: 2:255";return;}
       openAyah(ref);
     });
     document.getElementById("daily").addEventListener("click",async()=>{
-      message.textContent="Günün ayeti seçiliyor…";
-      try{const response=await fetch("/api/daily");const verse=await response.json();if(!response.ok)throw new Error(verse.error||"Ayet seçilemedi.");await openAyah(verse.reference);}
-      catch(error){message.textContent=error.message}
+      message.textContent="Günün ayeti seçiliyor…";result.style.display="none";
+      try{const data=await requestJSON("/api/random");field.value=data.reference;let archived=null;try{archived=await requestJSON("/api/ayah/"+data.reference);}catch(error){if(!/arşivde yok/i.test(error.message))throw error;}renderAyah(data,archived);}
+      catch(error){message.textContent=error.message;}
     });
-  </script>
-</body>
+  </script></body>
 </html>
