@@ -53,13 +53,13 @@
     .meal-text{font-size:15px;line-height:1.9;color:#d0c8ba;margin:0 0 15px}
     .detail-button{border:1px solid rgba(198,169,107,.38);background:rgba(198,169,107,.08);color:var(--gold);border-radius:11px;padding:11px 17px;font-size:13px;letter-spacing:.03em;cursor:pointer}
     .detail-button:disabled{opacity:.55}
-    .research-panel{display:none;margin-top:15px;padding:17px;border:1px solid rgba(198,169,107,.2);border-radius:13px;background:rgba(255,255,255,.025)}
+    .research-panel{display:none;margin-top:22px;padding:0;border:0;border-radius:0;background:transparent}
     .research-panel.open{display:block}
-    .research-item{padding:13px 0;border-bottom:1px solid rgba(198,169,107,.12)}
+    .research-item{padding:18px 0;border-bottom:1px solid rgba(198,169,107,.12)}
     .research-item:last-child{border-bottom:0}
-    .research-item h3{font-size:12px;letter-spacing:.04em;color:var(--gold);font-weight:600;margin:0 0 8px}
-    .research-item p{font-size:13px;line-height:1.8;color:#d0c8ba;margin:0;white-space:pre-wrap}
-    .research-sources{font-size:11px;line-height:1.7;color:var(--muted);margin-top:12px}
+    .research-item h3{font-size:15px;letter-spacing:.01em;color:var(--gold);font-weight:600;margin:0 0 11px}
+    .research-item p{font-size:15px;line-height:1.95;color:#e0d9cd;margin:0;white-space:pre-wrap}
+    .research-sources{font-size:12px;line-height:1.85;color:var(--muted);margin-top:18px;white-space:pre-wrap}
     .research-status{font-size:12px;line-height:1.6;color:var(--muted);margin:10px 0 0}
 
     @media(max-height:700px){.mark{margin-top:45px}.search{padding-top:50px}}
@@ -106,7 +106,7 @@
       Object.entries(sectionLabels).forEach(([key,label])=>{const value=sections[key];if(value==null||value==="")return;const item=document.createElement("section");item.className="research-item";const title=document.createElement("h3");title.textContent=label;item.append(title);const entries=typeof value==="object"?Object.entries(value):[["",value]];
         entries.forEach(([sub,valueText])=>{if(sub){const subhead=document.createElement("h3");subhead.textContent=sub.replaceAll("_"," ");item.append(subhead);}
           const lines=String(valueText??"").split("\n").map(line=>line.trim()).filter(Boolean);
-          if(lines.length>1||lines.some(line=>/^[-•*]\s/.test(line))){const ul=document.createElement("ul");ul.style.cssText="margin:6px 0 0;padding-left:19px;color:#d0c8ba;font-size:13px;line-height:1.85";
+          if(lines.length>1||lines.some(line=>/^[-•*]\s/.test(line))){const ul=document.createElement("ul");ul.style.cssText="margin:8px 0 0;padding-left:21px;color:#e0d9cd;font-size:15px;line-height:1.95";
             lines.forEach(line=>{const li=document.createElement("li");li.textContent=line.replace(/^[-•*]\s*/,"");ul.append(li);});item.append(ul);
           }else{const p=document.createElement("p");p.textContent=lines[0]||"";item.append(p);}
         });panel.append(item);});
@@ -124,7 +124,7 @@
       const card=document.createElement("article");card.className="verse-card";const ref=document.createElement("div");ref.className="verse-ref";ref.textContent=reference;card.append(ref);
       const arabic=document.createElement("div");arabic.className="ayah";arabic.lang="ar";arabic.dir="rtl";arabic.textContent=verse.arabic;card.append(arabic);
       const label=document.createElement("div");label.className="meal-label";label.textContent="DİYANET İŞLERİ BAŞKANLIĞI MEALİ";card.append(label);
-      const mealText=document.createElement("p");mealText.className="meal-text";mealText.textContent=meal||"Bu ayetin Diyanet İşleri Başkanlığı meali şu anda kaynaktan alınamadı.";card.append(mealText);
+      const mealText=document.createElement("p");mealText.className="meal-text";mealText.textContent=(meal||"Bu ayetin Diyanet İşleri Başkanlığı meali şu anda kaynaktan alınamadı.").replace(/\\[\\d+\\]/g,"").trim();card.append(mealText);
       const button=document.createElement("button");button.className="detail-button";button.type="button";button.textContent="Detaylı";card.append(button);
       const {panel,status}=makeResearchPanel();card.append(panel);
       button.addEventListener("click",()=>{if(panel.classList.contains("open")&&button.textContent==="Araştırmayı Gizle"){panel.classList.remove("open");button.textContent="Detaylı";return;}showResearch(reference,button,panel,status);});
