@@ -11,7 +11,11 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-app.use(express.json({ limit: "1mb" }));
+app.disable("x-powered-by");
+app.use((req, res, next) => { res.setHeader("X-Content-Type-Options", "nosniff"); res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin"); res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()"); next(); });
+app.use(express.json({ limit: "80kb" }));
+const requestCounts = new Map();
+app.use("/api", (req, res, next) => { const key = req.ip || "unknown"; const now = Date.now(); const entry = requestCounts.get(key) || { start: now, count: 0 }; if (now - entry.start > 60000) { entry.start = now; entry.count = 0; } entry.count += 1; requestCounts.set(key, entry); if (entry.count > 20) return res.status(429).json({ error: "Çok sık istek gönderildi. Bir dakika sonra tekrar dene." }); next(); });
 app.use(express.static(path.join(__dirname, "public")));
 
 function validReference(value) {
@@ -61,27 +65,19 @@ async function readArchive(reference) {
 async function saveArchive(reference, document) {
   const filePath = archivePath(reference);
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${filePath}`;
-  let sha;
+  // Create-only write: never overwrite an existing ayah research record.
   const current = await fetch(`${url}?ref=${encodeURIComponent(BRANCH)}`, {
-    headers: {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`
-    }
+    headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
   });
-  if (current.ok) sha = (await current.json()).sha;
-  else if (current.status !== 404) throw new Error("Mevcut arşiv kontrol edilemedi.");
-
-  const body = {
-    message: `Archive Quran analysis ${reference}`,
-    content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
-    branch: BRANCH,
-    ...(sha ? { sha } : {})
-  };
-  await githubRequest(url, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body)
-  });
+  if (current.ok) { const error = new Error("Bu ayetin arşiv kaydı zaten var; mevcut kayıt korunuyor."); error.status = 409; throw error; }
+  if (current.status !== 404) throw new Error("Arşiv kaydı kontrol edilemedi.");
+  const body = { message: `Archive Quran analysis ${reference}`, content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"), branch: BRANCH };
+  try {
+    await githubRequest(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  } catch (error) {
+    if (/422/.test(error.message)) { const conflict = new Error("Ayet analizi eşzamanlı olarak arşivlendi; mevcut kayıt korunuyor."); conflict.status = 409; throw conflict; }
+    throw error;
+  }
 }
 
 app.get("/api/health", (_req, res) => {
@@ -164,7 +160,7 @@ Kaynak künyelerini mümkün olduğunca eser, müellif ve bölüm/cilt/sayfa dü
             { role: "user", content: prompt }
           ],
           temperature: 0.2,
-          max_tokens: 6500
+          max_tokens: Math.min(3500, Math.max(500, Number(process.env.AI_MAX_TOKENS || 3500)))
         })
       });
     } finally {
@@ -182,7 +178,7 @@ Kaynak künyelerini mümkün olduğunca eser, müellif ve bölüm/cilt/sayfa dü
     await saveArchive(reference, document);
     res.json({ source: "generated-and-archived", document });
   } catch (error) {
-    res.status(502).json({ error: error.name === "AbortError" ? "Analiz zaman aşımına uğradı." : error.message });
+    res.status(error.status || 502).json({ error: error.name === "AbortError" ? "Analiz zaman aşımına uğradı." : error.message });
   }
 });
 
