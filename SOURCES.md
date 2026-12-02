@@ -23,6 +23,8 @@ Bu dosya, uygulamada kullanılan kaynak sürümünü ve veri işleme sınırlar�
 
 
 ## Turkish meal data
-- The current application requests the Türkiye Diyanet Vakfı meal through the third-party KuranApp data service endpoint: `https://kuranapp.com/veri/translations/vakfi/surah-{number}.json`.
-- The service documents separate `vakfi`, `diyanet`, and `elmali` translation datasets. It is not an official Diyanet API.
-- The application labels the meal as Türkiye Diyanet Vakfı and preserves the provider attribution. Before public release, verify the returned verse text against the official Türkiye Diyanet Vakfı publication and confirm the applicable reuse terms. If the endpoint is unavailable or its response shape changes, the Arabic source reader remains usable and the meal area reports the issue rather than inventing a translation.
+- The application retrieves the Diyanet İşleri Başkanlığı Meali directly from the official Diyanet Quran portal: https://kuran.diyanet.gov.tr.
+- The request URL selects the relevant surah and verse; the server extracts only the requested ayah's own meal from the official page. For full-surah reading, pages are grouped by mushaf page to avoid one upstream request per verse.
+- The UI labels the source as “Diyanet İşleri Başkanlığı Meali” and never asks the AI model to generate or paraphrase this displayed translation.
+- If the official page cannot be reached or the requested verse cannot be extracted unambiguously, the app reports the meal as unavailable instead of substituting a neighbouring ayah or generating a translation.
+- The official portal currently presents some Kur'an Yolu meal entries in combined ranges (for example 118–119); the app uses the separately numbered Diyanet İşleri Başkanlığı Meali page so the selected verse's text is isolated.
