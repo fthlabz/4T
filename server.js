@@ -18,6 +18,26 @@ const requestCounts = new Map();
 app.use("/api", (req, res, next) => { const key = req.ip || "unknown"; const now = Date.now(); const entry = requestCounts.get(key) || { start: now, count: 0 }; if (now - entry.start > 60000) { entry.start = now; entry.count = 0; } entry.count += 1; requestCounts.set(key, entry); if (entry.count > 20) return res.status(429).json({ error: "Çok sık istek gönderildi. Bir dakika sonra tekrar dene." }); next(); });
 app.use(express.static(path.join(__dirname, "public")));
 
+const KFGQPC_SOURCE_URL = "https://raw.githubusercontent.com/ibnhazm/KFGQPC/25f2f8886d6ad0b47190f252d9d7fb1e296f3231/hafs-smart/data/hafs_smart_v8.json";
+let quranSourcePromise;
+async function getQuranSource() {
+  if (!quranSourcePromise) {
+    quranSourcePromise = fetch(KFGQPC_SOURCE_URL).then(async response => {
+      if (!response.ok) throw new Error("KFGQPC ayet kaynağına ulaşılamadı.");
+      const rows = await response.json();
+      if (!Array.isArray(rows) || rows.length < 6000) throw new Error("KFGQPC kaynak verisi doğrulanamadı.");
+      return rows;
+    }).catch(error => { quranSourcePromise = null; throw error; });
+  }
+  return quranSourcePromise;
+}
+async function getSourceVerse(reference) {
+  const [surah, ayah] = reference.split(":").map(Number);
+  const rows = await getQuranSource();
+  const verse = rows.find(row => row.sura_no === surah && row.aya_no === ayah);
+  if (!verse || !verse.aya_text || !verse.aya_text_emlaey) throw new Error("Bu ayet KFGQPC kaynak dosyasında bulunamadı.");
+  return verse;
+}
 function validReference(value) {
   if (typeof value !== "string" || !/^\d{1,3}:\d{1,3}$/.test(value)) return false;
   const [surah, ayah] = value.split(":").map(Number);
@@ -80,6 +100,24 @@ async function saveArchive(reference, document) {
   }
 }
 
+app.get("/api/source/:reference", async (req, res) => {
+  const reference = req.params.reference;
+  if (!validReference(reference)) return res.status(400).json({ error: "Geçersiz sure:ayet referansı." });
+  try {
+    const verse = await getSourceVerse(reference);
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.json({ reference, arabic: verse.aya_text, arabic_emlaey: verse.aya_text_emlaey, surahName: verse.sura_name_ar, page: verse.page, source: "KFGQPC Hafs Smart v8" });
+  } catch (error) { res.status(502).json({ error: error.message }); }
+});
+
+app.get("/api/daily", async (_req, res) => {
+  try {
+    const rows = await getQuranSource();
+    const verse = rows[Math.floor(Math.random() * rows.length)];
+    res.setHeader("Cache-Control", "no-store");
+    res.json({ reference: String(verse.sura_no) + ":" + String(verse.aya_no), arabic: verse.aya_text, arabic_emlaey: verse.aya_text_emlaey, surahName: verse.sura_name_ar, page: verse.page, source: "KFGQPC Hafs Smart v8" });
+  } catch (error) { res.status(502).json({ error: error.message }); }
+});
 app.get("/api/health", (_req, res) => {
   res.json({ ok: true, app: "4T", archive: "GitHub JSON", aiConfigured: Boolean(AI_BASE_URL && AI_MODEL && process.env.AI_API_KEY) });
 });
@@ -97,16 +135,15 @@ app.get("/api/ayah/:reference", async (req, res) => {
 });
 
 app.post("/api/analyze", async (req, res) => {
-  const { reference, arabicText, translation } = req.body || {};
+  const { reference, translation } = req.body || {};
   if (!validReference(reference)) return res.status(400).json({ error: "Geçerli sure:ayet referansı gerekli." });
 
   try {
     const archived = await readArchive(reference);
     if (archived) return res.json({ source: "archive", document: archived });
 
-    if (!arabicText || typeof arabicText !== "string" || arabicText.length > 1200) {
-      return res.status(422).json({ error: "Arşivde bulunamadı. Güvenilir kaynaktan alınmış Arapça ayet metni gerekli (en fazla 1.200 karakter)." });
-    }
+    const sourceVerse = await getSourceVerse(reference);
+    const arabicText = sourceVerse.aya_text_emlaey;
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) {
       return res.status(503).json({ error: "AI sağlayıcısı henüz sunucu ortam değişkenleriyle yapılandırılmadı." });
     }
@@ -173,7 +210,9 @@ Kaynak künyelerini mümkün olduğunca eser, müellif ve bölüm/cilt/sayfa dü
     const cleaned = raw.replace(/^\`\`\`json\s*/i, "").replace(/\`\`\`\s*$/, "");
     const document = JSON.parse(cleaned);
     document.reference = reference;
-    document.arabic = arabicText;
+    document.arabic = sourceVerse.aya_text;
+    document.arabic_emlaey = sourceVerse.aya_text_emlaey;
+    document.source = "KFGQPC Hafs Smart v8";
     document.createdAt = new Date().toISOString();
     await saveArchive(reference, document);
     res.json({ source: "generated-and-archived", document });
