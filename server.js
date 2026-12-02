@@ -81,40 +81,53 @@ async function getSourceVerse(reference) {
   return verse;
 }
 const diyanetMealCache = new Map();
-const ALQURAN_CLOUD_BASE = "https://api.alquran.cloud/v1";
+const DIYANET_API_BASE = "https://kuran-meali.com.tr/api/v1";
+const DIYANET_TRANSLATION_ID = "diyanetisleriyeni";
 
 async function fetchDiyanetApi(path) {
-  const url = `${ALQURAN_CLOUD_BASE}/${path}`;
+  const url = `${DIYANET_API_BASE}/${path}`;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
+  const timer = setTimeout(() => controller.abort(), 15000);
   try {
     const response = await fetch(url, {
       signal: controller.signal,
       headers: { "Accept": "application/json" }
     });
-    if (!response.ok) throw new Error(`Diyanet meal veri servisi HTTP ${response.status} döndürdü.`);
+    if (!response.ok) throw new Error(`Diyanet İşleri meal servisi HTTP ${response.status} döndürdü.`);
     const payload = await response.json();
-    if (payload?.code !== 200 || payload?.status !== "OK" || !payload?.data) {
-      throw new Error("Diyanet meal veri servisi geçerli bir yanıt döndürmedi.");
-    }
+    if (!payload?.data) throw new Error("Diyanet İşleri meal servisi geçerli veri döndürmedi.");
     return payload.data;
   } finally {
     clearTimeout(timer);
   }
 }
 
+function extractDiyanetText(data) {
+  const translations = Array.isArray(data?.translations) ? data.translations : [];
+  const selected = translations.find(item =>
+    item?.slug === DIYANET_TRANSLATION_ID ||
+    item?.translation_slug === DIYANET_TRANSLATION_ID ||
+    item?.id === DIYANET_TRANSLATION_ID
+  ) || (translations.length === 1 ? translations[0] : null);
+  const text = selected?.text || selected?.translation || data?.translation?.text;
+  if (typeof text !== "string" || !text.trim()) {
+    throw new Error("Diyanet İşleri Başkanlığı'nın ayete ait ayrı meal metni bulunamadı.");
+  }
+  return text.trim();
+}
+
 async function getDiyanetAyah(surahNumber, ayahNumber) {
   const reference = `${surahNumber}:${ayahNumber}`;
   if (diyanetMealCache.has(reference)) return diyanetMealCache.get(reference);
   const task = (async () => {
-    const data = await fetchDiyanetApi(`ayah/${reference}/tr.diyanet`);
-    if (Number(data?.surah?.number) !== surahNumber || Number(data?.numberInSurah) !== ayahNumber) {
+    const data = await fetchDiyanetApi(`verses/${surahNumber}/${ayahNumber}?translations=${DIYANET_TRANSLATION_ID}`);
+    if (data?.surah_number != null && Number(data.surah_number) !== surahNumber) {
+      throw new Error(`Meal servisi yanlış sure döndürdü; beklenen ${reference}.`);
+    }
+    if (data?.verse_number != null && Number(data.verse_number) !== ayahNumber) {
       throw new Error(`Meal servisi yanlış ayet döndürdü; beklenen ${reference}.`);
     }
-    if (typeof data?.text !== "string" || !data.text.trim()) {
-      throw new Error(`Diyanet mealinde ${reference} metni boş.`);
-    }
-    return data.text.trim();
+    return extractDiyanetText(data);
   })().catch(error => {
     diyanetMealCache.delete(reference);
     throw error;
@@ -125,19 +138,21 @@ async function getDiyanetAyah(surahNumber, ayahNumber) {
 }
 
 async function getDiyanetSurah(surahNumber) {
-  const data = await fetchDiyanetApi(`surah/${surahNumber}/tr.diyanet`);
-  if (Number(data?.number) !== surahNumber || !Array.isArray(data?.ayahs)) {
-    throw new Error("Diyanet meal servisi sure verisini beklenen biçimde döndürmedi.");
+  const data = await fetchDiyanetApi(`surahs/${surahNumber}?translations=${DIYANET_TRANSLATION_ID}&all=1`);
+  if (!Array.isArray(data?.verses)) {
+    throw new Error("Diyanet İşleri meal servisi sure ayetlerini beklenen biçimde döndürmedi.");
   }
   const translations = {};
-  for (const ayah of data.ayahs) {
-    const number = Number(ayah?.numberInSurah);
-    const text = typeof ayah?.text === "string" ? ayah.text.trim() : "";
-    if (!Number.isInteger(number) || number < 1 || !text) continue;
-    translations[String(number)] = text;
-    diyanetMealCache.set(`${surahNumber}:${number}`, Promise.resolve(text));
+  for (const verse of data.verses) {
+    const number = Number(verse?.verse_number ?? verse?.number);
+    if (!Number.isInteger(number) || number < 1) continue;
+    try {
+      const text = extractDiyanetText(verse);
+      translations[String(number)] = text;
+      diyanetMealCache.set(`${surahNumber}:${number}`, Promise.resolve(text));
+    } catch {}
   }
-  if (!Object.keys(translations).length) throw new Error("Diyanet meal servisinden sure mealleri alınamadı.");
+  if (!Object.keys(translations).length) throw new Error("Diyanet İşleri meal servisinden sure mealleri alınamadı.");
   return translations;
 }
 function publicVerse(verse) {
@@ -240,7 +255,7 @@ app.get("/api/translation/surah/:number", async (req, res) => {
     if (!Number.isInteger(number) || number < 1 || number > 114) return res.status(400).json({ error: "Geçerli bir sure numarası girin." });
     const translations = await getDiyanetSurah(number);
     res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
-    res.json({ surah: number, source: "Diyanet İşleri Başkanlığı Meali", sourceUrl: "https://github.com/sedatkacar56/Kuran-kasifi · AlQuran Cloud tr.diyanet", translations });
+    res.json({ surah: number, source: "Diyanet İşleri Başkanlığı Meali (Yeni)", sourceUrl: "https://kuran-meali.com.tr · diyanetisleriyeni", translations });
   } catch (error) { res.status(error.name === "AbortError" ? 504 : 502).json({ error: error.message }); }
 });
 app.get("/api/translation/:reference", async (req, res) => {
@@ -248,7 +263,7 @@ app.get("/api/translation/:reference", async (req, res) => {
     const verse = await getSourceVerse(req.params.reference);
     const meal = await getDiyanetAyah(verse.sura_no, verse.aya_no);
     res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
-    res.json({ reference: `${verse.sura_no}:${verse.aya_no}`, translation: meal, source: "Diyanet İşleri Başkanlığı Meali", sourceUrl: `https://api.alquran.cloud/v1/ayah/${verse.sura_no}:${verse.aya_no}/tr.diyanet` });
+    res.json({ reference: `${verse.sura_no}:${verse.aya_no}`, translation: meal, source: "Diyanet İşleri Başkanlığı Meali (Yeni)", sourceUrl: `https://kuran-meali.com.tr/api/v1/verses/${verse.sura_no}/${verse.aya_no}?translations=diyanetisleriyeni` });
   } catch (error) { res.status(error.status || (error.name === "AbortError" ? 504 : 502)).json({ error: error.message }); }
 });
 app.get("/api/source/surah/:number", async (req, res) => {
