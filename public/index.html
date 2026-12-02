@@ -92,5 +92,6 @@
       try{const data=await requestJSON("/api/random");field.value=data.reference;let archived=null;try{archived=await requestJSON("/api/ayah/"+data.reference);}catch(error){if(!/arşivde yok/i.test(error.message))throw error;}renderAyah(data,archived);}
       catch(error){message.textContent=error.message;}
     });
-  </script></body>
+  </script>
+</body>
 </html>
