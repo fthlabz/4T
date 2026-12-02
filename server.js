@@ -106,8 +106,8 @@ app.post("/api/analyze", async (req, res) => {
     const archived = await readArchive(reference);
     if (archived) return res.json({ source: "archive", document: archived });
 
-    if (!arabicText || typeof arabicText !== "string") {
-      return res.status(422).json({ error: "Arşivde bulunamadı. Analizden önce güvenilir kaynaktan alınmış Arapça ayet metni gerekli." });
+    if (!arabicText || typeof arabicText !== "string" || arabicText.length > 1200) {
+      return res.status(422).json({ error: "Arşivde bulunamadı. Güvenilir kaynaktan alınmış Arapça ayet metni gerekli (en fazla 1.200 karakter)." });
     }
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) {
       return res.status(503).json({ error: "AI sağlayıcısı henüz sunucu ortam değişkenleriyle yapılandırılmadı." });
@@ -128,7 +128,7 @@ Mevcut meal (varsa): ${translation || "Belirtilmedi"}
   "lafzi_meal": "",
   "sarf_nahiv": "",
   "etimoloji_cahiliye": "",
-  "kuran_ici_kok_agı": "",
+  "kuran_ici_kok_ve_kavram_agi": "",
   "nuzul_kronolojisi": "",
   "esbab_i_nuzul": "",
   "siyak_sibak": "",
