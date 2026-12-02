@@ -144,6 +144,9 @@ app.post("/api/analyze", async (req, res) => {
 
     const sourceVerse = await getSourceVerse(reference);
     const arabicText = sourceVerse.aya_text_emlaey;
+    if (!process.env.GITHUB_TOKEN) {
+      return res.status(503).json({ error: "GitHub arşiv yazma anahtarı tanımlı değil; maliyet oluşturmamak için analiz başlatılmadı." });
+    }
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) {
       return res.status(503).json({ error: "AI sağlayıcısı henüz sunucu ortam değişkenleriyle yapılandırılmadı." });
     }
