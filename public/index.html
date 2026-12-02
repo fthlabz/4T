@@ -123,8 +123,8 @@
     function createVerseCard(verse,meal,reference){
       const card=document.createElement("article");card.className="verse-card";const ref=document.createElement("div");ref.className="verse-ref";ref.textContent=reference;card.append(ref);
       const arabic=document.createElement("div");arabic.className="ayah";arabic.lang="ar";arabic.dir="rtl";arabic.textContent=verse.arabic;card.append(arabic);
-      const label=document.createElement("div");label.className="meal-label";label.textContent="TÜRKİYE DİYANET VAKFI MEALİ";card.append(label);
-      const mealText=document.createElement("p");mealText.className="meal-text";mealText.textContent=meal||"Bu ayetin Diyanet Vakfı meali şu anda kaynaktan alınamadı.";card.append(mealText);
+      const label=document.createElement("div");label.className="meal-label";label.textContent="DİYANET İŞLERİ BAŞKANLIĞI MEALİ";card.append(label);
+      const mealText=document.createElement("p");mealText.className="meal-text";mealText.textContent=meal||"Bu ayetin Diyanet İşleri Başkanlığı meali şu anda kaynaktan alınamadı.";card.append(mealText);
       const button=document.createElement("button");button.className="detail-button";button.type="button";button.textContent="Detaylı";card.append(button);
       const {panel,status}=makeResearchPanel();card.append(panel);
       button.addEventListener("click",()=>{if(panel.classList.contains("open")&&button.textContent==="Araştırmayı Gizle"){panel.classList.remove("open");button.textContent="Detaylı";return;}showResearch(reference,button,panel,status);});
