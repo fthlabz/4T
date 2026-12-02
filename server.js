@@ -239,7 +239,7 @@ app.get("/api/translation/surah/:number", async (req, res) => {
     const number = Number(req.params.number);
     if (!Number.isInteger(number) || number < 1 || number > 114) return res.status(400).json({ error: "Geçerli bir sure numarası girin." });
     const translations = await getDiyanetSurah(number);
-    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
     res.json({ surah: number, source: "Diyanet İşleri Başkanlığı Meali", sourceUrl: "https://github.com/sedatkacar56/Kuran-kasifi · AlQuran Cloud tr.diyanet", translations });
   } catch (error) { res.status(error.name === "AbortError" ? 504 : 502).json({ error: error.message }); }
 });
@@ -247,8 +247,8 @@ app.get("/api/translation/:reference", async (req, res) => {
   try {
     const verse = await getSourceVerse(req.params.reference);
     const meal = await getDiyanetAyah(verse.sura_no, verse.aya_no);
-    res.setHeader("Cache-Control", "public, max-age=86400");
-    res.json({ reference: `${verse.sura_no}:${verse.aya_no}`, translation: meal, source: "Diyanet İşleri Başkanlığı Meali", sourceUrl: "https://api.alquran.cloud/v1/ayah/${verse.sura_no}:${verse.aya_no}/tr.diyanet" });
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+    res.json({ reference: `${verse.sura_no}:${verse.aya_no}`, translation: meal, source: "Diyanet İşleri Başkanlığı Meali", sourceUrl: `https://api.alquran.cloud/v1/ayah/${verse.sura_no}:${verse.aya_no}/tr.diyanet` });
   } catch (error) { res.status(error.status || (error.name === "AbortError" ? 504 : 502)).json({ error: error.message }); }
 });
 app.get("/api/source/surah/:number", async (req, res) => {
