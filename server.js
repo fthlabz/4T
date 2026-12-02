@@ -9,6 +9,7 @@ const REPO = process.env.GITHUB_REPO || "4T";
 const BRANCH = process.env.GITHUB_BRANCH || "main";
 const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
+const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(3500, Math.max(500, Number(process.env.AI_MAX_TOKENS || 3500)));
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
@@ -163,7 +164,7 @@ app.get("/api/health", (_req, res) => {
     app: "4T",
     source: "KFGQPC Hafs Smart",
     archiveConfigured: Boolean(process.env.GITHUB_TOKEN),
-    analysisConfigured: Boolean(AI_BASE_URL && AI_MODEL && process.env.AI_API_KEY)
+    analysisConfigured: Boolean(AI_BASE_URL && AI_MODEL && !AI_MODEL_BLOCKED && process.env.AI_API_KEY)
   });
 });
 app.get("/api/source/:reference", async (req, res) => {
@@ -196,6 +197,7 @@ app.post("/api/analyze", async (req, res) => {
     const archived = await readArchive(reference);
     if (archived) return res.json({ source: "archive", document: archived });
     if (!process.env.GITHUB_TOKEN) return res.status(503).json({ error: "GitHub arşiv anahtarı tanımlı değil; analiz başlatılmadı." });
+    if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
     const prompt = `4T Kur'an araştırma motorusun. Türkçe ve geçerli JSON üret. Verilen Arapça kaynak metni aynen koru; asla yeniden yazma. Kaynak gösteremediğin bilgiyi kesin sunma; bilinmeyen veya ihtilaflı konuyu açıkça belirt. Hadis, tefsir rivayeti ve Kur'an metnini birbirine karıştırma. İşari/tasavvufi yorumları dil ve rivayet analizinden ayrı tut.
