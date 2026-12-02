@@ -9,49 +9,97 @@ const REPO = process.env.GITHUB_REPO || "4T";
 const BRANCH = process.env.GITHUB_BRANCH || "main";
 const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
+const MAX_TOKENS = Math.min(3500, Math.max(500, Number(process.env.AI_MAX_TOKENS || 3500)));
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
+const KFGQPC_URL = `https://raw.githubusercontent.com/ibnhazm/KFGQPC/${KFGQPC_COMMIT}/hafs-smart/data/hafs_smart_v8.json`;
 
 app.disable("x-powered-by");
-app.use((req, res, next) => { res.setHeader("X-Content-Type-Options", "nosniff"); res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin"); res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()"); next(); });
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  next();
+});
 app.use(express.json({ limit: "80kb" }));
 const requestCounts = new Map();
-app.use("/api", (req, res, next) => { const key = req.ip || "unknown"; const now = Date.now(); const entry = requestCounts.get(key) || { start: now, count: 0 }; if (now - entry.start > 60000) { entry.start = now; entry.count = 0; } entry.count += 1; requestCounts.set(key, entry); if (entry.count > 20) return res.status(429).json({ error: "Çok sık istek gönderildi. Bir dakika sonra tekrar dene." }); next(); });
+app.use("/api", (req, res, next) => {
+  const key = req.ip || "unknown";
+  const now = Date.now();
+  const entry = requestCounts.get(key) || { start: now, count: 0 };
+  if (now - entry.start > 60000) { entry.start = now; entry.count = 0; }
+  entry.count += 1;
+  requestCounts.set(key, entry);
+  if (entry.count > 20) return res.status(429).json({ error: "Çok sık istek gönderildi. Bir dakika sonra tekrar dene." });
+  next();
+});
 app.use(express.static(path.join(__dirname, "public")));
 
-const KFGQPC_SOURCE_URL = "https://raw.githubusercontent.com/ibnhazm/KFGQPC/25f2f8886d6ad0b47190f252d9d7fb1e296f3231/hafs-smart/data/hafs_smart_v8.json";
-let quranSourcePromise;
+let sourcePromise;
 async function getQuranSource() {
-  if (!quranSourcePromise) {
-    quranSourcePromise = fetch(KFGQPC_SOURCE_URL).then(async response => {
-      if (!response.ok) throw new Error("KFGQPC ayet kaynağına ulaşılamadı.");
-      const rows = await response.json();
-      if (!Array.isArray(rows) || rows.length < 6000) throw new Error("KFGQPC kaynak verisi doğrulanamadı.");
-      return rows;
-    }).catch(error => { quranSourcePromise = null; throw error; });
+  if (!sourcePromise) {
+    sourcePromise = (async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+      try {
+        const response = await fetch(KFGQPC_URL, { signal: controller.signal });
+        if (!response.ok) throw new Error("KFGQPC ayet kaynağına ulaşılamadı.");
+        const rows = await response.json();
+        if (!Array.isArray(rows) || rows.length !== 6236) throw new Error("KFGQPC kaynak verisinin bütünlük kontrolü başarısız.");
+        const byReference = new Map();
+        for (const row of rows) {
+          if (Number.isInteger(row.sura_no) && Number.isInteger(row.aya_no) &&
+              typeof row.aya_text === "string" && row.aya_text.length > 0 &&
+              typeof row.aya_text_emlaey === "string" && row.aya_text_emlaey.length > 0) {
+            byReference.set(`${row.sura_no}:${row.aya_no}`, row);
+          }
+        }
+        if (byReference.size !== 6236) throw new Error("KFGQPC ayet sayısı doğrulanamadı.");
+        return { rows, byReference };
+      } finally { clearTimeout(timer); }
+    })().catch(error => { sourcePromise = null; throw error; });
   }
-  return quranSourcePromise;
+  return sourcePromise;
+}
+function validSyntax(value) {
+  return typeof value === "string" && /^\d{1,3}:\d{1,3}$/.test(value);
 }
 async function getSourceVerse(reference) {
-  const [surah, ayah] = reference.split(":").map(Number);
-  const rows = await getQuranSource();
-  const verse = rows.find(row => row.sura_no === surah && row.aya_no === ayah);
-  if (!verse || !verse.aya_text || !verse.aya_text_emlaey) throw new Error("Bu ayet KFGQPC kaynak dosyasında bulunamadı.");
+  if (!validSyntax(reference)) {
+    const error = new Error("Sure:Ayet biçiminde geçerli bir referans girin.");
+    error.status = 400;
+    throw error;
+  }
+  const source = await getQuranSource();
+  const verse = source.byReference.get(reference);
+  if (!verse) {
+    const error = new Error("Bu surede böyle bir ayet numarası yok.");
+    error.status = 404;
+    throw error;
+  }
   return verse;
 }
-function validReference(value) {
-  if (typeof value !== "string" || !/^\d{1,3}:\d{1,3}$/.test(value)) return false;
-  const [surah, ayah] = value.split(":").map(Number);
-  return surah >= 1 && surah <= 114 && ayah >= 1 && ayah <= 286;
+function publicVerse(verse) {
+  return {
+    reference: `${verse.sura_no}:${verse.aya_no}`,
+    surah: verse.sura_no,
+    ayah: verse.aya_no,
+    surahNameArabic: verse.sura_name_ar,
+    juz: verse.jozz,
+    page: verse.page,
+    arabic: verse.aya_text,
+    arabicEmlaey: verse.aya_text_emlaey,
+    source: "KFGQPC Hafs Smart v0.8",
+    sourceCommit: KFGQPC_COMMIT
+  };
 }
-
 function archivePath(reference) {
   const [surah, ayah] = reference.split(":").map(Number);
   return `archives/${surah}/${ayah}.json`;
 }
-
 async function githubRequest(url, options = {}) {
   const token = process.env.GITHUB_TOKEN;
-  if (!token) throw new Error("GITHUB_TOKEN sunucu ortam değişkeni tanımlı değil.");
+  if (!token) throw new Error("GitHub arşiv yazma anahtarı sunucuda tanımlı değil.");
   const response = await fetch(url, {
     ...options,
     headers: {
@@ -63,104 +111,103 @@ async function githubRequest(url, options = {}) {
   });
   if (!response.ok) {
     const detail = await response.text();
-    throw new Error(`GitHub API ${response.status}: ${detail.slice(0, 400)}`);
+    const error = new Error(`GitHub arşiv işlemi başarısız (${response.status}): ${detail.slice(0, 250)}`);
+    error.status = response.status;
+    throw error;
   }
   return response.status === 204 ? null : response.json();
 }
-
 async function readArchive(reference) {
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${archivePath(reference)}?ref=${encodeURIComponent(BRANCH)}`;
-  const response = await fetch(url, {
-    headers: {
-      Accept: "application/vnd.github+json",
-      ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {})
-    }
-  });
+  const headers = { Accept: "application/vnd.github+json" };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  const response = await fetch(url, { headers });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Arşiv okunamadı (GitHub ${response.status}).`);
   const file = await response.json();
   return JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
 }
-
 async function saveArchive(reference, document) {
-  const filePath = archivePath(reference);
-  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${filePath}`;
-  // Create-only write: never overwrite an existing ayah research record.
-  const current = await fetch(`${url}?ref=${encodeURIComponent(BRANCH)}`, {
-    headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
-  });
-  if (current.ok) { const error = new Error("Bu ayetin arşiv kaydı zaten var; mevcut kayıt korunuyor."); error.status = 409; throw error; }
-  if (current.status !== 404) throw new Error("Arşiv kaydı kontrol edilemedi.");
-  const body = { message: `Archive Quran analysis ${reference}`, content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"), branch: BRANCH };
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${archivePath(reference)}`;
+  const headers = { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GITHUB_TOKEN}` };
+  const existing = await fetch(`${url}?ref=${encodeURIComponent(BRANCH)}`, { headers });
+  if (existing.ok) {
+    const error = new Error("Bu ayetin arşiv kaydı zaten var; mevcut kayıt korunuyor.");
+    error.status = 409;
+    throw error;
+  }
+  if (existing.status !== 404) throw new Error("Arşivde mevcut kayıt kontrol edilemedi.");
   try {
-    await githubRequest(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    await githubRequest(url, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: `Add Quran research ${reference}`,
+        content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
+        branch: BRANCH
+      })
+    });
   } catch (error) {
-    if (/422/.test(error.message)) { const conflict = new Error("Ayet analizi eşzamanlı olarak arşivlendi; mevcut kayıt korunuyor."); conflict.status = 409; throw conflict; }
+    if (error.status === 422) {
+      const conflict = new Error("Bu ayetin kaydı eşzamanlı oluşturuldu; mevcut kayıt korundu.");
+      conflict.status = 409;
+      throw conflict;
+    }
     throw error;
   }
 }
 
-app.get("/api/source/:reference", async (req, res) => {
-  const reference = req.params.reference;
-  if (!validReference(reference)) return res.status(400).json({ error: "Geçersiz sure:ayet referansı." });
-  try {
-    const verse = await getSourceVerse(reference);
-    res.setHeader("Cache-Control", "public, max-age=86400");
-    res.json({ reference, arabic: verse.aya_text, arabic_emlaey: verse.aya_text_emlaey, surahName: verse.sura_name_ar, page: verse.page, source: "KFGQPC Hafs Smart v8" });
-  } catch (error) { res.status(502).json({ error: error.message }); }
+app.get("/api/health", (_req, res) => {
+  res.json({
+    ok: true,
+    app: "4T",
+    source: "KFGQPC Hafs Smart",
+    archiveConfigured: Boolean(process.env.GITHUB_TOKEN),
+    analysisConfigured: Boolean(AI_BASE_URL && AI_MODEL && process.env.AI_API_KEY)
+  });
 });
-
-app.get("/api/daily", async (_req, res) => {
+app.get("/api/source/:reference", async (req, res) => {
   try {
-    const rows = await getQuranSource();
+    const verse = await getSourceVerse(req.params.reference);
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.json(publicVerse(verse));
+  } catch (error) { res.status(error.status || 502).json({ error: error.message }); }
+});
+app.get("/api/random", async (_req, res) => {
+  try {
+    const { rows } = await getQuranSource();
     const verse = rows[Math.floor(Math.random() * rows.length)];
     res.setHeader("Cache-Control", "no-store");
-    res.json({ reference: String(verse.sura_no) + ":" + String(verse.aya_no), arabic: verse.aya_text, arabic_emlaey: verse.aya_text_emlaey, surahName: verse.sura_name_ar, page: verse.page, source: "KFGQPC Hafs Smart v8" });
+    res.json(publicVerse(verse));
   } catch (error) { res.status(502).json({ error: error.message }); }
 });
-const KFGQPC_DATA_URL = "https://raw.githubusercontent.com/ibnhazm/KFGQPC/25f2f8886d6ad0b47190f252d9d7fb1e296f3231/hafs-smart/data/hafs_smart_v8.json";\nlet quranDataPromise;\nasync function getQuranData() {\n  if (!quranDataPromise) {\n    quranDataPromise = (async () => {\n      const controller = new AbortController();\n      const timer = setTimeout(() => controller.abort(), 20000);\n      try {\n        const response = await fetch(KFGQPC_DATA_URL, { signal: controller.signal });\n        if (!response.ok) throw new Error("KFGQPC kaynağına ulaşılamadı.");\n        const rows = await response.json();\n        if (!Array.isArray(rows) || rows.length !== 6236) throw new Error("KFGQPC veri bütünlüğü doğrulanamadı.");\n        const map = new Map();\n        for (const row of rows) {\n          if (Number.isInteger(row.sura_no) && Number.isInteger(row.aya_no) && typeof row.aya_text === "string" && typeof row.aya_text_emlaey === "string") map.set(`${row.sura_no}:${row.aya_no}`, row);\n        }\n        if (map.size !== 6236) throw new Error("KFGQPC ayet sayısı doğrulaması başarısız.");\n        return map;\n      } finally { clearTimeout(timer); }\n    })().catch(error => { quranDataPromise = undefined; throw error; });\n  }\n  return quranDataPromise;\n}\nfunction publicAyah(row) { return { reference: `${row.sura_no}:${row.aya_no}`, surah: row.sura_no, ayah: row.aya_no, surahNameArabic: row.sura_name_ar, juz: row.jozz, page: row.page, arabic: row.aya_text, arabicEmlaey: row.aya_text_emlaey, source: "KFGQPC Hafs Smart v0.8", sourceCommit: "25f2f8886d6ad0b47190f252d9d7fb1e296f3231" }; }\n\napp.get("/api/health", (_req, res) => {
-  res.json({ ok: true, app: "4T", archive: "GitHub JSON", aiConfigured: Boolean(AI_BASE_URL && AI_MODEL && process.env.AI_API_KEY) });
-});
-
-app.get("/api/source/:reference", async (req, res) => {\n  const reference = req.params.reference;\n  if (!validReference(reference)) return res.status(400).json({ error: "Sure:Ayet biçiminde geçerli bir referans girin." });\n  try {\n    const rows = await getQuranData();\n    const row = rows.get(reference);\n    if (!row) return res.status(404).json({ error: "Bu surede böyle bir ayet numarası yok." });\n    res.set("Cache-Control", "public, max-age=86400");\n    res.json(publicAyah(row));\n  } catch (error) { res.status(502).json({ error: error.message }); }\n});\n\napp.get("/api/random", async (_req, res) => {\n  try {\n    const rows = await getQuranData();\n    const values = Array.from(rows.values());\n    const row = values[Math.floor(Math.random() * values.length)];\n    res.set("Cache-Control", "no-store");\n    res.json(publicAyah(row));\n  } catch (error) { res.status(502).json({ error: error.message }); }\n});\n\napp.get("/api/ayah/:reference", async (req, res) => {
-  const reference = req.params.reference;
-  if (!validReference(reference)) return res.status(400).json({ error: "Sure:Ayet biçiminde bir referans girin. Örnek: 2:255" });
+app.get("/api/ayah/:reference", async (req, res) => {
   try {
-    const document = await readArchive(reference);
-    if (!document) return res.status(404).json({ error: "Bu ayetin analizi henüz arşivde yok.", reference });
+    await getSourceVerse(req.params.reference);
+    const document = await readArchive(req.params.reference);
+    if (!document) return res.status(404).json({ error: "Bu ayetin analizi henüz arşivde yok.", reference: req.params.reference });
     res.json(document);
-  } catch (error) {
-    res.status(502).json({ error: error.message });
-  }
+  } catch (error) { res.status(error.status || 502).json({ error: error.message }); }
 });
-
 app.post("/api/analyze", async (req, res) => {
-  const { reference, translation } = req.body || {};
-  if (!validReference(reference)) return res.status(400).json({ error: "Geçerli sure:ayet referansı gerekli." });
-
+  const reference = req.body?.reference;
   try {
+    const verse = await getSourceVerse(reference);
     const archived = await readArchive(reference);
     if (archived) return res.json({ source: "archive", document: archived });
+    if (!process.env.GITHUB_TOKEN) return res.status(503).json({ error: "GitHub arşiv anahtarı tanımlı değil; analiz başlatılmadı." });
+    if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
-    const sourceVerse = await getSourceVerse(reference);
-    const arabicText = sourceVerse.aya_text_emlaey;
-    if (!process.env.GITHUB_TOKEN) {
-      return res.status(503).json({ error: "GitHub arşiv yazma anahtarı tanımlı değil; maliyet oluşturmamak için analiz başlatılmadı." });
-    }
-    if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) {
-      return res.status(503).json({ error: "AI sağlayıcısı henüz sunucu ortam değişkenleriyle yapılandırılmadı." });
-    }
-
-    const prompt = `Sen 4T adlı Kur'an araştırma sisteminin ihtiyatlı araştırma motorusun. Yalnızca verilen ayeti incele. Arapça metni asla değiştirme. Kaynakta doğrulanamayan bilgiyi kesinmiş gibi sunma; ihtilafları ve belirsizliği açıkça belirt. Hadisleri Kur'an metniyle karıştırma. Esbâb-ı nüzûl ve nüzul kronolojisinde kaynak yoksa bunu açıkça söyle. Tasavvufi/işari yorumları klasik rivayet ve dil analizinden ayrı etiketle. Türkçe yanıt ver ve geçerli JSON üret.
+    const prompt = `4T Kur'an araştırma motorusun. Türkçe ve geçerli JSON üret. Verilen Arapça kaynak metni aynen koru; asla yeniden yazma. Kaynak gösteremediğin bilgiyi kesin sunma; bilinmeyen veya ihtilaflı konuyu açıkça belirt. Hadis, tefsir rivayeti ve Kur'an metnini birbirine karıştırma. İşari/tasavvufi yorumları dil ve rivayet analizinden ayrı tut.
 
 Referans: ${reference}
-Arapça kaynak metin (dokunma): ${arabicText}
-Mevcut meal (varsa): ${translation || "Belirtilmedi"}
+KFGQPC Hafs Smart kaynak metni: ${verse.aya_text}
+İmlaî arama metni: ${verse.aya_text_emlaey}
 
-Şu JSON yapısını doldur:
+Yalnızca JSON döndür:
 {
  "reference": "${reference}",
- "arabic": "${arabicText}",
+ "arabic": ${JSON.stringify(verse.aya_text)},
  "translation": "",
  "sections": {
   "lafzi_meal": "",
@@ -180,50 +227,47 @@ Mevcut meal (varsa): ${translation || "Belirtilmedi"}
  "sources": [],
  "uncertainties": []
 }
-Kaynak künyelerini mümkün olduğunca eser, müellif ve bölüm/cilt/sayfa düzeyinde belirt; uydurma kaynak üretme. Bilmediğin yerde boş dizi veya açık belirsizlik kullan.`;
+Kaynak künyelerini eser, müellif ve mümkünse bölüm/cilt/sayfa düzeyinde yaz; kaynak uydurma.`;
 
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 45000);
-    let aiResponse;
+    const timer = setTimeout(() => controller.abort(), 45000);
+    let response;
     try {
-      aiResponse = await fetch(`${AI_BASE_URL}/chat/completions`, {
+      response = await fetch(`${AI_BASE_URL}/chat/completions`, {
         method: "POST",
         signal: controller.signal,
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${process.env.AI_API_KEY}`
-        },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.AI_API_KEY}` },
         body: JSON.stringify({
           model: AI_MODEL,
           messages: [
-            { role: "system", content: "Çıktı yalnızca geçerli JSON olmalı." },
+            { role: "system", content: "Yanıtın yalnızca geçerli JSON olsun." },
             { role: "user", content: prompt }
           ],
           temperature: 0.2,
-          max_tokens: Math.min(3500, Math.max(500, Number(process.env.AI_MAX_TOKENS || 3500)))
+          max_tokens: MAX_TOKENS
         })
       });
-    } finally {
-      clearTimeout(timeout);
-    }
-    if (!aiResponse.ok) throw new Error(`AI sağlayıcısı ${aiResponse.status} yanıtı verdi.`);
-    const result = await aiResponse.json();
-    const raw = result.choices?.[0]?.message?.content;
-    if (!raw) throw new Error("AI yanıtı boş döndü.");
-    const cleaned = raw.replace(/^\`\`\`json\s*/i, "").replace(/\`\`\`\s*$/, "");
+    } finally { clearTimeout(timer); }
+    if (!response.ok) throw new Error(`AI sağlayıcısı ${response.status} yanıtı verdi.`);
+    const payload = await response.json();
+    const raw = payload.choices?.[0]?.message?.content;
+    if (typeof raw !== "string" || !raw.trim()) throw new Error("AI yanıtı boş döndü.");
+    const cleaned = raw.replace(/^\`\`\`(?:json)?\s*/i, "").replace(/\`\`\`\s*$/, "");
     const document = JSON.parse(cleaned);
+    if (!document || typeof document !== "object" || !document.sections) throw new Error("AI analiz çıktısının yapısı geçersiz.");
     document.reference = reference;
-    document.arabic = sourceVerse.aya_text;
-    document.arabic_emlaey = sourceVerse.aya_text_emlaey;
-    document.source = "KFGQPC Hafs Smart v8";
+    document.arabic = verse.aya_text;
+    document.source = "KFGQPC Hafs Smart v0.8";
+    document.sourceCommit = KFGQPC_COMMIT;
     document.createdAt = new Date().toISOString();
     await saveArchive(reference, document);
-    res.json({ source: "generated-and-archived", document });
+    res.status(201).json({ source: "generated-and-archived", document });
   } catch (error) {
-    res.status(error.status || 502).json({ error: error.name === "AbortError" ? "Analiz zaman aşımına uğradı." : error.message });
+    res.status(error.status || 502).json({
+      error: error.name === "AbortError" ? "Analiz zaman aşımına uğradı." : error.message
+    });
   }
 });
 
 app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
-
 app.listen(PORT, () => console.log(`4T listening on ${PORT}`));
