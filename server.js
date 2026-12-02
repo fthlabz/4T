@@ -80,6 +80,26 @@ async function getSourceVerse(reference) {
   }
   return verse;
 }
+async function getVakfiTranslations(surahNumber) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(`https://kuranapp.com/veri/translations/vakfi/surah-${surahNumber}.json`, { signal: controller.signal });
+    if (!response.ok) throw new Error("Türkiye Diyanet Vakfı meali kaynağına ulaşılamadı.");
+    const payload = await response.json();
+    const candidates = [payload?.data?.ayahs, payload?.ayahs, payload?.data?.verses, payload?.verses, payload?.data];
+    const list = candidates.find(Array.isArray);
+    if (!list) throw new Error("Diyanet Vakfı meal verisinin biçimi doğrulanamadı.");
+    const result = new Map();
+    for (const item of list) {
+      const number = Number(item.numberInSurah ?? item.ayah ?? item.number ?? item.verse_number);
+      const text = item.text ?? item.translation ?? item.meal ?? item.translation_text;
+      if (Number.isInteger(number) && number > 0 && typeof text === "string" && text.trim()) result.set(number, text.trim());
+    }
+    if (!result.size) throw new Error("Diyanet Vakfı mealinde ayet kayıtları bulunamadı.");
+    return result;
+  } finally { clearTimeout(timer); }
+}
 function publicVerse(verse) {
   return {
     reference: `${verse.sura_no}:${verse.aya_no}`,
@@ -173,6 +193,25 @@ app.get("/api/source/:reference", async (req, res) => {
     res.setHeader("Cache-Control", "public, max-age=86400");
     res.json(publicVerse(verse));
   } catch (error) { res.status(error.status || 502).json({ error: error.message }); }
+});
+app.get("/api/translation/surah/:number", async (req, res) => {
+  try {
+    const number = Number(req.params.number);
+    if (!Number.isInteger(number) || number < 1 || number > 114) return res.status(400).json({ error: "Geçerli bir sure numarası girin." });
+    const translations = await getVakfiTranslations(number);
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.json({ surah: number, source: "Türkiye Diyanet Vakfı meali · kuranapp.com veri servisi", translations: Object.fromEntries(translations) });
+  } catch (error) { res.status(error.name === "AbortError" ? 504 : 502).json({ error: error.message }); }
+});
+app.get("/api/translation/:reference", async (req, res) => {
+  try {
+    const verse = await getSourceVerse(req.params.reference);
+    const translations = await getVakfiTranslations(verse.sura_no);
+    const text = translations.get(verse.aya_no);
+    if (!text) return res.status(404).json({ error: "Bu ayet için Diyanet Vakfı meali bulunamadı." });
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.json({ reference: req.params.reference, translation: text, source: "Türkiye Diyanet Vakfı meali · kuranapp.com veri servisi" });
+  } catch (error) { res.status(error.status || (error.name === "AbortError" ? 504 : 502)).json({ error: error.message }); }
 });
 app.get("/api/source/surah/:number", async (req, res) => {
   try {
