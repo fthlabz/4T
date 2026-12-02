@@ -281,7 +281,7 @@ Yalnızca JSON döndür:
  "sources": [],
  "uncertainties": []
 }
-Kaynak künyelerini eser, müellif ve mümkünse bölüm/cilt/sayfa düzeyinde yaz; kaynak uydurma.`;
+Kaynak künyelerini eser, müellif ve mümkünse bölüm/cilt/sayfa düzeyinde yaz; kaynak uydurma. Her sections alanını Türkçe, akademik ve maddeli yaz: her maddenin başına "- " koy ve maddeleri satır sonuyla ayır. Her başlıkta konuya uygun sayıda madde üret; veri veya kaynak yoksa kesin hüküm vermek yerine "Kaynaklarda doğrulanamadı" diye belirt. İhtilaflı nüzul rivayetlerini kesin bilgi gibi yazma.`;
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
