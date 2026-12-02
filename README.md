@@ -43,3 +43,7 @@ Connect this repository as a Node Web Service. Build command: `npm install`; sta
 Never place credentials in frontend code or commit real secrets. The configured analysis model is GPT-6 Luna. The API request uses reasoning effort `low`, JSON response mode, and a 3,500-token completion cap. The Arabic source text and displayed Diyanet meal are never generated, rewritten, or corrected by AI.
 
 See [SOURCES.md](SOURCES.md) for source provenance and integrity rules. The Turkish meal is retrieved from the AlQuran Cloud API `tr.diyanet` edition and isolated by ayah number; it is never substituted with adjacent verses or AI-generated text.
+
+
+## Meal source
+The displayed translation uses the Diyanet İşleri Başkanlığı Meali (Yeni) edition (`diyanetisleriyeni`) via the structured Kuran Meali API. Each translation is keyed to its own surah and verse number; the previous `tr.diyanet` source was removed because it repeated multi-verse passages across adjacent verses.
