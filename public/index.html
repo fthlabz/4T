@@ -102,7 +102,7 @@
     };
     function makeResearchPanel(){const panel=document.createElement("div");panel.className="research-panel";const status=document.createElement("p");status.className="research-status";panel.append(status);return {panel,status};}
     function appendResearch(doc,panel){
-      panel.replaceChildren();const sections=doc.sections||{};
+      const status=panel.querySelector(".research-status");panel.replaceChildren();if(status)panel.append(status);const sections=doc.sections||{};
       Object.entries(sectionLabels).forEach(([key,label])=>{const value=sections[key];if(value==null||value==="")return;const item=document.createElement("section");item.className="research-item";const title=document.createElement("h3");title.textContent=label;item.append(title);const entries=typeof value==="object"?Object.entries(value):[["",value]];
         entries.forEach(([sub,valueText])=>{if(sub){const subhead=document.createElement("h3");subhead.textContent=sub.replaceAll("_"," ");item.append(subhead);}
           const lines=String(valueText??"").split("\n").map(line=>line.trim()).filter(Boolean);
