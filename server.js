@@ -113,7 +113,8 @@ function extractDiyanetText(data) {
   if (typeof text !== "string" || !text.trim()) {
     throw new Error("Diyanet İşleri Başkanlığı'nın ayete ait ayrı meal metni bulunamadı.");
   }
-  return text.trim();
+  // Meal metninde dipnot numaralarını gösterme; yalnızca ayet mealini sun.
+  return text.trim().replace(/\s*\[\d+\]/g, "").trim();
 }
 
 async function getDiyanetAyah(surahNumber, ayahNumber) {
