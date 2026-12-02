@@ -60,14 +60,14 @@
       message.textContent="Arşiv kontrol ediliyor…";result.style.display="none";
       try{
         const archived=await fetch("/api/ayah/"+encodeURIComponent(ref));
-        if(archived.ok){const data=await archived.json();document.getElementById("heading").textContent=data.reference||ref;document.getElementById("content").textContent=JSON.stringify(data,null,2);result.style.display="block";message.textContent="Arşivlenmiş araştırma yüklendi.";return;}
+        if(archived.ok){const data=await archived.json();document.getElementById("heading").textContent=data.reference||ref;document.getElementById("content").className="";document.getElementById("content").textContent=JSON.stringify(data,null,2);result.querySelector(".source-note")?.remove();result.style.display="block";message.textContent="Arşivlenmiş araştırma yüklendi.";return;}
         const sourceResponse=await fetch("/api/source/"+encodeURIComponent(ref));const source=await sourceResponse.json();
         if(!sourceResponse.ok)throw new Error(source.error||"Ayet kaynağına ulaşılamadı.");
         document.getElementById("heading").textContent=source.reference+" · "+source.surahName;
-        const content=document.getElementById("content");content.textContent="";
-        const verse=document.createElement("div");verse.className="arabic-verse";verse.lang="ar";verse.dir="rtl";verse.textContent=source.arabic;
+        const content=document.getElementById("content");content.className="arabic-verse";content.lang="ar";content.dir="rtl";content.textContent=source.arabic;
+        result.querySelector(".source-note")?.remove();
         const note=document.createElement("p");note.className="source-note";note.textContent="Kaynak: "+source.source+" · Bu ayetin araştırma kaydı henüz arşivde yok.";
-        content.replaceWith(verse);verse.after(note);result.style.display="block";message.textContent="Orijinal ayet metni yüklendi.";
+        content.after(note);result.style.display="block";message.textContent="Orijinal ayet metni yüklendi.";
       }catch(error){message.textContent=error.message}
     }
     form.addEventListener("submit",event=>{
