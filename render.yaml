@@ -1,1 +1,11 @@
-services:\n  - type: web\n    name: 4t-quran-study\n    runtime: node\n    plan: free\n    buildCommand: npm install\n    startCommand: npm start\n    healthCheckPath: /api/health\n    envVars:\n      - key: NODE_VERSION\n        value: 20\n
+services:
+  - type: web
+    name: 4t-quran-study
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
