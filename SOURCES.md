@@ -23,8 +23,10 @@ Bu dosya, uygulamada kullanılan kaynak sürümünü ve veri işleme sınırlar�
 
 
 ## Turkish meal data
-- The application uses the Diyanet İşleri Başkanlığı Turkish translation edition exposed as `tr.diyanet` by AlQuran Cloud: `https://api.alquran.cloud/v1/ayah/{surah}:{ayah}/tr.diyanet`.
-- The API choice is also used by the open-source [Kuran Kaşifi](https://github.com/sedatkacar56/Kuran-kasifi) project, which identifies `api.alquran.cloud/v1/quran/tr.diyanet` as its Diyanet meal source.
-- Single-ayah requests verify that the returned `surah.number` and `numberInSurah` exactly match the requested reference. Full-surah requests use the corresponding surah endpoint and index each returned translation by `numberInSurah`.
-- The AI model never generates or rewrites the displayed meal. If the upstream API returns a different ayah, an empty translation, or an error, the app reports the meal as unavailable.
-- The translation edition remains attributed to Diyanet İşleri Başkanlığı; the delivery API is AlQuran Cloud, not a direct Diyanet endpoint.
+- The application uses the Diyanet İşleri Başkanlığı Meali (Yeni) edition, identified by the `diyanetisleriyeni` translation slug.
+- Delivery source: `https://kuran-meali.com.tr/api/v1`; API documentation: https://kuran-meali.com.tr/gelistiriciler
+- Single-ayah requests use `/verses/{surah}/{ayah}?translations=diyanetisleriyeni`, so the returned text is tied to the requested verse.
+- Full-surah requests use `/surahs/{surah}?translations=diyanetisleriyeni&all=1` and map each translation by its verse number.
+- The previous AlQuran Cloud `tr.diyanet` edition was removed: it exposed the Diyanet Vakfı text with a combined paragraph repeated across verses 4:117–119, not the separate Diyanet İşleri Başkanlığı Meali (Yeni).
+- The AI model never generates or rewrites the displayed meal. If the upstream API returns missing or invalid data, the app reports the meal as unavailable.
+- The translation is attributed to Diyanet İşleri Başkanlığı; the delivery API is a third-party structured API, not a direct Diyanet endpoint.
