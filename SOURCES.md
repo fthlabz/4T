@@ -23,8 +23,8 @@ Bu dosya, uygulamada kullanılan kaynak sürümünü ve veri işleme sınırlar�
 
 
 ## Turkish meal data
-- The application retrieves the Diyanet İşleri Başkanlığı Meali directly from the official Diyanet Quran portal: https://kuran.diyanet.gov.tr.
-- The request URL selects the relevant surah and verse; the server extracts only the requested ayah's own meal from the official page. For full-surah reading, pages are grouped by mushaf page to avoid one upstream request per verse.
-- The UI labels the source as “Diyanet İşleri Başkanlığı Meali” and never asks the AI model to generate or paraphrase this displayed translation.
-- If the official page cannot be reached or the requested verse cannot be extracted unambiguously, the app reports the meal as unavailable instead of substituting a neighbouring ayah or generating a translation.
-- The official portal currently presents some Kur'an Yolu meal entries in combined ranges (for example 118–119); the app uses the separately numbered Diyanet İşleri Başkanlığı Meali page so the selected verse's text is isolated.
+- The application uses the Diyanet İşleri Başkanlığı Turkish translation edition exposed as `tr.diyanet` by AlQuran Cloud: `https://api.alquran.cloud/v1/ayah/{surah}:{ayah}/tr.diyanet`.
+- The API choice is also used by the open-source [Kuran Kaşifi](https://github.com/sedatkacar56/Kuran-kasifi) project, which identifies `api.alquran.cloud/v1/quran/tr.diyanet` as its Diyanet meal source.
+- Single-ayah requests verify that the returned `surah.number` and `numberInSurah` exactly match the requested reference. Full-surah requests use the corresponding surah endpoint and index each returned translation by `numberInSurah`.
+- The AI model never generates or rewrites the displayed meal. If the upstream API returns a different ayah, an empty translation, or an error, the app reports the meal as unavailable.
+- The translation edition remains attributed to Diyanet İşleri Başkanlığı; the delivery API is AlQuran Cloud, not a direct Diyanet endpoint.
