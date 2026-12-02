@@ -15,7 +15,7 @@ A mobile-first Qur'an research workspace. This repository is separate from the o
 ## API
 - `GET /api/health` — service status.
 - `GET /api/source/2:255` — source text from KFGQPC.
-- `GET /api/daily` — randomly selected source ayah.
+- `GET /api/random` — randomly selected source ayah.
 - `GET /api/ayah/2:255` — archived analysis.
 - `POST /api/analyze` — return archived analysis first; if absent, generate and archive only when the AI provider is configured.
 
