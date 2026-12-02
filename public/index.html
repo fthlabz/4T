@@ -151,10 +151,13 @@
     surahs.forEach(surah=>{const option=document.createElement("option");option.value=String(surah.number);option.textContent=surah.number+". "+surah.name;surahPicker.append(option);});
     async function openSurah(surah){
       message.textContent=surah.name+" suresi ve mealleri yükleniyor…";result.style.display="none";
-      try{const [data,mealData]=await Promise.all([requestJSON("/api/source/surah/"+surah.number),requestJSON("/api/translation/surah/"+surah.number)]);
-        heading.textContent=surah.number+". "+surah.name;content.replaceChildren();const meta=document.createElement("div");meta.className="meta";meta.textContent=data.count+" AYET · KFGQPC HAFS SMART · TÜRKİYE DİYANET VAKFI MEALİ";content.append(meta);
-        data.verses.forEach(verse=>content.append(createVerseCard(verse,mealData.translations[String(verse.ayah)]||"",surah.number+":"+verse.ayah)));
-        result.style.display="block";message.textContent=surah.name+" suresi · "+data.count+" ayet ve meal yüklendi. Her ayetin araştırması ayrı açılır.";
+      try{
+        const data=await requestJSON("/api/source/surah/"+surah.number);let mealData=null,mealError="";
+        try{mealData=await requestJSON("/api/translation/surah/"+surah.number);}catch(error){mealError=error.message;}
+        heading.textContent=surah.number+". "+surah.name;content.replaceChildren();
+        const meta=document.createElement("div");meta.className="meta";meta.textContent=data.count+" AYET · KFGQPC HAFS SMART"+(mealData?" · TÜRKİYE DİYANET VAKFI MEALİ":"");content.append(meta);
+        data.verses.forEach(verse=>content.append(createVerseCard(verse,mealData?.translations?.[String(verse.ayah)]||"",surah.number+":"+verse.ayah)));
+        result.style.display="block";message.textContent=mealError?"Sure açıldı; meal kaynağı şu anda erişilemiyor: "+mealError:surah.name+" suresi · "+data.count+" ayet ve meal yüklendi. Her ayetin araştırması ayrı açılır.";
       }catch(error){message.textContent=error.message;}
     }
     surahPicker.addEventListener("change",()=>{const surah=surahs.find(s=>s.number===Number(surahPicker.value));if(surah)openSurah(surah);});
