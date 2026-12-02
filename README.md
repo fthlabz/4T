@@ -1,40 +1,41 @@
 # 4T — Tilavet · Tertil · Tedebbür · Tezekkür
 
-4T is a mobile-first Quran study workspace. It is a new, separate project; the older `igra-oku` repository is not used or modified.
+A mobile-first Qur'an research workspace. This repository is separate from the older `igra-oku` project.
 
-## Architecture
+## Current foundation
+- Responsive, dark, iPhone-first home screen.
+- KFGQPC Hafs Smart v8 Arabic source, pinned to a fixed upstream commit.
+- Hafs Smart font is used to render the source's original font-encoded `aya_text`.
+- Search reads an existing research archive first; otherwise it displays the verified source ayah.
+- “Günün Ayeti” selects a random record from the verified KFGQPC dataset.
+- Express API keeps all credentials on the server.
+- GitHub JSON archive is cache-first and create-only: an existing ayah record is never overwritten.
+- Request rate limit and request-body limit are enabled; AI output is capped at 3,500 tokens.
 
-- Express serves the mobile-first interface from `public/`.
-- `server.js` provides archive and analysis API routes.
-- Each completed ayah analysis is stored as an individual JSON document at `archives/{surah}/{ayah}.json`.
-- Cache-first: `POST /api/analyze` checks GitHub before any AI call. Existing analyses are returned directly.
-- Provider credentials remain server-side and are never sent to the browser.
+## API
+- `GET /api/health` — service status.
+- `GET /api/source/2:255` — source text from KFGQPC.
+- `GET /api/daily` — randomly selected source ayah.
+- `GET /api/ayah/2:255` — archived analysis.
+- `POST /api/analyze` — return archived analysis first; if absent, generate and archive only when the AI provider is configured.
 
-## Environment variables
+## Run locally
+1. Node.js 20+
+2. `npm install`
+3. Copy `.env.example` to `.env` and add server-side secrets.
+4. `npm start`
 
-Required for archive writes:
+## Render
+Connect this repository as a Node Web Service. Build command: `npm install`; start command: `npm start`.
+
+## Environment
 - `GITHUB_TOKEN`: fine-grained token with Contents read/write access to this repository.
+- `GITHUB_OWNER=fthlabz`
+- `GITHUB_REPO=4T`
+- `GITHUB_BRANCH=main`
+- `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`: leave blank until the exact analysis provider/model is approved.
+- `AI_MAX_TOKENS`: server-side hard cap, maximum 3,500.
 
-Required before AI analysis can run:
-- `AI_BASE_URL`: OpenAI-compatible API base URL, without trailing slash.
-- `AI_API_KEY`: provider key.
-- `AI_MODEL`: exact approved model identifier.
+Never place credentials in frontend code or commit real secrets. AI is not enabled until provider configuration is supplied. The Arabic source text is never generated, rewritten, or corrected by AI.
 
-Optional: `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_BRANCH`, `PORT`.
-
-Do not commit secrets. Add them only in Render's environment settings.
-
-## Run
-
-```bash
-npm install
-npm start
-```
-
-## Deploy to Render
-
-Create a Web Service connected to this repository. Build command: `npm install`. Start command: `npm start`. Runtime: Node 20+.
-
-## Current boundary
-
-The initial foundation includes the responsive home screen, health endpoint, GitHub JSON archive reader/writer, and cache-first analysis route. A verified Quran text source and complete surah/ayah index must be integrated before enabling random daily ayahs or generating analysis. The application must never invent Arabic Quran text. Research citations and uncertainty markers are required.
+See [SOURCES.md](SOURCES.md) for the pinned Quran text/font source and integrity rules.
