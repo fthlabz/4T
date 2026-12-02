@@ -7,6 +7,7 @@
   <meta name="description" content="4T — Tilavet, Tertil, Tedebbür, Tezekkür. Kur'an araştırma alanı.">
   <title>4T — Kur'an Araştırma</title>
   <style>
+@font-face{font-family:"HafsSmart";src:url("https://cdn.jsdelivr.net/gh/ibnhazm/KFGQPC@25f2f8886d6ad0b47190f252d9d7fb1e296f3231/hafs-smart/font/hafssmart.8.woff2") format("woff2");font-display:swap}
     :root{color-scheme:dark;--bg:#10100f;--gold:#c6a96b;--muted:#9b9589;--line:rgba(198,169,107,.22);--paper:#eee8dc}
     *{box-sizing:border-box}
     html,body{margin:0;min-height:100%;background:var(--bg);color:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -28,6 +29,8 @@
     .result{width:100%;max-width:560px;margin-top:24px;display:none;border-top:1px solid var(--line);padding-top:22px}
     .result h2{font-size:16px;font-weight:500;color:var(--gold)}
     .result pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#c9c1b3;font:12px/1.7 ui-monospace,monospace}
+    .arabic-verse{font-family:"HafsSmart",serif;font-size:clamp(30px,8vw,42px);line-height:2.1;text-align:right;color:var(--paper);direction:rtl;margin:22px 0}
+    .source-note{color:var(--muted);font-size:11px;line-height:1.7;text-align:left}
     @media(max-height:700px){.mark{margin-top:45px}.search{padding-top:50px}}
   </style>
 </head>
@@ -56,12 +59,15 @@
     async function openAyah(ref){
       message.textContent="Arşiv kontrol ediliyor…";result.style.display="none";
       try{
-        const response=await fetch("/api/ayah/"+encodeURIComponent(ref));
-        const data=await response.json();
-        if(!response.ok)throw new Error(data.error||"Bir hata oluştu.");
-        document.getElementById("heading").textContent=data.reference||ref;
-        document.getElementById("content").textContent=JSON.stringify(data,null,2);
-        result.style.display="block";message.textContent="Arşivden yüklendi.";
+        const archived=await fetch("/api/ayah/"+encodeURIComponent(ref));
+        if(archived.ok){const data=await archived.json();document.getElementById("heading").textContent=data.reference||ref;document.getElementById("content").textContent=JSON.stringify(data,null,2);result.style.display="block";message.textContent="Arşivlenmiş araştırma yüklendi.";return;}
+        const sourceResponse=await fetch("/api/source/"+encodeURIComponent(ref));const source=await sourceResponse.json();
+        if(!sourceResponse.ok)throw new Error(source.error||"Ayet kaynağına ulaşılamadı.");
+        document.getElementById("heading").textContent=source.reference+" · "+source.surahName;
+        const content=document.getElementById("content");content.textContent="";
+        const verse=document.createElement("div");verse.className="arabic-verse";verse.lang="ar";verse.dir="rtl";verse.textContent=source.arabic;
+        const note=document.createElement("p");note.className="source-note";note.textContent="Kaynak: "+source.source+" · Bu ayetin araştırma kaydı henüz arşivde yok.";
+        content.replaceWith(verse);verse.after(note);result.style.display="block";message.textContent="Orijinal ayet metni yüklendi.";
       }catch(error){message.textContent=error.message}
     }
     form.addEventListener("submit",event=>{
@@ -70,8 +76,10 @@
       if(!/^\d{1,3}:\d{1,3}$/.test(ref)){message.textContent="Sure:Ayet biçiminde yaz. Örnek: 2:255";return}
       openAyah(ref);
     });
-    document.getElementById("daily").addEventListener("click",()=>{
-      message.textContent="Günün ayeti için doğrulanmış Kur'an metin kaynağı bağlantısı kuruluyor.";
+    document.getElementById("daily").addEventListener("click",async()=>{
+      message.textContent="Günün ayeti seçiliyor…";
+      try{const response=await fetch("/api/daily");const verse=await response.json();if(!response.ok)throw new Error(verse.error||"Ayet seçilemedi.");await openAyah(verse.reference);}
+      catch(error){message.textContent=error.message}
     });
   </script>
 </body>
