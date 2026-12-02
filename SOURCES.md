@@ -20,3 +20,9 @@ KFGQPC `aya_text` alanı Hafs Smart yazı tipiyle birlikte gösterilir. Font-öz
 - Nüzul sebebi, kronoloji, etimoloji ve tasavvufi yorum gibi araştırma alanlarında kaynak desteği ve belirsizlik ayrıca belirtilir.
 
 Bu dosya, uygulamada kullanılan kaynak sürümünü ve veri işleme sınırlarını kaydeder. Dağıtımdan önce kaynak deposunun güncel lisans/atıf koşulları ayrıca doğrulanmalıdır.
+
+
+## Turkish meal data
+- The current application requests the Türkiye Diyanet Vakfı meal through the third-party KuranApp data service endpoint: `https://kuranapp.com/veri/translations/vakfi/surah-{number}.json`.
+- The service documents separate `vakfi`, `diyanet`, and `elmali` translation datasets. It is not an official Diyanet API.
+- The application labels the meal as Türkiye Diyanet Vakfı and preserves the provider attribution. Before public release, verify the returned verse text against the official Türkiye Diyanet Vakfı publication and confirm the applicable reuse terms. If the endpoint is unavailable or its response shape changes, the Arabic source reader remains usable and the meal area reports the issue rather than inventing a translation.
