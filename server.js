@@ -174,6 +174,19 @@ app.get("/api/source/:reference", async (req, res) => {
     res.json(publicVerse(verse));
   } catch (error) { res.status(error.status || 502).json({ error: error.message }); }
 });
+app.get("/api/source/surah/:number", async (req, res) => {
+  try {
+    const number = Number(req.params.number);
+    if (!Number.isInteger(number) || number < 1 || number > 114) {
+      return res.status(400).json({ error: "Geçerli bir sure numarası girin." });
+    }
+    const { rows } = await getQuranSource();
+    const verses = rows.filter(row => row.sura_no === number).map(publicVerse);
+    if (!verses.length) return res.status(404).json({ error: "Sure kaynağı bulunamadı." });
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.json({ surah: number, nameArabic: verses[0].surahNameArabic, count: verses.length, verses });
+  } catch (error) { res.status(error.status || 502).json({ error: error.message }); }
+});
 app.get("/api/random", async (_req, res) => {
   try {
     const { rows } = await getQuranSource();
