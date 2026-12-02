@@ -6,7 +6,8 @@ A mobile-first Qur'an research workspace. This repository is separate from the o
 - Responsive, dark, iPhone-first home screen.
 - KFGQPC Hafs Smart v8 Arabic source, pinned to a fixed upstream commit.
 - Hafs Smart font is used to render the source's original font-encoded `aya_text`.
-- Search and surah browsing display source Arabic verse-by-verse, with a separate Türkiye Diyanet Vakfı meal line when the meal provider is available.\n- Each verse has its own “Detaylı” control; research is generated on first request as bullet points, then read from its immutable GitHub JSON archive.
+- Search and surah browsing display source Arabic verse-by-verse, with a separate Türkiye Diyanet Vakfı meal line when the meal provider is available.
+- Each verse has its own “Detaylı” control; research is generated on first request as bullet points, then read from its immutable GitHub JSON archive.
 - The home screen does not expose a random-verse feature.
 - Express API keeps all credentials on the server.
 - GitHub JSON archive is cache-first and create-only: an existing ayah record is never overwritten.
@@ -14,8 +15,9 @@ A mobile-first Qur'an research workspace. This repository is separate from the o
 
 ## API
 - `GET /api/health` — service status.
-- `GET /api/source/2:255` — source text from KFGQPC.\n- `GET /api/source/surah/2` — complete surah, verse by verse.\n- `GET /api/translation/2:255` and `/api/translation/surah/2` — Türkiye Diyanet Vakfı meal data via the documented KuranApp data service.
-- `GET /api/random` — randomly selected source ayah.
+- `GET /api/source/2:255` — source text from KFGQPC.
+- `GET /api/source/surah/2` — complete surah, verse by verse.
+- `GET /api/translation/2:255` and `/api/translation/surah/2` — Türkiye Diyanet Vakfı meal data via the documented KuranApp data service.
 - `GET /api/ayah/2:255` — archived analysis.
 - `POST /api/analyze` — return archived analysis first; if absent, generate and archive only when the AI provider is configured.
 
