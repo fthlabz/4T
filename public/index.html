@@ -91,7 +91,7 @@
   <script>
     const form=document.getElementById("search"),field=document.getElementById("reference"),message=document.getElementById("message"),result=document.getElementById("result");
     const heading=document.getElementById("heading"),content=document.getElementById("content");
-    async function requestJSON(url){const response=await fetch(url);const data=await response.json();if(!response.ok)throw new Error(data.error||"İstek tamamlanamadı.");return data;}
+    async function requestJSON(url){const response=await fetch(url,{cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"İstek tamamlanamadı.");return data;}
     const sectionLabels={
       lafzi_meal:"Temel Meal ve Lafzî Çeviri",sarf_nahiv:"Morfolojik (Sarf) ve Nahiv Analizi",
       etimoloji_cahiliye:"Etimoloji ve Câhiliye Dönemi Kullanımı",kuran_ici_kok_ve_kavram_agi:"Kur’an İçi Kök ve Kavram Ağı",
