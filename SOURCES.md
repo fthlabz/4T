@@ -3,8 +3,10 @@
 ## Arapça metin ve yazı tipi
 
 - Kaynak ailesi: King Fahd Glorious Quran Printing Complex (KFGQPC), Hafs Smart v8.
-- Veri deposu: https://github.com/ibnhazm/KFGQPC
-- Veri dosyası: `hafs-smart/data/hafs_smart_v8.json`
+- İlk kaynak deposu: https://github.com/ibnhazm/KFGQPC
+- İlk kaynak dosyası: `hafs-smart/data/hafs_smart_v8.json`
+- 4T içindeki kalıcı arşiv: `data/quran/hafs_smart_v8.json` (6.236 ayet, 114 sure)
+- Arşiv, sabitlenmiş kaynak sürümünden alınmış; ayet metinleri değiştirilmeden ve JSON biçiminde saklanmıştır.
 - Yazı tipi: `hafs-smart/font/hafssmart.8.woff2`
 - Kullanılan kaynak sürümü sabitlenmiştir: `25f2f8886d6ad0b47190f252d9d7fb1e296f3231`.
 - Resmî kurum: https://qurancomplex.gov.sa/en/techquran/dev/
@@ -19,7 +21,7 @@ KFGQPC `aya_text` alanı Hafs Smart yazı tipiyle birlikte gösterilir. Font-öz
 - Mevcut bir ayet arşivi otomatik olarak güncellenmez veya üzerine yazılmaz.
 - Nüzul sebebi, kronoloji, etimoloji ve tasavvufi yorum gibi araştırma alanlarında kaynak desteği ve belirsizlik ayrıca belirtilir.
 
-Bu dosya, uygulamada kullanılan kaynak sürümünü ve veri işleme sınırlarını kaydeder. Dağıtımdan önce kaynak deposunun güncel lisans/atıf koşulları ayrıca doğrulanmalıdır.
+Resmî KFGQPC dijital mushaf kullanım sayfası, dijital nüshanın yazılım ve internet sitelerinde kullanımına ücretsiz izin verildiğini bildirir: https://qurancomplex.gov.sa/mushaf-printing. Arşivdeki veri dosyası ayrıca kaynak deposunun sabitlenmiş sürümüne bağlanır; metin alanları değiştirilmemiştir.
 
 
 ## Turkish meal data
