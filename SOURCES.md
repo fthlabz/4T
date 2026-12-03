@@ -25,10 +25,14 @@ Resmî KFGQPC dijital mushaf kullanım sayfası, dijital nüshanın yazılım ve
 
 
 ## Turkish meal data
-- The application uses the Diyanet İşleri Başkanlığı Meali (Yeni) edition, identified by the `diyanetisleriyeni` translation slug.
-- Delivery source: `https://kuran-meali.com.tr/api/v1`; API documentation: https://kuran-meali.com.tr/gelistiriciler
-- Single-ayah requests use `/verses/{surah}/{ayah}?translations=diyanetisleriyeni`, so the returned text is tied to the requested verse.
-- Full-surah requests use `/surahs/{surah}?translations=diyanetisleriyeni&all=1` and map each translation by its verse number.
-- The previous AlQuran Cloud `tr.diyanet` edition was removed: it exposed the Diyanet Vakfı text with a combined paragraph repeated across verses 4:117–119, not the separate Diyanet İşleri Başkanlığı Meali (Yeni).
-- The AI model never generates or rewrites the displayed meal. If the upstream API returns missing or invalid data, the app reports the meal as unavailable.
-- The translation is attributed to Diyanet İşleri Başkanlığı; the delivery API is a third-party structured API, not a direct Diyanet endpoint.
+
+- Translation: Turkish Translation - Rowwad Translation Center.
+- Translation key: `turkish_rwwad`.
+- Publisher/source platform: QuranEnc.com (Encyclopedia of the Noble Quran).
+- Translation version recorded for this integration: `1.0.8` (QuranEnc dashboard, updated 2026-12-01).
+- Browse page: https://quranenc.com/en/browse/turkish_rwwad
+- API documentation: https://quranenc.com/tr/home/api/index.html.md
+- Single-ayah endpoint: `/api/v1/translation/aya/turkish_rwwad/{surah}/{ayah}`.
+- Full-surah endpoint: `/api/v1/translation/sura/turkish_rwwad/{surah}`.
+- QuranEnc permits downloading and republishing translation contents subject to its stated conditions: do not modify, add to, or delete content; clearly credit the publisher and QuranEnc.com; include the version; preserve transcript information; notify QuranEnc of translation notes; keep the translation updated to the latest source version; and do not place inappropriate advertisements alongside the translation.
+- The AI model never generates or rewrites the displayed meal. The API response is validated against the requested surah and ayah before being displayed.
