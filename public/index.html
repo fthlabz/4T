@@ -88,33 +88,74 @@
     @media(max-width:520px){.pillar{padding:11px 0}.pillar h2{font-size:19px}.pillar p{font-size:12px}.page-title{font-size:21px}}
 
     @media(max-height:700px){.mark{margin-top:45px}.search{padding-top:50px}}
+
+    /* 4T ana ekran — kullanıcının onayladığı 1.0 tasarım sistemi */
+    .home-premium{min-height:100svh;min-height:100dvh;box-sizing:border-box;padding:26px 18px 22px;background:#0e0e0d;color:#ece6da;display:flex;flex-direction:column;border-radius:0}
+    .home-heading{text-align:center;margin-top:22px;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.4;letter-spacing:.02em;color:#c6a96b;font-weight:400}
+    .home-divider{width:28px;height:1px;background:rgba(198,169,107,.6);margin:14px auto 0}
+    .home-hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:220px}
+    .home-logo{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:88px;line-height:1;letter-spacing:-.04em;font-weight:400;color:#ece6da}
+    .home-logo .gold-letter{color:#c6a96b}
+    .home-terms{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:28px;text-align:center}
+    .home-term{min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+    .home-term span{font-size:12px;line-height:1.35;color:#ece6da;white-space:nowrap}
+    .home-term small{font-size:11px;line-height:1.4;color:#8a8478;white-space:nowrap}
+    .home-actions{width:100%;max-width:520px;margin:0 auto}
+    .home-actions .search{padding:0;margin:0}
+    .home-field{height:54px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 18px;background:#181816;border:1px solid #2b2a26;border-radius:20px}
+    .home-field-icon{flex:0 0 auto;color:#c6a96b;font-size:21px;line-height:1}
+    .home-field input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:transparent;color:#ece6da;font:400 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .home-field input::placeholder{color:#77726a;opacity:1}
+    .home-submit{border:0;background:transparent;color:#c6a96b;font-size:20px;padding:8px 0 8px 8px}
+    .surah-field{margin-top:10px}
+    .surah-field select{width:100%;height:100%;border:0;outline:0;background:transparent;color:#77726a;font:400 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;appearance:none}
+    .surah-field select option{background:#181816;color:#ece6da}
+    #message{font-size:11px;line-height:1.5;color:#8a8478;margin:5px 4px 0}
+    .home-footer-divider{width:28px;height:1px;background:rgba(198,169,107,.6);margin:20px auto 10px}
+    .home-footer{text-align:center;font-size:11px;line-height:1.7;color:#77726a}
+    .home-author{margin-top:4px;color:#8a8478}
+    .home-copyright{color:#5d5951}
+    @media(max-width:370px){.home-premium{padding-left:14px;padding-right:14px}.home-term span{font-size:11px}.home-term small{font-size:10px}.home-logo{font-size:80px}}
+    @media(max-height:700px){.home-heading{margin-top:5px}.home-hero{min-height:180px}.home-logo{font-size:76px}.home-terms{margin-top:20px}}
+    .research-item .research-subtitle{font-family:Georgia,"Times New Roman",serif;font-size:14px;color:#c6a96b;margin:13px 0 5px}
   </style>
 </head>
 <body>
   <main>
-    <section class="home-view" id="homeView">
-      <header class="brandbar">
-        <div class="brand-symbol" aria-hidden="true">ت</div>
-        <div><div class="brand-name">4T</div><div class="brand-sub">KUR’AN ARAŞTIRMA PLATFORMU</div></div>
+    <section class="home-view home-premium" id="homeView">
+      <header class="home-heading">
+        <div>Akademik Kur’an</div>
+        <div>araştırma ve anlama</div>
       </header>
-      <section class="pillars" aria-label="4T yaklaşımı">
-        <article class="pillar"><div class="pillar-top"><span class="pillar-no">01</span><h2>Tilavet</h2></div><p>Kur’an-ı Kerim’i usulüne uygun, doğru ve güzel okumak.</p></article>
-        <article class="pillar"><div class="pillar-top"><span class="pillar-no">02</span><h2>Tertil</h2></div><p>Ayetleri ölçülü, düzenli ve dikkatle; anlamını gözeterek okumak.</p></article>
-        <article class="pillar"><div class="pillar-top"><span class="pillar-no">03</span><h2>Tedebbür</h2></div><p>Ayetlerin anlamı, bağlamı ve işaret ettikleri üzerinde düşünmek.</p></article>
-        <article class="pillar"><div class="pillar-top"><span class="pillar-no">04</span><h2>Tezekkür</h2></div><p>Kur’an’ın hatırlattıklarından öğüt almak ve onları hayata taşımak.</p></article>
-      </section>
-      <section class="home-tools" aria-label="Kur’an arama">
-      <form class="search" id="search">
-        <div class="searchline">
-          <input id="reference" type="text" inputmode="text" autocapitalize="sentences" autocomplete="off" placeholder="Örn. Bakara 6 veya 2:255" aria-label="Sure adı ve ayet numarası">
-          <button class="go" aria-label="Ara" type="submit">⌕</button>
+      <div class="home-divider" aria-hidden="true"></div>
+      <section class="home-hero" aria-label="4T yaklaşımı">
+        <div class="home-logo" aria-label="4T"><span>4</span><span class="gold-letter">T</span></div>
+        <div class="home-terms">
+          <div class="home-term"><span>Tilavet</span><small>Okuma</small></div>
+          <div class="home-term"><span>Tertil</span><small>Düzenli okuma</small></div>
+          <div class="home-term"><span>Tedebbür</span><small>Derin düşünme</small></div>
+          <div class="home-term"><span>Tezekkür</span><small>Öğüt alma</small></div>
         </div>
-        <div id="message" role="status"></div>
-      </form>
-      <section class="surah-area" aria-label="Sure seçimi">
-        <label class="picker-label" for="surahPicker">SURE LİSTESİ</label>
-        <select class="surah-picker" id="surahPicker"><option value="">Bir sure seçin</option></select>
       </section>
+      <section class="home-actions" aria-label="Kur’an arama">
+        <form class="search" id="search">
+          <div class="home-field searchline">
+            <span class="home-field-icon" aria-hidden="true">⌕</span>
+            <input id="reference" type="text" inputmode="text" autocapitalize="sentences" autocomplete="off" placeholder="Ayet ara, örneğin 2:255" aria-label="Sure adı ve ayet numarası">
+            <button class="home-submit" aria-label="Ara" type="submit">→</button>
+          </div>
+          <div id="message" role="status"></div>
+        </form>
+        <div class="home-field surah-field">
+          <span class="home-field-icon" aria-hidden="true">☷</span>
+          <select id="surahPicker" aria-label="Sure seç"><option value="">Sure seç</option></select>
+        </div>
+        <div class="home-footer-divider" aria-hidden="true"></div>
+        <footer class="home-footer">
+          <div>Kur’an’ın daha iyi anlaşılması için tasarlandı.</div>
+          <div class="home-author">Yapımcı: Fatih Sarı</div>
+          <div class="home-copyright">© 2026 Tüm hakları saklıdır</div>
+        </footer>
       </section>
     </section>
     <section class="reader-view" id="readerView" hidden>
@@ -137,7 +178,7 @@
     const heading=document.getElementById("heading"),content=document.getElementById("content"),readerTitle=document.getElementById("readerTitle");
     async function requestJSON(url){const response=await fetch(url,{cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"İstek tamamlanamadı.");return data;}
     const sectionLabels={
-      lafzi_meal:"Temel Meal ve Lafzî Çeviri",sarf_nahiv:"Morfolojik (Sarf) ve Nahiv Analizi",
+      lafzi_meal:"Lafzî Çeviri",sarf_nahiv:"Morfolojik (Sarf) ve Nahiv Analizi",
       etimoloji_cahiliye:"Etimoloji ve Câhiliye Dönemi Kullanımı",kuran_ici_kok_ve_kavram_agi:"Kur’an İçi Kök ve Kavram Ağı",
       nuzul_kronolojisi:"Nüzul Kronolojisi",esbab_i_nuzul:"Esbâb-ı Nüzûl ve Tarihsel Bağlam",
       siyak_sibak:"Siyak ve Sibak","kuranin_kuranla_tefsiri":"Kur’an’ın Kur’an’la Tefsiri",
@@ -145,8 +186,10 @@
       isari_tasavvufi:"İşârî ve Tasavvufi Yorum",semantik_karsitlik:"Semantik Karşıtlıklar"
     };
     function makeResearchPanel(){const panel=document.createElement("div");panel.className="research-panel";const status=document.createElement("p");status.className="research-status";panel.append(status);return {panel,status};}
-    function appendResearch(doc,panel){
-      const status=panel.querySelector(".research-status");panel.replaceChildren();if(status)panel.append(status);const sections=doc.sections||{};
+    function appendResearch(doc,panel,baseMeal=""){
+      const status=panel.querySelector(".research-status");panel.replaceChildren();if(status)panel.append(status);
+      if(baseMeal){const base=document.createElement("section");base.className="research-item";const title=document.createElement("h3");title.textContent="Temel Meal · Elmalılı Hamdi Yazır";const p=document.createElement("p");p.textContent=baseMeal;base.append(title,p);panel.append(base);}
+      const sections=doc.sections||{};
       Object.entries(sectionLabels).forEach(([key,label])=>{const value=sections[key];if(value==null||value==="")return;const item=document.createElement("section");item.className="research-item";const title=document.createElement("h3");title.textContent=label;item.append(title);const entries=typeof value==="object"?Object.entries(value):[["",value]];
         entries.forEach(([sub,valueText])=>{if(sub){const subhead=document.createElement("h3");subhead.textContent=sub.replaceAll("_"," ");item.append(subhead);}
           const lines=String(valueText??"").split("\n").map(line=>line.trim()).filter(Boolean);
@@ -157,11 +200,11 @@
       if(Array.isArray(doc.sources)&&doc.sources.length){const el=document.createElement("div");el.className="research-sources";el.textContent="KAYNAKLAR · BAĞIMSIZ TEYİT GEREKİR\n"+doc.sources.map(x=>typeof x==="string"?x:JSON.stringify(x)).join("\n");panel.append(el);}
       if(Array.isArray(doc.uncertainties)&&doc.uncertainties.length){const el=document.createElement("div");el.className="research-sources";el.textContent="İHTİLAFLI / TEYİDE MUHTAÇ NOKTALAR\n"+doc.uncertainties.join("\n");panel.append(el);}
     }
-    async function showResearch(reference,button,panel,status){
+    async function showResearch(reference,button,panel,status,baseMeal=""){
       button.disabled=true;button.textContent="Araştırma hazırlanıyor…";panel.classList.add("open");status.textContent="Önce GitHub arşivi kontrol ediliyor…";
       try{let doc;try{doc=await requestJSON("/api/ayah/"+encodeURIComponent(reference));}catch(error){if(!/arşivde yok/i.test(error.message))throw error;}
         if(!doc){status.textContent="Bu ayet ilk kez araştırılıyor. AI araştırmayı hazırlıyor…";let accessKey=sessionStorage.getItem("4t-analysis-access-key")||"";if(!accessKey){accessKey=window.prompt("Yeni analiz için 4T analiz erişim anahtarını girin:")||"";if(!accessKey)throw new Error("Yeni analiz için erişim anahtarı gerekli.");sessionStorage.setItem("4t-analysis-access-key",accessKey);}const response=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json","X-4T-Access-Key":accessKey},body:JSON.stringify({reference})});const payload=await response.json();if(response.status===401)sessionStorage.removeItem("4t-analysis-access-key");if(!response.ok)throw new Error(payload.error||"Araştırma oluşturulamadı.");doc=payload.document;}
-        appendResearch(doc,panel);status.textContent="Araştırma GitHub JSON arşivinden yüklendi. Sonraki açılışlarda tekrar AI çalışmayacak.";button.textContent="Araştırmayı Gizle";button.disabled=false;
+        appendResearch(doc,panel,baseMeal);status.textContent="Araştırma GitHub JSON arşivinden yüklendi. Sonraki açılışlarda tekrar AI çalışmayacak.";button.textContent="Araştırmayı Gizle";button.disabled=false;
       }catch(error){status.textContent=error.message;button.textContent="Yeniden Dene";button.disabled=false;}
     }
     function createVerseCard(verse,meal,reference,mealError=""){
@@ -171,12 +214,12 @@
       const mealText=document.createElement("p");mealText.className="meal-text";mealText.textContent=(meal|| (mealError?"Meal alınamadı: "+mealError:"Bu ayetin Elmalılı özgün meali şu anda yerel arşivden alınamadı.")).replace(/\\[\\d+\\]/g,"").trim();card.append(mealText);
       const button=document.createElement("button");button.className="detail-button";button.type="button";button.textContent="Detaylı";card.append(button);
       const {panel,status}=makeResearchPanel();card.append(panel);
-      button.addEventListener("click",()=>{if(panel.classList.contains("open")&&button.textContent==="Araştırmayı Gizle"){panel.classList.remove("open");button.textContent="Detaylı";return;}showResearch(reference,button,panel,status);});
+      button.addEventListener("click",()=>{if(panel.classList.contains("open")&&button.textContent==="Araştırmayı Gizle"){panel.classList.remove("open");button.textContent="Detaylı";return;}showResearch(reference,button,panel,status,meal||"");});
       return card;
     }
     function renderAyah(data,archived,meal,mealError=""){
       heading.textContent=data.reference;content.replaceChildren();const card=createVerseCard(data,meal,data.reference,mealError);content.append(card);
-      if(archived){const button=card.querySelector(".detail-button"),panel=card.querySelector(".research-panel"),status=card.querySelector(".research-status");appendResearch(archived,panel);panel.classList.add("open");status.textContent="Araştırma GitHub JSON arşivinden yüklendi.";button.textContent="Araştırmayı Gizle";}
+      if(archived){const button=card.querySelector(".detail-button"),panel=card.querySelector(".research-panel"),status=card.querySelector(".research-status");appendResearch(archived,panel,meal||"");panel.classList.add("open");status.textContent="Araştırma GitHub JSON arşivinden yüklendi.";button.textContent="Araştırmayı Gizle";}
       result.style.display="block";readerTitle.textContent=data.reference;showReader();
     }
     async function openAyah(ref){
