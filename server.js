@@ -78,60 +78,57 @@ async function getSourceVerse(reference) {
   }
   return verse;
 }
-const quranEncMealCache = new Map();
-const QURANENC_API_BASE = "https://quranenc.com/api/v1";
-const QURANENC_TRANSLATION_ID = "turkish_rwwad";
-const QURANENC_TRANSLATION_VERSION = "1.0.4";
+const ELMALILI_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "elmalili_original_tr.json");
+const ELMALILI_SOURCE = "Elmalılı Muhammed Hamdi Yazır — özgün Türkçe meali";
+const ELMALILI_VERSION = "1935–1938 özgün metin · Türkiye'de kamu malı";
+let elmaliliArchivePromise;
 
-async function fetchQuranEncApi(path) {
-  const url = `${QURANENC_API_BASE}/${path}`;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
-  try {
-    const response = await fetch(url, { signal: controller.signal, headers: { "Accept": "application/json" } });
-    if (!response.ok) {
-      const detail = (await response.text()).slice(0, 240);
-      throw new Error(`QuranEnc HTTP ${response.status}: ${detail || "Meal servisi yanıt vermedi."}`);
-    }
-    return await response.json();
-  } finally { clearTimeout(timer); }
-}
-
-function extractQuranEncText(data, expectedSurah, expectedAyah) {
-  const row = data?.result;
-  if (!row || Number(row.sura) !== expectedSurah || Number(row.aya) !== expectedAyah ||
-      typeof row.translation !== "string" || !row.translation.trim()) {
-    throw new Error(`QuranEnc kaynağında ${expectedSurah}:${expectedAyah} için geçerli meal bulunamadı.`);
+async function getElmaliliArchive() {
+  if (!elmaliliArchivePromise) {
+    elmaliliArchivePromise = (async () => {
+      const raw = await readFile(ELMALILI_ARCHIVE_PATH, "utf8");
+      const archive = JSON.parse(raw);
+      if (!Array.isArray(archive.verses) || archive.verses.length !== 6236) {
+        throw new Error("Elmalılı yerel meal arşivinin bütünlük kontrolü başarısız.");
+      }
+      const byReference = new Map();
+      for (const item of archive.verses) {
+        if (!Array.isArray(item) || item.length !== 3) continue;
+        const [surah, ayah, text] = item;
+        if (!Number.isInteger(surah) || surah < 1 || surah > 114 ||
+            !Number.isInteger(ayah) || ayah < 1 ||
+            typeof text !== "string" || !text.trim()) continue;
+        const reference = `${surah}:${ayah}`;
+        if (byReference.has(reference)) throw new Error(`Elmalılı arşivinde yinelenen ayet: ${reference}`);
+        byReference.set(reference, text);
+      }
+      if (byReference.size !== 6236) throw new Error("Elmalılı arşivindeki 6.236 ayetin tamamı doğrulanamadı.");
+      return { archive, byReference };
+    })().catch(error => { elmaliliArchivePromise = null; throw error; });
   }
-  return row.translation.trim();
+  return elmaliliArchivePromise;
 }
 
-async function getQuranEncAyah(surahNumber, ayahNumber) {
+async function getElmaliliAyah(surahNumber, ayahNumber) {
+  const { byReference } = await getElmaliliArchive();
   const reference = `${surahNumber}:${ayahNumber}`;
-  if (quranEncMealCache.has(reference)) return quranEncMealCache.get(reference);
-  const task = (async () => {
-    const data = await fetchQuranEncApi(`translation/aya/${QURANENC_TRANSLATION_ID}/${surahNumber}/${ayahNumber}?without_footnotes_symbols=1`);
-    return extractQuranEncText(data, surahNumber, ayahNumber);
-  })().catch(error => { quranEncMealCache.delete(reference); throw error; });
-  quranEncMealCache.set(reference, task);
-  if (quranEncMealCache.size > 1000) quranEncMealCache.delete(quranEncMealCache.keys().next().value);
-  return task;
+  const text = byReference.get(reference);
+  if (!text) {
+    const error = new Error(`Elmalılı arşivinde ${reference} ayeti bulunamadı.`);
+    error.status = 404;
+    throw error;
+  }
+  return text;
 }
 
-async function getQuranEncSurah(surahNumber) {
-  const data = await fetchQuranEncApi(`translation/sura/${QURANENC_TRANSLATION_ID}/${surahNumber}`);
-  if (!Array.isArray(data?.result) || !data.result.length) {
-    throw new Error("QuranEnc meal servisi sure ayetlerini beklenen biçimde döndürmedi.");
-  }
+async function getElmaliliSurah(surahNumber) {
+  const { byReference } = await getElmaliliArchive();
   const translations = {};
-  for (const verse of data.result) {
-    const number = Number(verse?.aya);
-    if (!Number.isInteger(number) || number < 1 || Number(verse?.sura) !== surahNumber ||
-        typeof verse?.translation !== "string" || !verse.translation.trim()) continue;
-    translations[String(number)] = verse.translation.trim();
-    quranEncMealCache.set(`${surahNumber}:${number}`, Promise.resolve(verse.translation.trim()));
+  for (const [reference, text] of byReference) {
+    const [surah, ayah] = reference.split(":").map(Number);
+    if (surah === surahNumber) translations[String(ayah)] = text;
   }
-  if (!Object.keys(translations).length) throw new Error("QuranEnc meal servisinden sure mealleri alınamadı.");
+  if (!Object.keys(translations).length) throw new Error("Elmalılı arşivinde bu sureye ait meal bulunamadı.");
   return translations;
 }
 
@@ -233,17 +230,17 @@ app.get("/api/translation/surah/:number", async (req, res) => {
   try {
     const number = Number(req.params.number);
     if (!Number.isInteger(number) || number < 1 || number > 114) return res.status(400).json({ error: "Geçerli bir sure numarası girin." });
-    const translations = await getQuranEncSurah(number);
+    const translations = await getElmaliliSurah(number);
     res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
-    res.json({ surah: number, source: "Rowwad Tercüme Merkezi Türkçe Meali", sourceUrl: "https://quranenc.com/en/browse/turkish_rwwad", sourceVersion: QURANENC_TRANSLATION_VERSION, translations });
+    res.json({ surah: number, source: ELMALILI_SOURCE, sourceUrl: "https://github.com/fthlabz/4T/blob/main/data/quran/elmalili_original_tr.json", sourceVersion: ELMALILI_VERSION, translations });
   } catch (error) { res.status(error.name === "AbortError" ? 504 : 502).json({ error: error.message }); }
 });
 app.get("/api/translation/:reference", async (req, res) => {
   try {
     const verse = await getSourceVerse(req.params.reference);
-    const meal = await getQuranEncAyah(verse.sura_no, verse.aya_no);
+    const meal = await getElmaliliAyah(verse.sura_no, verse.aya_no);
     res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
-    res.json({ reference: `${verse.sura_no}:${verse.aya_no}`, translation: meal, source: "Rowwad Tercüme Merkezi Türkçe Meali", sourceUrl: `https://quranenc.com/api/v1/translation/aya/${QURANENC_TRANSLATION_ID}/${verse.sura_no}/${verse.aya_no}`, sourceVersion: QURANENC_TRANSLATION_VERSION });
+    res.json({ reference: `${verse.sura_no}:${verse.aya_no}`, translation: meal, source: ELMALILI_SOURCE, sourceUrl: "https://github.com/fthlabz/4T/blob/main/data/quran/elmalili_original_tr.json", sourceVersion: ELMALILI_VERSION });
   } catch (error) { res.status(error.status || (error.name === "AbortError" ? 504 : 502)).json({ error: error.message }); }
 });
 app.get("/api/source/surah/:number", async (req, res) => {
