@@ -64,29 +64,28 @@
 
 
     [hidden]{display:none!important}
+    .reader-view{width:100%;max-width:760px;margin:0 auto}
+    .page-head{display:flex;align-items:center;gap:15px;padding:8px 0 25px;border-bottom:1px solid var(--line);margin-bottom:25px}
+    .back-button{border:1px solid rgba(198,169,107,.3);border-radius:11px;background:rgba(255,255,255,.025);color:#d7c8aa;padding:11px 13px;font-size:12px;white-space:nowrap;cursor:pointer}
+    .page-title{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:400;color:#eee5d4;margin:0}
+    .page-subtitle{font-size:11px;color:var(--muted);margin-top:5px}
     .home-view,.search-view{width:100%;max-width:760px;margin:0 auto}
     .brandbar{display:flex;align-items:center;gap:13px;padding:8px 0 24px;border-bottom:1px solid var(--line)}
     .brand-symbol{width:44px;height:44px;border:1px solid rgba(198,169,107,.48);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-family:"hafssmart8",serif;font-size:29px}
     .brand-name{font-size:16px;letter-spacing:.24em;color:#eee5d4;font-weight:600}
     .brand-sub{font-size:9px;letter-spacing:.16em;color:var(--muted);margin-top:5px}
-    .hero{padding:clamp(48px,10vh,88px) 0 38px;max-width:690px}
-    .eyebrow{font-size:10px;letter-spacing:.2em;color:var(--gold);margin:0 0 18px}
-    .hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,7vw,58px);line-height:1.13;letter-spacing:-.035em;font-weight:400;color:#f0e9dc;margin:0;max-width:650px}
-    .hero h1 span{color:var(--gold)}
-    .hero-copy{font-size:14px;line-height:1.9;color:#aaa294;max-width:560px;margin:22px 0 0}
-    .home-tools{display:grid;grid-template-columns:1fr;gap:12px;margin:4px 0 28px}
+    .home-tools{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 28px}
     .home-tools .search,.home-tools .surah-area{max-width:100%;margin:0;padding:15px 16px;border:1px solid rgba(198,169,107,.22);border-radius:14px;background:rgba(255,255,255,.025)}
     .home-tools .searchline{border-radius:10px}
     .home-tools .surah-picker{height:49px}
-    .pillars{display:flex;flex-direction:column;gap:0;margin:8px 0 24px}
+    .pillars{display:flex;flex-direction:column;gap:0;margin:26px 0 25px}
     .pillar{min-height:0;padding:13px 0;border:0;border-bottom:1px solid rgba(198,169,107,.14);border-radius:0;background:none}
     .pillar:last-child{border-bottom:0}
     .pillar-top{display:block;margin:0 0 4px}
     .pillar-no{display:none}
     .pillar h2{font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:400;color:#e9dfcc;margin:0}
     .pillar p{font-size:12px;line-height:1.75;color:#aaa294;margin:0}
-    .home-foot{font-size:10px;line-height:1.7;color:#777166;letter-spacing:.04em;text-align:center;padding-top:16px}
-    @media(max-width:520px){.pillar{padding:11px 0}.pillar h2{font-size:19px}.pillar p{font-size:12px}.hero{padding:32px 0 24px}.hero-copy{font-size:13px;margin-top:13px}}
+    @media(max-width:520px){.pillar{padding:11px 0}.pillar h2{font-size:19px}.pillar p{font-size:12px}.page-title{font-size:21px}}
 
     @media(max-height:700px){.mark{margin-top:45px}.search{padding-top:50px}}
   </style>
@@ -98,11 +97,12 @@
         <div class="brand-symbol" aria-hidden="true">ت</div>
         <div><div class="brand-name">4T</div><div class="brand-sub">KUR’AN ARAŞTIRMA PLATFORMU</div></div>
       </header>
-      <div class="hero">
-        <p class="eyebrow">TİLAVET · TERTİL · TEDEBBÜR · TEZEKKÜR</p>
-        <h1>Kur’an’ı oku.<br><span>Anla. Üzerinde düşün.</span></h1>
-        <p class="hero-copy">Kur’an-ı Kerim’i doğru okumak, ayetlerin anlam dünyasını kavramak ve üzerinde derinlemesine düşünmek için hazırlanmış bir araştırma alanı.</p>
-      </div>
+      <section class="pillars" aria-label="4T yaklaşımı">
+        <article class="pillar"><div class="pillar-top"><span class="pillar-no">01</span><h2>Tilavet</h2></div><p>Kur’an-ı Kerim’i usulüne uygun, doğru ve güzel okumak.</p></article>
+        <article class="pillar"><div class="pillar-top"><span class="pillar-no">02</span><h2>Tertil</h2></div><p>Ayetleri ölçülü, düzenli ve dikkatle; anlamını gözeterek okumak.</p></article>
+        <article class="pillar"><div class="pillar-top"><span class="pillar-no">03</span><h2>Tedebbür</h2></div><p>Ayetlerin anlamı, bağlamı ve işaret ettikleri üzerinde düşünmek.</p></article>
+        <article class="pillar"><div class="pillar-top"><span class="pillar-no">04</span><h2>Tezekkür</h2></div><p>Kur’an’ın hatırlattıklarından öğüt almak ve onları hayata taşımak.</p></article>
+      </section>
       <section class="home-tools" aria-label="Kur’an arama">
       <form class="search" id="search">
         <div class="searchline">
@@ -116,23 +116,25 @@
         <select class="surah-picker" id="surahPicker"><option value="">Bir sure seçin</option></select>
       </section>
       </section>
+      <section class="reader-view" id="readerView" hidden>
+        <header class="page-head">
+          <button class="back-button" id="backHome" type="button">← Ana Menü</button>
+          <div><h1 class="page-title" id="readerTitle">Sure ve Ayet</h1><div class="page-subtitle">Kur’an metni ve meal</div></div>
+        </header>
       <section class="result" id="result">
         <h2 id="heading"></h2>
         <div id="content"></div>
       </section>
-      <section class="pillars" aria-label="4T yaklaşımı">
-        <article class="pillar"><div class="pillar-top"><span class="pillar-no">01</span><h2>Tilavet</h2></div><p>Kur’an-ı Kerim’i usulüne uygun, doğru ve güzel okumak.</p></article>
-        <article class="pillar"><div class="pillar-top"><span class="pillar-no">02</span><h2>Tertil</h2></div><p>Ayetleri ölçülü, düzenli ve dikkatle; anlamını gözeterek okumak.</p></article>
-        <article class="pillar"><div class="pillar-top"><span class="pillar-no">03</span><h2>Tedebbür</h2></div><p>Ayetlerin anlamı, bağlamı ve işaret ettikleri üzerinde düşünmek.</p></article>
-        <article class="pillar"><div class="pillar-top"><span class="pillar-no">04</span><h2>Tezekkür</h2></div><p>Kur’an’ın hatırlattıklarından öğüt almak ve onları hayata taşımak.</p></article>
       </section>
-      <div class="home-foot">4T · Kur’an metni ve meal kaynak gösterilerek sunulur.</div>
     </section>
   </main>
   <script>
-    const homeView=document.getElementById("homeView");
+    const homeView=document.getElementById("homeView"),readerView=document.getElementById("readerView");
+    function showHome(){readerView.hidden=true;homeView.hidden=false;window.scrollTo({top:0,behavior:"instant"});}
+    function showReader(){homeView.hidden=true;readerView.hidden=false;window.scrollTo({top:0,behavior:"instant"});}
+    document.getElementById("backHome").addEventListener("click",showHome);
     const form=document.getElementById("search"),field=document.getElementById("reference"),message=document.getElementById("message"),result=document.getElementById("result");
-    const heading=document.getElementById("heading"),content=document.getElementById("content");
+    const heading=document.getElementById("heading"),content=document.getElementById("content"),readerTitle=document.getElementById("readerTitle");
     async function requestJSON(url){const response=await fetch(url,{cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"İstek tamamlanamadı.");return data;}
     const sectionLabels={
       lafzi_meal:"Temel Meal ve Lafzî Çeviri",sarf_nahiv:"Morfolojik (Sarf) ve Nahiv Analizi",
@@ -175,7 +177,7 @@
     function renderAyah(data,archived,meal,mealError=""){
       heading.textContent=data.reference;content.replaceChildren();const card=createVerseCard(data,meal,data.reference,mealError);content.append(card);
       if(archived){const button=card.querySelector(".detail-button"),panel=card.querySelector(".research-panel"),status=card.querySelector(".research-status");appendResearch(archived,panel);panel.classList.add("open");status.textContent="Araştırma GitHub JSON arşivinden yüklendi.";button.textContent="Araştırmayı Gizle";}
-      result.style.display="block";
+      result.style.display="block";readerTitle.textContent=data.reference;showReader();
     }
     async function openAyah(ref){
       message.textContent="Ayet ve meal kaynakları yükleniyor…";result.style.display="none";
@@ -205,7 +207,7 @@
         heading.textContent=surah.number+". "+surah.name;content.replaceChildren();
         const meta=document.createElement("div");meta.className="meta";meta.textContent=data.count+" AYET · KFGQPC HAFS SMART"+(mealData?" · ELMALILI TÜRKÇE MEALİ":"");content.append(meta);
         data.verses.forEach(verse=>content.append(createVerseCard(verse,mealData?.translations?.[String(verse.ayah)]||"",surah.number+":"+verse.ayah)));
-        result.style.display="block";message.textContent=mealError?"Sure açıldı; meal kaynağı şu anda erişilemiyor: "+mealError:surah.name+" suresi · "+data.count+" ayet ve meal yüklendi. Her ayetin araştırması ayrı açılır.";
+        result.style.display="block";readerTitle.textContent=surah.name;showReader();message.textContent=mealError?"Sure açıldı; meal kaynağı şu anda erişilemiyor: "+mealError:surah.name+" suresi · "+data.count+" ayet ve meal yüklendi. Her ayetin araştırması ayrı açılır.";
       }catch(error){message.textContent=error.message;}
     }
     surahPicker.addEventListener("change",()=>{const surah=surahs.find(s=>s.number===Number(surahPicker.value));if(surah)openSurah(surah);});
