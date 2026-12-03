@@ -1,4 +1,5 @@
 import express from "express";
+import { timingSafeEqual } from "node:crypto";
 import path from "node:path";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -8,6 +9,8 @@ const PORT = Number(process.env.PORT || 3000);
 const OWNER = process.env.GITHUB_OWNER || "fthlabz";
 const REPO = process.env.GITHUB_REPO || "4T";
 const BRANCH = process.env.GITHUB_BRANCH || "main";
+const ARCHIVE_BRANCH = process.env.ARCHIVE_BRANCH || "research-archive";
+const ANALYZE_DAILY_LIMIT = Math.min(100, Math.max(1, Number(process.env.ANALYZE_DAILY_LIMIT || 25)));
 const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
@@ -17,6 +20,7 @@ const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
 
 app.disable("x-powered-by");
+app.set("trust proxy", 1);
 app.use((req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -25,16 +29,53 @@ app.use((req, res, next) => {
 });
 app.use(express.json({ limit: "80kb" }));
 const requestCounts = new Map();
+const analyzeMinuteCounts = new Map();
+let analyzeDaily = { day: new Date().toISOString().slice(0, 10), total: 0, byIp: new Map() };
+const analysisLocks = new Map();
+
 app.use("/api", (req, res, next) => {
   const key = req.ip || "unknown";
   const now = Date.now();
+  for (const [ip, entry] of requestCounts) if (now - entry.start > 60000) requestCounts.delete(ip);
   const entry = requestCounts.get(key) || { start: now, count: 0 };
   if (now - entry.start > 60000) { entry.start = now; entry.count = 0; }
   entry.count += 1;
   requestCounts.set(key, entry);
-  if (entry.count > 20) return res.status(429).json({ error: "Çok sık istek gönderildi. Bir dakika sonra tekrar dene." });
+  if (entry.count > 60) return res.status(429).json({ error: "Çok sık istek gönderildi. Bir dakika sonra tekrar dene." });
   next();
 });
+
+function hasValidAnalysisAccess(req) {
+  const expected = process.env.ANALYZE_ACCESS_TOKEN || "";
+  const supplied = req.get("x-4t-access-key") || "";
+  if (!expected || !supplied) return false;
+  const expectedBuffer = Buffer.from(expected);
+  const suppliedBuffer = Buffer.from(supplied);
+  return expectedBuffer.length === suppliedBuffer.length && timingSafeEqual(expectedBuffer, suppliedBuffer);
+}
+function requireAnalysisAccess(req, res, next) {
+  if (!process.env.ANALYZE_ACCESS_TOKEN) return res.status(503).json({ error: "Analiz erişim anahtarı Render ortamında tanımlanmamış." });
+  if (!hasValidAnalysisAccess(req)) return res.status(401).json({ error: "Analiz erişim anahtarı geçersiz. Yeniden gir." });
+  next();
+}
+function analyzeRateLimit(req, res, next) {
+  const ip = req.ip || "unknown";
+  const now = Date.now();
+  for (const [key, entry] of analyzeMinuteCounts) if (now - entry.start > 60000) analyzeMinuteCounts.delete(key);
+  const minute = analyzeMinuteCounts.get(ip) || { start: now, count: 0 };
+  if (now - minute.start > 60000) { minute.start = now; minute.count = 0; }
+  minute.count += 1;
+  analyzeMinuteCounts.set(ip, minute);
+  if (minute.count > 3) return res.status(429).json({ error: "Bir dakikada en fazla 3 yeni analiz isteği gönderilebilir." });
+  const day = new Date().toISOString().slice(0, 10);
+  if (analyzeDaily.day !== day) analyzeDaily = { day, total: 0, byIp: new Map() };
+  const ipCount = analyzeDaily.byIp.get(ip) || 0;
+  if (analyzeDaily.total >= ANALYZE_DAILY_LIMIT) return res.status(429).json({ error: "Günlük toplam yeni analiz sınırına ulaşıldı. Arşiv kayıtları okunmaya devam eder." });
+  if (ipCount >= 5) return res.status(429).json({ error: "Bu bağlantı için günlük yeni analiz sınırına ulaşıldı." });
+  analyzeDaily.total += 1;
+  analyzeDaily.byIp.set(ip, ipCount + 1);
+  next();
+}
 app.use(express.static(path.join(__dirname, "public")));
 
 let sourcePromise;
@@ -171,7 +212,7 @@ async function githubRequest(url, options = {}) {
   return response.status === 204 ? null : response.json();
 }
 async function readArchive(reference) {
-  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${archivePath(reference)}?ref=${encodeURIComponent(BRANCH)}`;
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${archivePath(reference)}?ref=${encodeURIComponent(ARCHIVE_BRANCH)}`;
   const headers = { Accept: "application/vnd.github+json" };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const response = await fetch(url, { headers });
@@ -183,7 +224,7 @@ async function readArchive(reference) {
 async function saveArchive(reference, document) {
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${archivePath(reference)}`;
   const headers = { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GITHUB_TOKEN}` };
-  const existing = await fetch(`${url}?ref=${encodeURIComponent(BRANCH)}`, { headers });
+  const existing = await fetch(`${url}?ref=${encodeURIComponent(ARCHIVE_BRANCH)}`, { headers });
   if (existing.ok) {
     const error = new Error("Bu ayetin arşiv kaydı zaten var; mevcut kayıt korunuyor.");
     error.status = 409;
@@ -197,7 +238,7 @@ async function saveArchive(reference, document) {
       body: JSON.stringify({
         message: `Add Quran research ${reference}`,
         content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
-        branch: BRANCH
+        branch: ARCHIVE_BRANCH
       })
     });
   } catch (error) {
@@ -274,14 +315,6 @@ app.get("/api/source/surah/:number", async (req, res) => {
     res.json({ surah: number, nameArabic: verses[0].surahNameArabic, count: verses.length, verses });
   } catch (error) { res.status(error.status || 502).json({ error: error.message }); }
 });
-app.get("/api/random", async (_req, res) => {
-  try {
-    const { rows } = await getQuranSource();
-    const verse = rows[Math.floor(Math.random() * rows.length)];
-    res.setHeader("Cache-Control", "no-store");
-    res.json(publicVerse(verse));
-  } catch (error) { res.status(502).json({ error: error.message }); }
-});
 app.get("/api/ayah/:reference", async (req, res) => {
   try {
     await getSourceVerse(req.params.reference);
@@ -290,12 +323,22 @@ app.get("/api/ayah/:reference", async (req, res) => {
     res.json(document);
   } catch (error) { res.status(error.status || 502).json({ error: error.message }); }
 });
-app.post("/api/analyze", async (req, res) => {
+app.post("/api/analyze", requireAnalysisAccess, analyzeRateLimit, async (req, res) => {
   const reference = req.body?.reference;
+  let activeLock = null;
+  let releaseLock = null;
   try {
     const verse = await getSourceVerse(reference);
     const archived = await readArchive(reference);
     if (archived) return res.json({ source: "archive", document: archived });
+    const running = analysisLocks.get(reference);
+    if (running) {
+      await running;
+      const completed = await readArchive(reference);
+      if (completed) return res.json({ source: "archive", document: completed });
+    }
+    activeLock = new Promise(resolve => { releaseLock = resolve; });
+    analysisLocks.set(reference, activeLock);
     if (!process.env.GITHUB_TOKEN) return res.status(503).json({ error: "GitHub arşiv anahtarı tanımlı değil; analiz başlatılmadı." });
     if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
@@ -310,7 +353,6 @@ Yalnızca JSON döndür:
 {
  "reference": "${reference}",
  "arabic": ${JSON.stringify(verse.aya_text)},
- "translation": "",
  "sections": {
   "lafzi_meal": "",
   "sarf_nahiv": "",
@@ -328,7 +370,7 @@ Yalnızca JSON döndür:
  "sources": [],
  "uncertainties": []
 }
-Kaynak künyelerini eser, müellif ve mümkünse bölüm/cilt/sayfa düzeyinde yaz; kaynak uydurma. Her sections alanını Türkçe, akademik ve maddeli yaz: her maddenin başına "- " koy ve maddeleri satır sonuyla ayır. Her başlıkta konuya uygun sayıda madde üret; veri veya kaynak yoksa kesin hüküm vermek yerine "Kaynaklarda doğrulanamadı" diye belirt. İhtilaflı nüzul rivayetlerini kesin bilgi gibi yazma.`;
+Kaynakları yalnızca güvenle tanımlayabildiğin eser ve müelliflerle belirt; doğrulayamadığın sayfa, cilt, hadis veya madde numarası ekleme. Emin değilsen künyeyi boş bırak ve uncertainties alanında teyit gerektiğini yaz. Her sections alanını Türkçe, akademik ve maddeli yaz: her maddenin başına "- " koy ve maddeleri satır sonuyla ayır. Her başlıkta konuya uygun sayıda madde üret; veri veya kaynak yoksa kesin hüküm vermek yerine "Kaynaklarda doğrulanamadı" diye belirt. İhtilaflı nüzul rivayetlerini kesin bilgi gibi yazma.`;
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
@@ -363,6 +405,7 @@ Kaynak künyelerini eser, müellif ve mümkünse bölüm/cilt/sayfa düzeyinde y
     const cleaned = raw.replace(/^\`\`\`(?:json)?\s*/i, "").replace(/\`\`\`\s*$/, "");
     const document = JSON.parse(cleaned);
     if (!document || typeof document !== "object" || !document.sections) throw new Error("AI analiz çıktısının yapısı geçersiz.");
+    delete document.translation;
     document.reference = reference;
     document.arabic = verse.aya_text;
     document.source = "KFGQPC Hafs Smart v0.8";
@@ -371,9 +414,20 @@ Kaynak künyelerini eser, müellif ve mümkünse bölüm/cilt/sayfa düzeyinde y
     await saveArchive(reference, document);
     res.status(201).json({ source: "generated-and-archived", document });
   } catch (error) {
+    if (error.status === 409 && reference) {
+      try {
+        const completed = await readArchive(reference);
+        if (completed) return res.json({ source: "archive", document: completed });
+      } catch {}
+    }
     res.status(error.status || 502).json({
       error: error.name === "AbortError" ? "Analiz zaman aşımına uğradı." : error.message
     });
+  } finally {
+    if (activeLock) {
+      if (analysisLocks.get(reference) === activeLock) analysisLocks.delete(reference);
+      releaseLock?.();
+    }
   }
 });
 
