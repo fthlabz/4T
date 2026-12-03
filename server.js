@@ -372,7 +372,7 @@ Yalnızca JSON döndür:
  "sources": [],
  "uncertainties": []
 }
-Kaynakları yalnızca güvenle tanımlayabildiğin eser ve müelliflerle belirt; doğrulayamadığın sayfa, cilt, hadis veya madde numarası ekleme. Emin değilsen künyeyi boş bırak ve uncertainties alanında teyit gerektiğini yaz. Her sections alanını Türkçe, akademik ve maddeli yaz: her maddenin başına "- " koy ve maddeleri satır sonuyla ayır. Her başlıkta konuya uygun sayıda madde üret; veri veya kaynak yoksa kesin hüküm vermek yerine "Kaynaklarda doğrulanamadı" diye belirt. İhtilaflı nüzul rivayetlerini kesin bilgi gibi yazma.`;
+Kaynakları yalnızca güvenle tanımlayabildiğin eser ve müelliflerle belirt; doğrulayamadığın sayfa, cilt, hadis veya madde numarası ekleme. Emin değilsen künyeyi boş bırak ve uncertainties alanında teyit gerektiğini yaz. lafzi_meal alanında ayetin Arapça ibarelerini sırasıyla kelime veya anlamlı kelime gruplarına ayır; her birinin karşısına bağlamdaki temel Türkçe karşılığını yaz. Harf, edat, zamir ve fiil çekimlerini atlama; bir kelimenin kök anlamı ile bağlamdaki kullanımını karıştırma. Bu alan Elmalılı mealini tekrar etmesin; yalnızca lafzî karşılıkları versin. Temel meal uygulamada Elmalılı yerel arşivinden ayrı gösterilir. Her sections alanını Türkçe, akademik ve maddeli yaz: her maddenin başına "- " koy ve maddeleri satır sonuyla ayır. Her başlıkta konuya uygun sayıda madde üret; veri veya kaynak yoksa kesin hüküm vermek yerine "Kaynaklarda doğrulanamadı" diye belirt. İhtilaflı nüzul rivayetlerini kesin bilgi gibi yazma.`;
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
