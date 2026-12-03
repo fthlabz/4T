@@ -24,15 +24,18 @@ KFGQPC `aya_text` alanı Hafs Smart yazı tipiyle birlikte gösterilir. Font-öz
 Resmî KFGQPC dijital mushaf kullanım sayfası, dijital nüshanın yazılım ve internet sitelerinde kullanımına ücretsiz izin verildiğini bildirir: https://qurancomplex.gov.sa/mushaf-printing. Arşivdeki veri dosyası ayrıca kaynak deposunun sabitlenmiş sürümüne bağlanır; metin alanları değiştirilmemiştir.
 
 
-## Turkish meal data — simplified Elmalılı
+## Turkish meal data
 
-- Display name: Elmalılı Hamdi Yazır Meali — Sadeleştirilmiş.
-- Provider: KuranMeali.com.tr public REST API.
-- API documentation: https://kuran-meali.com.tr/gelistiriciler
-- Translation slug: `elmalilisade`.
-- 4T retrieves the selected verse or surah on demand through the provider API; this edition is not copied into the 4T GitHub repository or the local JSON archive.
-- Attribution is displayed in the 4T reading view. The API documentation describes the service as free and intended for mobile applications, web projects and research; the provider's API terms and any underlying rights-holder conditions remain applicable.
-- This simplified edition is distinct from Elmalılı's original public-domain text. The original edition remains separately available and unchanged.
+- Translation: Turkish Translation - Rowwad Translation Center.
+- Translation key: `turkish_rwwad`.
+- Publisher/source platform: QuranEnc.com (Encyclopedia of the Noble Quran).
+- Translation version recorded for this integration: `1.0.4` (QuranEnc source page).
+- Browse page: https://quranenc.com/en/browse/turkish_rwwad
+- API documentation: https://quranenc.com/tr/home/api/index.html.md
+- Single-ayah endpoint: `/api/v1/translation/aya/turkish_rwwad/{surah}/{ayah}`.
+- Full-surah endpoint: `/api/v1/translation/sura/turkish_rwwad/{surah}`.
+- QuranEnc permits downloading and republishing translation contents subject to its stated conditions: do not modify, add to, or delete content; clearly credit the publisher and QuranEnc.com; include the version; preserve transcript information; notify QuranEnc of translation notes; keep the translation updated to the latest source version; and do not place inappropriate advertisements alongside the translation.
+- The AI model never generates or rewrites the displayed meal. The API response is validated against the requested surah and ayah before being displayed.
 
 ## Turkish meal archive — Elmalılı original
 
