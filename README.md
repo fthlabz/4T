@@ -39,7 +39,6 @@ Render Environment değişkenleri:
 - `GITHUB_TOKEN`: bu depoda Contents read/write yetkili fine-grained token.
 - `GITHUB_OWNER=fthlabz`
 - `GITHUB_REPO=4T`
-- `GITHUB_BRANCH=main` — kaynak kod dalı.
 - `ARCHIVE_BRANCH=research-archive` — AI araştırma ve revizyon arşivi dalı.
 - `AI_BASE_URL=https://api.openai.com/v1`
 - `AI_MODEL=gpt-6-luna`
