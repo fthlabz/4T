@@ -79,71 +79,6 @@ async function getSourceVerse(reference) {
   return verse;
 }
 const ELMALILI_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "elmalili_original_tr.json");
-const SIMPLIFIED_MEAL_API = "https://kuran-meali.com.tr/api/v1";
-const SIMPLIFIED_MEAL_SOURCE = "Elmalılı Hamdi Yazır Meali — Sadeleştirilmiş";
-const SIMPLIFIED_MEAL_SOURCE_URL = "https://kuran-meali.com.tr/gelistiriciler";
-const simplifiedMealCache = new Map();
-
-async function fetchSimplifiedMeal(pathname) {
-  const cached = simplifiedMealCache.get(pathname);
-  if (cached && cached.expiresAt > Date.now()) return cached.value;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
-  try {
-    const response = await fetch(`${SIMPLIFIED_MEAL_API}${pathname}`, {
-      signal: controller.signal,
-      headers: { Accept: "application/json" }
-    });
-    if (!response.ok) throw new Error(`Sadeleştirilmiş meal servisi HTTP ${response.status} yanıtı verdi.`);
-    const payload = await response.json();
-    if (!payload || payload.success === false || !payload.data) {
-      throw new Error("Sadeleştirilmiş meal servisinden geçerli veri alınamadı.");
-    }
-    simplifiedMealCache.set(pathname, { value: payload.data, expiresAt: Date.now() + 6 * 60 * 60 * 1000 });
-    return payload.data;
-  } catch (error) {
-    if (error.name === "AbortError") throw new Error("Sadeleştirilmiş meal servisi zaman aşımına uğradı.");
-    throw error;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-function findSimplifiedTranslation(translations) {
-  if (Array.isArray(translations)) {
-    const item = translations.find(entry =>
-      entry?.slug === "elmalilisade" ||
-      /elmalılı.*sadeleştirilmiş/i.test(entry?.name || "")
-    );
-    return typeof item?.text === "string" ? item.text.trim() : "";
-  }
-  if (translations && typeof translations === "object") {
-    const item = translations.elmalilisade;
-    if (typeof item === "string") return item.trim();
-    if (typeof item?.text === "string") return item.text.trim();
-  }
-  return "";
-}
-
-async function getSimplifiedAyah(surahNumber, ayahNumber) {
-  const data = await fetchSimplifiedMeal(`/verses/${surahNumber}/${ayahNumber}?translations=elmalilisade`);
-  const text = findSimplifiedTranslation(data.translations);
-  if (!text) throw new Error(`Sadeleştirilmiş mealde ${surahNumber}:${ayahNumber} kaydı bulunamadı.`);
-  return text;
-}
-
-async function getSimplifiedSurah(surahNumber) {
-  const data = await fetchSimplifiedMeal(`/surahs/${surahNumber}?translations=elmalilisade&all=1`);
-  if (!Array.isArray(data.verses)) throw new Error("Sadeleştirilmiş meal servisinin sure yanıtı beklenen biçimde değil.");
-  const translations = {};
-  for (const verse of data.verses) {
-    const number = Number(verse.verse_number ?? verse.ayah_number ?? verse.number);
-    const text = findSimplifiedTranslation(verse.translations);
-    if (Number.isInteger(number) && number > 0 && text) translations[String(number)] = text;
-  }
-  if (!Object.keys(translations).length) throw new Error("Bu sure için sadeleştirilmiş meal verisi bulunamadı.");
-  return translations;
-}
 const ELMALILI_SOURCE = "Elmalılı Muhammed Hamdi Yazır — özgün Türkçe meali";
 const ELMALILI_VERSION = "1935–1938 özgün metin · Türkiye'de kamu malı";
 let elmaliliArchivePromise;
@@ -280,8 +215,6 @@ app.get("/api/health", (_req, res) => {
     ok: true,
     app: "4T",
     source: "Local KFGQPC Hafs Smart archive",
-    simplifiedMealSource: SIMPLIFIED_MEAL_SOURCE,
-    simplifiedMealApi: SIMPLIFIED_MEAL_API,
     archiveConfigured: Boolean(process.env.GITHUB_TOKEN),
     analysisConfigured: Boolean(AI_BASE_URL && AI_MODEL && !AI_MODEL_BLOCKED && process.env.AI_API_KEY)
   });
@@ -291,35 +224,6 @@ app.get("/api/source/:reference", async (req, res) => {
     const verse = await getSourceVerse(req.params.reference);
     res.setHeader("Cache-Control", "public, max-age=86400");
     res.json(publicVerse(verse));
-  } catch (error) { res.status(error.status || 502).json({ error: error.message }); }
-});
-app.get("/api/translation/simplified/surah/:number", async (req, res) => {
-  try {
-    const number = Number(req.params.number);
-    if (!Number.isInteger(number) || number < 1 || number > 114) return res.status(400).json({ error: "Geçerli bir sure numarası girin." });
-    const translations = await getSimplifiedSurah(number);
-    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
-    res.json({
-      surah: number,
-      source: SIMPLIFIED_MEAL_SOURCE,
-      sourceUrl: SIMPLIFIED_MEAL_SOURCE_URL,
-      provider: "KuranMeali.com.tr Açık API",
-      translations
-    });
-  } catch (error) { res.status(502).json({ error: error.message }); }
-});
-app.get("/api/translation/simplified/:reference", async (req, res) => {
-  try {
-    const verse = await getSourceVerse(req.params.reference);
-    const translation = await getSimplifiedAyah(verse.sura_no, verse.aya_no);
-    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
-    res.json({
-      reference: `${verse.sura_no}:${verse.aya_no}`,
-      translation,
-      source: SIMPLIFIED_MEAL_SOURCE,
-      sourceUrl: SIMPLIFIED_MEAL_SOURCE_URL,
-      provider: "KuranMeali.com.tr Açık API"
-    });
   } catch (error) { res.status(error.status || 502).json({ error: error.message }); }
 });
 app.get("/api/translation/surah/:number", async (req, res) => {
