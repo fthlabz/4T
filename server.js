@@ -81,7 +81,7 @@ async function getSourceVerse(reference) {
 const quranEncMealCache = new Map();
 const QURANENC_API_BASE = "https://quranenc.com/api/v1";
 const QURANENC_TRANSLATION_ID = "turkish_rwwad";
-const QURANENC_TRANSLATION_VERSION = "1.0.8";
+const QURANENC_TRANSLATION_VERSION = "1.0.4";
 
 async function fetchQuranEncApi(path) {
   const url = `${QURANENC_API_BASE}/${path}`;
@@ -89,7 +89,10 @@ async function fetchQuranEncApi(path) {
   const timer = setTimeout(() => controller.abort(), 15000);
   try {
     const response = await fetch(url, { signal: controller.signal, headers: { "Accept": "application/json" } });
-    if (!response.ok) throw new Error(`QuranEnc meal servisi HTTP ${response.status} döndürdü.`);
+    if (!response.ok) {
+      const detail = (await response.text()).slice(0, 240);
+      throw new Error(`QuranEnc HTTP ${response.status}: ${detail || "Meal servisi yanıt vermedi."}`);
+    }
     return await response.json();
   } finally { clearTimeout(timer); }
 }
@@ -107,7 +110,7 @@ async function getQuranEncAyah(surahNumber, ayahNumber) {
   const reference = `${surahNumber}:${ayahNumber}`;
   if (quranEncMealCache.has(reference)) return quranEncMealCache.get(reference);
   const task = (async () => {
-    const data = await fetchQuranEncApi(`translation/aya/${QURANENC_TRANSLATION_ID}/${surahNumber}/${ayahNumber}`);
+    const data = await fetchQuranEncApi(`translation/aya/${QURANENC_TRANSLATION_ID}/${surahNumber}/${ayahNumber}?without_footnotes_symbols=1`);
     return extractQuranEncText(data, surahNumber, ayahNumber);
   })().catch(error => { quranEncMealCache.delete(reference); throw error; });
   quranEncMealCache.set(reference, task);
