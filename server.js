@@ -1,5 +1,6 @@
 import express from "express";
 import path from "node:path";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const app = express();
@@ -13,7 +14,7 @@ const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(3500, Math.max(500, Number(process.env.AI_MAX_TOKENS || 3500)));
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
-const KFGQPC_URL = `https://raw.githubusercontent.com/ibnhazm/KFGQPC/${KFGQPC_COMMIT}/hafs-smart/data/hafs_smart_v8.json`;
+const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
 
 app.disable("x-powered-by");
 app.use((req, res, next) => {
@@ -40,24 +41,21 @@ let sourcePromise;
 async function getQuranSource() {
   if (!sourcePromise) {
     sourcePromise = (async () => {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 20000);
-      try {
-        const response = await fetch(KFGQPC_URL, { signal: controller.signal });
-        if (!response.ok) throw new Error("KFGQPC ayet kaynağına ulaşılamadı.");
-        const rows = await response.json();
-        if (!Array.isArray(rows) || rows.length !== 6236) throw new Error("KFGQPC kaynak verisinin bütünlük kontrolü başarısız.");
-        const byReference = new Map();
-        for (const row of rows) {
-          if (Number.isInteger(row.sura_no) && Number.isInteger(row.aya_no) &&
-              typeof row.aya_text === "string" && row.aya_text.length > 0 &&
-              typeof row.aya_text_emlaey === "string" && row.aya_text_emlaey.length > 0) {
-            byReference.set(`${row.sura_no}:${row.aya_no}`, row);
-          }
+      const raw = await readFile(KFGQPC_ARCHIVE_PATH, "utf8");
+      const rows = JSON.parse(raw);
+      if (!Array.isArray(rows) || rows.length !== 6236) {
+        throw new Error("Yerel KFGQPC arşivinin bütünlük kontrolü başarısız.");
+      }
+      const byReference = new Map();
+      for (const row of rows) {
+        if (Number.isInteger(row.sura_no) && Number.isInteger(row.aya_no) &&
+            typeof row.aya_text === "string" && row.aya_text.length > 0 &&
+            typeof row.aya_text_emlaey === "string" && row.aya_text_emlaey.length > 0) {
+          byReference.set(`${row.sura_no}:${row.aya_no}`, row);
         }
-        if (byReference.size !== 6236) throw new Error("KFGQPC ayet sayısı doğrulanamadı.");
-        return { rows, byReference };
-      } finally { clearTimeout(timer); }
+      }
+      if (byReference.size !== 6236) throw new Error("Yerel KFGQPC arşivindeki ayet sayısı doğrulanamadı.");
+      return { rows, byReference };
     })().catch(error => { sourcePromise = null; throw error; });
   }
   return sourcePromise;
@@ -238,7 +236,7 @@ app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,
     app: "4T",
-    source: "KFGQPC Hafs Smart",
+    source: "Local KFGQPC Hafs Smart archive",
     archiveConfigured: Boolean(process.env.GITHUB_TOKEN),
     analysisConfigured: Boolean(AI_BASE_URL && AI_MODEL && !AI_MODEL_BLOCKED && process.env.AI_API_KEY)
   });
