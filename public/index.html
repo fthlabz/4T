@@ -198,7 +198,7 @@
       const card=document.createElement("article");card.className="verse-card";const ref=document.createElement("div");ref.className="verse-ref";ref.textContent=reference;card.append(ref);
       const arabic=document.createElement("div");arabic.className="ayah";arabic.lang="ar";arabic.dir="rtl";arabic.textContent=verse.arabic;card.append(arabic);
       const label=document.createElement("div");label.className="meal-label";label.textContent=mealSource==="simplified"?"ELMALILI HAMDI YAZIR · SADELEŞTİRİLMİŞ MEAL":"ELMALILI HAMDI YAZIR · ÖZGÜN TÜRKÇE MEALİ";card.append(label);
-      const mealText=document.createElement("p");mealText.className="meal-text";mealText.textContent=(meal|| (mealError?"Meal alınamadı: "+mealError:"Bu ayetin seçilen Elmalılı meali şu anda kaynaktan alınamadı.")).replace(/\\[\\d+\\]/g,"").trim();card.append(mealText);
+      const mealText=document.createElement("p");mealText.className="meal-text";mealText.textContent=(meal|| (mealError?"Meal alınamadı: "+mealError:"Bu ayetin seçilen Elmalılı meali şu anda kaynaktan alınamadı.")).replace(/\[\d+\]/g,"").trim();card.append(mealText);
       if(mealSource==="simplified"){const note=document.createElement("div");note.className="source-note";note.textContent="Kaynak: KuranMeali.com.tr · Elmalılı sadeleştirilmiş meal · API üzerinden anlık alınır.";card.append(note);}
       const button=document.createElement("button");button.className="detail-button";button.type="button";button.textContent="Detaylı";card.append(button);
       const {panel,status}=makeResearchPanel();card.append(panel);
