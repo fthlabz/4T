@@ -42,7 +42,7 @@ Connect this repository as a Node Web Service. Build command: `npm install`; sta
 
 Never place credentials in frontend code or commit real secrets. The configured analysis model is GPT-6 Luna. The API request uses reasoning effort `low`, JSON response mode, and a 3,500-token completion cap. The Arabic source text and displayed Rowwad meal are never generated, rewritten, or corrected by AI.
 
-See [SOURCES.md](SOURCES.md) for source provenance and integrity rules. Arabic text is served from the repository archive. The Turkish meal is retrieved from the Kuran Meali API `diyanetisleriyeni` edition and isolated by ayah number; it is never substituted with adjacent verses or AI-generated text.
+See [SOURCES.md](SOURCES.md) for source provenance and integrity rules. Arabic text is served from the repository archive. The Turkish meal is retrieved from QuranEnc's `turkish_rwwad` edition and validated by surah and ayah number; it is never substituted with adjacent verses or AI-generated text.
 
 
 ## Meal source
