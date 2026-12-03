@@ -154,7 +154,7 @@
             lines.forEach(line=>{const li=document.createElement("li");li.textContent=line.replace(/^[-•*]\s*/,"");ul.append(li);});item.append(ul);
           }else{const p=document.createElement("p");p.textContent=lines[0]||"";item.append(p);}
         });panel.append(item);});
-      if(Array.isArray(doc.sources)&&doc.sources.length){const el=document.createElement("div");el.className="research-sources";el.textContent="KAYNAKLAR\n"+doc.sources.map(x=>typeof x==="string"?x:JSON.stringify(x)).join("\n");panel.append(el);}
+      if(Array.isArray(doc.sources)&&doc.sources.length){const el=document.createElement("div");el.className="research-sources";el.textContent="KAYNAKLAR · BAĞIMSIZ TEYİT GEREKİR\n"+doc.sources.map(x=>typeof x==="string"?x:JSON.stringify(x)).join("\n");panel.append(el);}
       if(Array.isArray(doc.uncertainties)&&doc.uncertainties.length){const el=document.createElement("div");el.className="research-sources";el.textContent="İHTİLAFLI / TEYİDE MUHTAÇ NOKTALAR\n"+doc.uncertainties.join("\n");panel.append(el);}
     }
     async function showResearch(reference,button,panel,status){

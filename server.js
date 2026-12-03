@@ -411,6 +411,7 @@ Kaynakları yalnızca güvenle tanımlayabildiğin eser ve müelliflerle belirt;
     document.reference = reference;
     document.arabic = verse.aya_text;
     document.source = "KFGQPC Hafs Smart v0.8";
+    document.sourceVerification = "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.";
     document.sourceCommit = KFGQPC_COMMIT;
     document.createdAt = new Date().toISOString();
     await saveArchive(reference, document);
