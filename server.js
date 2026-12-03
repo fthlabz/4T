@@ -210,6 +210,24 @@ async function saveArchive(reference, document) {
   }
 }
 
+
+async function saveRevision(reference, revision) {
+  const [surah, ayah] = reference.split(":").map(Number);
+  const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
+  const revisionPath = `revisions/${surah}/${ayah}/${timestamp}.json`;
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${revisionPath}`;
+  await githubRequest(url, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: `Add research revision note ${reference}`,
+      content: Buffer.from(JSON.stringify(revision, null, 2), "utf8").toString("base64"),
+      branch: ARCHIVE_BRANCH
+    })
+  });
+  return revisionPath;
+}
+
 app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,
@@ -356,6 +374,31 @@ Kaynak künyelerini eser, müellif ve mümkünse bölüm/cilt/sayfa düzeyinde y
     res.status(error.status || 502).json({
       error: error.name === "AbortError" ? "Analiz zaman aşımına uğradı." : error.message
     });
+  }
+});
+
+
+app.post("/api/revisions/:reference", requireAnalysisAccess, async (req, res) => {
+  try {
+    await getSourceVerse(req.params.reference);
+    const note = typeof req.body?.note === "string" ? req.body.note.trim() : "";
+    const corrections = req.body?.corrections;
+    if (!note || note.length > 2000) return res.status(400).json({ error: "Düzeltme notu 1–2.000 karakter olmalı." });
+    if (corrections != null && (typeof corrections !== "object" || Array.isArray(corrections))) {
+      return res.status(400).json({ error: "Düzeltmeler JSON nesnesi olmalı." });
+    }
+    const revision = {
+      reference: req.params.reference,
+      note,
+      corrections: corrections || {},
+      createdAt: new Date().toISOString(),
+      type: "manual-review-revision",
+      supersedes: "none; original archive record remains immutable"
+    };
+    const path = await saveRevision(req.params.reference, revision);
+    res.status(201).json({ ok: true, path, revision });
+  } catch (error) {
+    res.status(error.status || 502).json({ error: error.message });
   }
 });
 

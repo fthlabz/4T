@@ -1,49 +1,59 @@
 # 4T — Tilavet · Tertil · Tedebbür · Tezekkür
 
-A mobile-first Qur'an research workspace. This repository is separate from the older `igra-oku` project.
+4T, iPhone öncelikli bir Kur'an okuma ve araştırma uygulamasıdır.
 
-## Current foundation
-- Responsive, dark, iPhone-first home screen.
-- KFGQPC Hafs Smart v8 Arabic text is archived locally at `data/quran/hafs_smart_v8.json` (6,236 verses, 114 surahs), pinned to a fixed upstream commit.
-- Hafs Smart font is used to render the source's original font-encoded `aya_text`.
-- Search and surah browsing read Arabic text from the repository archive. The Rowwad Translation Center Turkish translation (turkish_rwwad) is retrieved from QuranEnc's structured API; its displayed text is never generated or rewritten by AI.
-- Each verse has its own “Detaylı” control; research is generated on first request as bullet points, then read from its immutable GitHub JSON archive.
-- The home screen does not expose a random-verse feature.
-- Express API keeps all credentials on the server.
-- GitHub JSON archive is cache-first and create-only: an existing ayah record is never overwritten.
-- Request rate limit and request-body limit are enabled; AI output is capped at 3,500 tokens.
+## Veri mimarisi
+- Arapça metin: KFGQPC Hafs Smart v8, 6.236 ayetlik yerel JSON arşivi: `data/quran/hafs_smart_v8.json`.
+- Türkçe meal: Elmalılı Muhammed Hamdi Yazır'ın özgün Türkçe metni, 6.236 ayetlik yerel JSON arşivi: `data/quran/elmalili_original_tr.json`.
+- Arapça metin ve meal AI ile üretilmez veya yeniden yazılmaz.
+- AI yalnızca kullanıcı bir ayette “Detaylı” seçeneğine bastığında, arşivde kayıt yoksa araştırma üretir.
+- Araştırma ilk üretimden sonra GitHub `research-archive` dalına ayet başına JSON olarak yazılır. Mevcut kayıtlar create-only mantığıyla korunur; analiz kayıtları uygulamanın `main` dalına yazılmaz.
+- Aynı ayet için eşzamanlı isteklerde ikinci istek arşiv kaydını bekler ve oluşan kaydı döndürür.
+- Kaynak künyeleri model tarafından doğrulanmış kabul edilmez. Emin olunmayan sayfa/cilt/madde bilgisi üretilmemesi istenir.
+- Manuel düzeltmeler, asıl analiz JSON'unu değiştirmeden `revisions/` altında ayrı JSON dosyaları olarak saklanır.
 
 ## API
-- `GET /api/health` — service status.
-- `GET /api/source/2:255` — source text from the local KFGQPC archive.
-- `GET /api/source/surah/2` — complete surah from the local KFGQPC archive.
-- `GET /api/translation/2:255` and `/api/translation/surah/2` — exact-ayah Rowwad Turkish translation through QuranEnc API.
-- `GET /api/ayah/2:255` — archived analysis.
-- `POST /api/analyze` — return archived analysis first; if absent, generate and archive only when the AI provider is configured.
+- `GET /api/health` — servis ve yapılandırma durumu.
+- `GET /api/source/2:255` — KFGQPC yerel Arapça metni.
+- `GET /api/source/surah/2` — surenin Arapça metni.
+- `GET /api/translation/2:255` ve `/api/translation/surah/2` — yerel Elmalılı meali.
+- `GET /api/ayah/2:255` — arşivlenmiş araştırma.
+- `POST /api/analyze` — erişim anahtarı ve hız sınırlarıyla ilk analiz üretimi.
+- `POST /api/revisions/2:255` — erişim anahtarıyla, mevcut analizi değiştirmeyen manuel revizyon kaydı.
 
-## Run locally
-1. Node.js 20+
-2. `npm install`
-3. Copy `.env.example` to `.env` and add server-side secrets.
-4. `npm start`
+## Güvenlik ve maliyet sınırları
+- Express, Render proxy arkasında istemci IP'sini doğru kullanmak için `trust proxy=1` ayarıyla çalışır.
+- API genel sınırı IP başına dakikada 60 istektir; eski sayaç girdileri temizlenir.
+- Yeni AI analizleri: IP başına dakikada 3, IP başına günde 5, tüm servis için günde varsayılan 25.
+- Günlük sayaçlar tek Render sürecinin belleğinde tutulur; süreç yeniden başladığında sıfırlanır. Kalıcı veya çoklu instance kotası değildir.
+- Yeni analiz ve revizyon uçları `ANALYZE_ACCESS_TOKEN` ister. Anahtar frontend koduna gömülmez; ilk yeni analizde kullanıcıdan istenir ve yalnızca o oturumun sessionStorage alanında tutulur.
+- İstek gövdesi 80 KB, AI tamamlanma çıktısı en fazla 3.500 token ile sınırlandırılır.
+- Astra modeli sunucu tarafında engellenmiştir.
 
-## Render
-Connect this repository as a Node Web Service. Build command: `npm install`; start command: `npm start`.
+## Render yapılandırması
+Build command: `npm install`  
+Start command: `npm start`  
+Node.js: 20+
 
-## Environment
-- `GITHUB_TOKEN`: fine-grained token with Contents read/write access to this repository.
+Render Environment değişkenleri:
+- `GITHUB_TOKEN`: bu depoda Contents read/write yetkili fine-grained token.
 - `GITHUB_OWNER=fthlabz`
 - `GITHUB_REPO=4T`
-- `GITHUB_BRANCH=main`
+- `GITHUB_BRANCH=main` — kaynak kod dalı.
+- `ARCHIVE_BRANCH=research-archive` — AI araştırma ve revizyon arşivi dalı.
 - `AI_BASE_URL=https://api.openai.com/v1`
 - `AI_MODEL=gpt-6-luna`
-- `AI_API_KEY`: OpenAI API key stored only in Render Environment.
-- `AI_MAX_TOKENS`: server-side hard cap, maximum 3,500.
+- `AI_API_KEY`: gizli OpenAI API anahtarı.
+- `ANALYZE_ACCESS_TOKEN`: yeni analiz/revizyon işlemleri için uzun ve tahmin edilmesi zor gizli anahtar.
+- `ANALYZE_DAILY_LIMIT=25` — isteğe bağlı, toplam günlük analiz üst sınırı.
+- `AI_MAX_TOKENS=3500` — sunucu tarafı üst sınır.
 
-Never place credentials in frontend code or commit real secrets. The configured analysis model is GPT-6 Luna. The API request uses reasoning effort `low`, JSON response mode, and a 3,500-token completion cap. The Arabic source text and displayed Rowwad meal are never generated, rewritten, or corrected by AI.
+Gerçek anahtarları GitHub'a veya frontend koduna koymayın. `.env` ve `.env.*` dosyaları Git tarafından yok sayılır; örnek `.env.example` hariç tutulur.
 
-See [SOURCES.md](SOURCES.md) for source provenance and integrity rules. Arabic text is served from the repository archive. The Turkish meal is retrieved from QuranEnc's `turkish_rwwad` edition and validated by surah and ayah number; it is never substituted with adjacent verses or AI-generated text.
+## Yerel çalıştırma
+1. Node.js 20+
+2. `npm ci`
+3. `.env.example` dosyasını `.env` olarak kopyalayıp sunucu değişkenlerini girin.
+4. `npm start`
 
-
-## Meal source
-The displayed translation is Turkish Translation - Rowwad Translation Center, published through QuranEnc.com (turkish_rwwad, version 1.0.8 as recorded on 2026-12-01). QuranEnc allows republishing under its published conditions; see [SOURCES.md](SOURCES.md) for attribution and integrity requirements.
+Kaynakların kökeni ve veri bütünlüğü için [SOURCES.md](SOURCES.md) dosyasına bakın.
