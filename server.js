@@ -275,7 +275,9 @@ app.get("/api/health", (_req, res) => {
     app: "4T",
     source: "Local KFGQPC Hafs Smart archive",
     archiveConfigured: Boolean(process.env.GITHUB_TOKEN),
-    analysisConfigured: Boolean(AI_BASE_URL && AI_MODEL && !AI_MODEL_BLOCKED && process.env.AI_API_KEY)
+    analysisConfigured: Boolean(AI_BASE_URL && AI_MODEL && !AI_MODEL_BLOCKED && process.env.AI_API_KEY),
+    analysisAccessConfigured: Boolean(process.env.ANALYZE_ACCESS_TOKEN),
+    archiveBranch: ARCHIVE_BRANCH
   });
 });
 app.get("/api/source/:reference", async (req, res) => {
