@@ -1,0 +1,35 @@
+{
+  "reference": "2:43",
+  "arabic": "‏‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏",
+  "sections": {
+    "lafzi_meal": "- وَ: ve; أَقِيمُوا: gereği gibi yerine getirin, dosdoğru kılın; الصَّلَاةَ: namazı.\n- وَ: ve; آتُوا: verin; الزَّكَاةَ: zekâtı.\n- وَ: ve; ارْكَعُوا: rükû edin; مَعَ: ile, beraber; الرَّاكِعِينَ: rükû edenler.",
+    "sarf_nahiv": "- أَقِيمُوا, أَقَامَ fiilinin çoğul erkek muhataba yönelik emir biçimidir; öznesi gizli أنتُم zamiridir.\n- آتُوا, آتَى fiilinin çoğul erkek muhataba yönelik emir biçimidir; ardından gelen الزَّكَاةَ fiilin nesnesidir.\n- ارْكَعُوا, رَكَعَ fiilinin çoğul erkek muhataba yönelik emir biçimidir. مَعَ zarfı, الرَّاكِعِينَ ile birlikte beraberlik bildirir.\n- الصَّلَاةَ ve الزَّكَاةَ, sırasıyla أَقِيمُوا ve آتُوا fiillerinin mansup nesneleridir. الرَّاكِعِينَ, رَاكِعٌ ism-i fâilinin çoğul biçimidir ve burada مَعَ sözcüğüne bağlıdır.",
+    "etimoloji_cahiliye": "- صَلَاة kökü ص ل و / ص ل ي ile; زَكَاة kökü ز ك و / ز ك ي ile ilişkilendirilir. Kök açıklamaları tek başına ayetteki bağlamsal anlamı belirlemez.\n- رُكُوع, ر ك ع kökünden gelir; eğilme anlam alanıyla ilişkilidir. Cahiliye dönemi kullanımına ilişkin burada ayrıca doğrulanmış bir metin veya sözlük kaydı sunulmuyor.",
+    "kuran_ici_kok_ve_kavram_agi": "- صَلَاة Kur’an’da ibadet ve namaz bağlamlarında kullanılır; bu ayette الْقَمَر vb. bir kök açıklaması değil, doğrudan الصَّلَاةَ emri yer alır.\n- زَكَاة Kur’an’da verme, arınma ve ibadet yükümlülüğü bağlamlarıyla ilişkilidir. Bu ayette sözcük, آتُوا fiilinin nesnesidir.\n- ر ك ع kökü ve rükû kavramı Kur’an’ın başka ayetlerinde de yer alır. Buradaki ifade, rükû edenlerle beraber olmayı emreder; tek başına bütün namaz uygulama ayrıntılarını açıklamaz.",
+    "nuzul_kronolojisi": "- Bakara suresi genel olarak Medenî kabul edilir. Bu genel tasnif, 43. ayetin iniş tarihini veya belirli bir olayla ilişkisini tek başına belirlemez.",
+    "esbab_i_nuzul": "- Bu ayete özgü, güvenilir biçimde doğrulanmış bir nüzul sebebi burada tespit edilemiyor; belirli bir rivayet kesin bilgi olarak sunulmamalıdır.",
+    "siyak_sibak": "- Yakın bağlamda 2:40-42’de İsrailoğullarına yönelik hitap ve vahye ilişkin uyarılar bulunur; 2:43’te namaz, zekât ve rükû edenlerle beraberlik emredilir.\n- 2:44’te başkalarına iyiliği emredip kendini unutma konusu geldiğinden, 2:43’teki ibadet emirleri çevre ayetlerin hitabıyla birlikte okunmalıdır.",
+    "kuranin_kuranla_tefsiri": "- Namaz ve zekât Kur’an’ın farklı pasajlarında birlikte anılır; bu birliktelik iki ibadet yükümlülüğünün önemini gösterir, ancak bu ayette ayrıntılı fıkhî hükümler sayılmaz.\n- Kur’an’da rükû, secde ve namazla ilgili başka ifadeler bulunur. Bu ayetin “rükû edenlerle beraber” emri, diğer ayetlerle birlikte değerlendirilebilir; belirli bir uygulama ayrıntısı için ek delil gerekir.",
+    "belagat": "- Üç emir fiilinin وَ ile sıralanması, namazı yerine getirme, zekâtı verme ve rükû edenlerle beraber olma taleplerini bir arada sunar.\n- ارْكَعُوا مَعَ الرَّاكِعِينَ ifadesindeki fiil ve aynı kökten türeyen ism-i fâil, rükû eylemini ve bu eylemi yapan topluluğu aynı cümlede öne çıkarır.",
+    "ontolojik_ahlaki_hukuki": "- Ayet namazı yerine getirme ve zekâtı verme emirlerini içerir; ibadet ile malî sorumluluğu birlikte zikreder.\n- مَعَ الرَّاكِعِينَ ifadesi, ibadetin toplulukla ilişkili yönüne işaret eder. Bu ibareden tek başına namazın bütün fıkhî şartları veya zekâtın miktar ve nisap hükümleri çıkarılamaz.",
+    "isari_tasavvufi": "- İşarî yorum dilinde namazın kalbî yönü ve rükû edenlerle beraberliğin tevazuya işaret ettiği söylenebilir; bu, ayetin lafzî açıklamasından ayrı bir yorum düzeyidir.\n- Belirli bir tasavvufî rivayet veya müellife dayalı yorum burada doğrulanmadığından, bu tür yorumlar kesin tefsir bilgisi olarak sunulamaz.",
+    "semantik_karsitlik": {
+      "tibak": "- Ayetin kendi lafzında açık bir tıbâk (karşıt anlamlı unsurların eşleştirilmesi) görülmüyor.",
+      "mukabele": "- Ayette karşılıklı karşıt kümelerden oluşan belirgin bir mukabele yapısı yoktur; ifadeler emirlerin sıralanması niteliğindedir.",
+      "mesani": "- Bu ayette belirli bir mesânî örüntüsü bulunduğunu söylemek için yeterli lafzî dayanak yoktur."
+    }
+  },
+  "sources": [
+    "Kur’an-ı Kerîm, Bakara 2:40-44.",
+    "Râgıb el-İsfahânî, el-Müfredât fî garîbi’l-Kur’ân."
+  ],
+  "uncertainties": [
+    "KFGQPC Hafs Smart metni arabic alanında aynen korunmuştur; lafzî çözümlemede verilen okunabilir Arapça biçimler, soruda sağlanan imlâî arama metnine dayanmaktadır.",
+    "Bu yanıt için belirli bir ayet nüzul rivayeti, hadis numarası veya sayfa bilgisi doğrulanmadı.",
+    "Köklerin etimolojik ayrıntıları ve ayete özgü işarî yorumlar için ek sözlük ve tefsir kaynaklarıyla teyit gerekir."
+  ],
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-03T23:59:51.848Z"
+}
