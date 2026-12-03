@@ -180,8 +180,8 @@
     function createVerseCard(verse,meal,reference,mealError=""){
       const card=document.createElement("article");card.className="verse-card";const ref=document.createElement("div");ref.className="verse-ref";ref.textContent=reference;card.append(ref);
       const arabic=document.createElement("div");arabic.className="ayah";arabic.lang="ar";arabic.dir="rtl";arabic.textContent=verse.arabic;card.append(arabic);
-      const label=document.createElement("div");label.className="meal-label";label.textContent="ROWAD TERCÜME MERKEZİ TÜRKÇE MEALİ";card.append(label);
-      const mealText=document.createElement("p");mealText.className="meal-text";mealText.textContent=(meal|| (mealError?"Meal alınamadı: "+mealError:"Bu ayetin Rowwad Tercüme Merkezi meali şu anda kaynaktan alınamadı.")).replace(/\\[\\d+\\]/g,"").trim();card.append(mealText);
+      const label=document.createElement("div");label.className="meal-label";label.textContent="ELMALILI HAMDI YAZIR · ÖZGÜN TÜRKÇE MEALİ";card.append(label);
+      const mealText=document.createElement("p");mealText.className="meal-text";mealText.textContent=(meal|| (mealError?"Meal alınamadı: "+mealError:"Bu ayetin Elmalılı özgün meali şu anda yerel arşivden alınamadı.")).replace(/\\[\\d+\\]/g,"").trim();card.append(mealText);
       const button=document.createElement("button");button.className="detail-button";button.type="button";button.textContent="Detaylı";card.append(button);
       const {panel,status}=makeResearchPanel();card.append(panel);
       button.addEventListener("click",()=>{if(panel.classList.contains("open")&&button.textContent==="Araştırmayı Gizle"){panel.classList.remove("open");button.textContent="Detaylı";return;}showResearch(reference,button,panel,status);});
@@ -218,7 +218,7 @@
         const data=await requestJSON("/api/source/surah/"+surah.number);let mealData=null,mealError="";
         try{mealData=await requestJSON("/api/translation/surah/"+surah.number);}catch(error){mealError=error.message;}
         heading.textContent=surah.number+". "+surah.name;content.replaceChildren();
-        const meta=document.createElement("div");meta.className="meta";meta.textContent=data.count+" AYET · KFGQPC HAFS SMART"+(mealData?" · ROWAD TÜRKÇE MEALİ":"");content.append(meta);
+        const meta=document.createElement("div");meta.className="meta";meta.textContent=data.count+" AYET · KFGQPC HAFS SMART"+(mealData?" · ELMALILI TÜRKÇE MEALİ":"");content.append(meta);
         data.verses.forEach(verse=>content.append(createVerseCard(verse,mealData?.translations?.[String(verse.ayah)]||"",surah.number+":"+verse.ayah)));
         result.style.display="block";message.textContent=mealError?"Sure açıldı; meal kaynağı şu anda erişilemiyor: "+mealError:surah.name+" suresi · "+data.count+" ayet ve meal yüklendi. Her ayetin araştırması ayrı açılır.";
       }catch(error){message.textContent=error.message;}
