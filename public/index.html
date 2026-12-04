@@ -267,13 +267,11 @@
     const heading=document.getElementById("heading"),content=document.getElementById("content"),readerTitle=document.getElementById("readerTitle");
     async function requestJSON(url){const response=await fetch(url,{cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"İstek tamamlanamadı.");return data;}
     const sectionLabels={
-      lafzi_meal:"Lafzî Çeviri",
-      sarf_nahiv:"3. Dil ve Gramer",
-      kuran_ici_kok_ve_kavram_agi:"4. Kelime ve Kavramların Kur’an’daki Kullanımı",
-      siyak_sibak:"5. Ayetin Bağlamı",
-      kuranin_kuranla_tefsiri:"6. Kur’an’ın Kur’an’la Açıklanması",
-      belagat:"7. Üslup ve Anlatım",
-      ontolojik_ahlaki_hukuki:"8. Anlam ve Hayata Yansıması"
+      lafzi_anlam_ve_baglam:"1. Lafzî Anlam ve Bağlam (Meâl, Siyak-Sibak, Nüzul)",
+      anahtar_kavramlar_ve_kok_agi:"2. Anahtar Kavramlar ve Kök Ağı (Etimoloji + Kur’an İçi Kullanım)",
+      belagat_ve_semantik_gerilim:"3. Belâgat ve Semantik Gerilim",
+      hukuki_ahlaki_cikarimlar:"4. Hukuki ve Ahlaki Çıkarımlar",
+      derin_sembolik_okuma:"5. Derin / Sembolik Okuma"
     };
     function makeResearchPanel(){const panel=document.createElement("div");panel.className="research-panel";const status=document.createElement("p");status.className="research-status";panel.append(status);return {panel,status};}
     function cleanResearchText(value){
@@ -281,26 +279,31 @@
     }
     function appendResearch(doc,panel,baseMeal=""){
       const status=panel.querySelector(".research-status");panel.replaceChildren();if(status)panel.append(status);
-      if(baseMeal){const base=document.createElement("section");base.className="research-item";const title=document.createElement("h3");title.textContent="2. Meal ve Lafzî Çeviri";const sub=document.createElement("h3");sub.textContent="Elmalılı Hamdi Yazır Meali";const p=document.createElement("p");p.textContent=baseMeal;base.append(title,sub,p);panel.append(base);}
       const sections=doc.sections||{};
-      Object.entries(sectionLabels).forEach(([key,label])=>{
-        const value=sections[key];if(value==null||value==="")return;
+      Object.entries(sectionLabels).forEach(([key,label],index)=>{
+        const value=sections[key];
+        if((value==null||value==="")&&!(index===0&&baseMeal))return;
         const item=document.createElement("section");item.className="research-item";
         const title=document.createElement("h3");title.textContent=label;item.append(title);
-        const raw=Array.isArray(value)?value:[value];
-        const lines=[];
-        raw.forEach(entry=>{
-          if(entry&&typeof entry==="object"){
-            Object.entries(entry).forEach(([sub,val])=>{
-              if(/^\\d+$/.test(sub)) { lines.push(...cleanResearchText(val)); return; }
-              if(val&&typeof val==="object") lines.push(...cleanResearchText(Object.values(val).join("\\n")));
-              else { const cleaned=cleanResearchText(val); if(cleaned.length) lines.push(sub.replaceAll("_"," ")+": "+cleaned.join(" ")); }
-            });
-          } else lines.push(...cleanResearchText(entry));
-        });
-        if(lines.length>1){const ul=document.createElement("ul");ul.style.cssText="margin:6px 0 0;padding-left:20px;color:#e0d9cd;font-size:14px;line-height:1.7";
-          lines.slice(0,6).forEach(line=>{const li=document.createElement("li");li.textContent=line;ul.append(li);});item.append(ul);
-        }else if(lines.length){const p=document.createElement("p");p.textContent=lines[0];item.append(p);}
+        if(index===0&&baseMeal){
+          const mealLabel=document.createElement("p");mealLabel.style.cssText="margin:6px 0 3px;color:#bda77f;font-size:12px;font-weight:600";mealLabel.textContent="Elmalılı Hamdi Yazır Meali";item.append(mealLabel);
+          const meal=document.createElement("p");meal.textContent=baseMeal;item.append(meal);
+          if(value!=null&&value!==""){const wordLabel=document.createElement("p");wordLabel.style.cssText="margin:12px 0 3px;color:#bda77f;font-size:12px;font-weight:600";wordLabel.textContent="Kelime kelime lafzî karşılıklar";item.append(wordLabel);}
+        }
+        if(value!=null&&value!==""){
+          const raw=Array.isArray(value)?value:[value];const lines=[];
+          raw.forEach(entry=>{
+            if(entry&&typeof entry==="object"){
+              Object.entries(entry).forEach(([sub,val])=>{
+                if(/^\\d+$/.test(sub)){lines.push(...cleanResearchText(val));return;}
+                if(val&&typeof val==="object")lines.push(...cleanResearchText(Object.values(val).join("\\n")));
+                else{const cleaned=cleanResearchText(val);if(cleaned.length)lines.push(sub.replaceAll("_"," ")+": "+cleaned.join(" "));}
+              });
+            }else lines.push(...cleanResearchText(entry));
+          });
+          if(lines.length>1){const ul=document.createElement("ul");ul.style.cssText="margin:6px 0 0;padding-left:20px;color:#e0d9cd;font-size:14px;line-height:1.7";lines.slice(0,6).forEach(line=>{const li=document.createElement("li");li.textContent=line;ul.append(li);});item.append(ul);}
+          else if(lines.length){const p=document.createElement("p");p.textContent=lines[0];item.append(p);}
+        }
         panel.append(item);
       });
       const share=document.createElement("button");share.type="button";share.className="detail-button research-share";share.textContent="Paylaş";
