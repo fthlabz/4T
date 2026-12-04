@@ -268,35 +268,54 @@
     async function requestJSON(url){const response=await fetch(url,{cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"İstek tamamlanamadı.");return data;}
     const sectionLabels={
       lafzi_meal:"Lafzî Çeviri",
-      sarf_nahiv:"3. Morfolojik (Sarf) ve Nahiv (Sentaktik) Analizi",
-      etimoloji_cahiliye:"4. Etimoloji ve Câhiliye Dönemi Kullanımı",
-      kuran_ici_kok_ve_kavram_agi:"5. Kur’an İçi Kök ve Kavram Ağı",
-      nuzul_kronolojisi:"6. Nüzul Kronolojisi",
-      esbab_i_nuzul:"7. Esbâb-ı Nüzûl ve Tarihsel Bağlam",
-      siyak_sibak:"8. Siyak ve Sibak (Bağlam Analizi)",
-      kuranin_kuranla_tefsiri:"9. Kur’an’ın Kur’an’la Tefsiri",
-      belagat:"10. Belâgat ve Edebî Analiz",
-      ontolojik_ahlaki_hukuki:"11. Ontolojik, Ahlaki ve Hukuki Çıkarımlar",
-      isari_tasavvufi:"12. İşârî ve Tasavvufî Yorum",
-      semantik_karsitlik:"13. Semantik Karşıtlık ve Kavramsal Çiftler",
-      odak_kelime_incelemesi:"14. Ayetin Özü Olan Kelimenin İncelemesi"
+      sarf_nahiv:"3. Dil ve Gramer",
+      kuran_ici_kok_ve_kavram_agi:"4. Kelime ve Kavramların Kur’an’daki Kullanımı",
+      siyak_sibak:"5. Ayetin Bağlamı",
+      kuranin_kuranla_tefsiri:"6. Kur’an’ın Kur’an’la Açıklanması",
+      belagat:"7. Üslup ve Anlatım",
+      ontolojik_ahlaki_hukuki:"8. Anlam ve Hayata Yansıması"
     };
     function makeResearchPanel(){const panel=document.createElement("div");panel.className="research-panel";const status=document.createElement("p");status.className="research-status";panel.append(status);return {panel,status};}
+    function cleanResearchText(value){
+      return String(value??"").split("\\n").map(line=>line.trim().replace(/^[-•*]\\s*/,"").replace(/^\\d+[.)]\\s*/,"")).filter(Boolean);
+    }
     function appendResearch(doc,panel,baseMeal=""){
       const status=panel.querySelector(".research-status");panel.replaceChildren();if(status)panel.append(status);
-      if(baseMeal){const base=document.createElement("section");base.className="research-item";const title=document.createElement("h3");title.textContent="2. Temel Meal ve Lafzî (Kelime Kelime) Çeviri";const sub=document.createElement("h3");sub.textContent="Temel Anlam (Meâl) · Elmalılı Hamdi Yazır";const p=document.createElement("p");p.textContent=baseMeal;base.append(title,sub,p);panel.append(base);}
+      if(baseMeal){const base=document.createElement("section");base.className="research-item";const title=document.createElement("h3");title.textContent="2. Meal ve Lafzî Çeviri";const sub=document.createElement("h3");sub.textContent="Elmalılı Hamdi Yazır Meali";const p=document.createElement("p");p.textContent=baseMeal;base.append(title,sub,p);panel.append(base);}
       const sections=doc.sections||{};
-      Object.entries(sectionLabels).forEach(([key,label])=>{const value=sections[key];if(value==null||value==="")return;const item=document.createElement("section");item.className="research-item";const title=document.createElement("h3");title.textContent=label;item.append(title);const entries=typeof value==="object"?Object.entries(value):[["",value]];
-        entries.forEach(([sub,valueText])=>{if(sub){const subhead=document.createElement("h3");subhead.textContent=sub.replaceAll("_"," ");item.append(subhead);}
-          const lines=String(valueText??"").split("\n").map(line=>line.trim()).filter(Boolean);
-          if(lines.length>1||lines.some(line=>/^[-•*]\s/.test(line))){const ul=document.createElement("ul");ul.style.cssText="margin:8px 0 0;padding-left:21px;color:#e0d9cd;font-size:15px;line-height:1.95";
-            lines.forEach(line=>{const li=document.createElement("li");li.textContent=line.replace(/^[-•*]\s*/,"");ul.append(li);});item.append(ul);
-          }else{const p=document.createElement("p");p.textContent=lines[0]||"";item.append(p);}
-        });panel.append(item);});
-      if(Array.isArray(doc.sources)&&doc.sources.length){const item=document.createElement("section");item.className="research-item";const title=document.createElement("h3");title.textContent="15. Kaynaklar";item.append(title);const ul=document.createElement("ul");ul.style.cssText="margin:8px 0 0;padding-left:21px;color:#e0d9cd;font-size:15px;line-height:1.95";
-        doc.sources.forEach(source=>{const li=document.createElement("li");if(typeof source==="string"){li.textContent=source;}else{const parts=[source.author,source.work,source.specific_reference,source.supports,source.source_type?("Tür: "+source.source_type):"",source.access_status?("Erişim: "+source.access_status):"",source.url].filter(Boolean);li.textContent=parts.join(" · ");}ul.append(li);});item.append(ul);panel.append(item);}
-      if(Array.isArray(doc.uncertainties)&&doc.uncertainties.length){const item=document.createElement("section");item.className="research-item";const title=document.createElement("h3");title.textContent="Kaynaklarda doğrulanamayan / ihtilaflı noktalar";item.append(title);const ul=document.createElement("ul");ul.style.cssText="margin:8px 0 0;padding-left:21px;color:#e0d9cd;font-size:15px;line-height:1.95";doc.uncertainties.forEach(x=>{const li=document.createElement("li");li.textContent=typeof x==="string"?x:JSON.stringify(x);ul.append(li);});item.append(ul);panel.append(item);}
-      const share=document.createElement("button");share.type="button";share.className="detail-button research-share";share.textContent="Paylaş";share.addEventListener("click",async()=>{const lines=["4T · AYET ARAŞTIRMASI",doc.reference||"",doc.arabic||"",baseMeal?"ELMALILI MEALİ\n"+baseMeal:""];Object.entries(sectionLabels).forEach(([key,label])=>{const value=doc.sections?.[key];if(value==null||value==="")return;lines.push("\n"+label);if(typeof value==="object")Object.entries(value).forEach(([k,v])=>lines.push((k? k.replaceAll("_"," ")+": ":"")+String(v??"")));else lines.push(String(value));});if(Array.isArray(doc.sources)&&doc.sources.length){lines.push("\n15. Kaynaklar");doc.sources.forEach(src=>lines.push(typeof src==="string"?src:[src.author,src.work,src.specific_reference,src.supports,src.url].filter(Boolean).join(" · ")));}const shareText=lines.filter(Boolean).join("\n\n");try{if(navigator.share){await navigator.share({title:"4T · "+(doc.reference||"Ayet araştırması"),text:shareText});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);share.textContent="Kopyalandı";}else{const area=document.createElement("textarea");area.value=shareText;document.body.append(area);area.select();document.execCommand("copy");area.remove();share.textContent="Kopyalandı";}}catch(error){if(error.name!=="AbortError"){share.textContent="Paylaşım başarısız";}}});panel.append(share);
+      Object.entries(sectionLabels).forEach(([key,label])=>{
+        const value=sections[key];if(value==null||value==="")return;
+        const item=document.createElement("section");item.className="research-item";
+        const title=document.createElement("h3");title.textContent=label;item.append(title);
+        const raw=Array.isArray(value)?value:[value];
+        const lines=[];
+        raw.forEach(entry=>{
+          if(entry&&typeof entry==="object"){
+            Object.entries(entry).forEach(([sub,val])=>{
+              if(/^\\d+$/.test(sub)) { lines.push(...cleanResearchText(val)); return; }
+              if(val&&typeof val==="object") lines.push(...cleanResearchText(Object.values(val).join("\\n")));
+              else { const cleaned=cleanResearchText(val); if(cleaned.length) lines.push(sub.replaceAll("_"," ")+": "+cleaned.join(" ")); }
+            });
+          } else lines.push(...cleanResearchText(entry));
+        });
+        if(lines.length>1){const ul=document.createElement("ul");ul.style.cssText="margin:6px 0 0;padding-left:20px;color:#e0d9cd;font-size:14px;line-height:1.7";
+          lines.slice(0,6).forEach(line=>{const li=document.createElement("li");li.textContent=line;ul.append(li);});item.append(ul);
+        }else if(lines.length){const p=document.createElement("p");p.textContent=lines[0];item.append(p);}
+        panel.append(item);
+      });
+      const share=document.createElement("button");share.type="button";share.className="detail-button research-share";share.textContent="Paylaş";
+      share.addEventListener("click",async()=>{
+        const lines=["4T · AYET ARAŞTIRMASI",doc.reference||"",doc.arabic||"",baseMeal?"ELMALILI MEALİ\\n"+baseMeal:""];
+        Object.entries(sectionLabels).forEach(([key,label])=>{
+          const value=doc.sections?.[key];if(value==null||value==="")return;lines.push("\\n"+label);
+          const entries=Array.isArray(value)?value:[value];
+          entries.forEach(entry=>{if(entry&&typeof entry==="object")Object.values(entry).forEach(v=>lines.push(...cleanResearchText(v)));else lines.push(...cleanResearchText(entry));});
+        });
+        const shareText=lines.filter(Boolean).join("\\n\\n");
+        try{if(navigator.share)await navigator.share({title:"4T · "+(doc.reference||"Ayet araştırması"),text:shareText});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);share.textContent="Kopyalandı";}else{const area=document.createElement("textarea");area.value=shareText;document.body.append(area);area.select();document.execCommand("copy");area.remove();share.textContent="Kopyalandı";}}
+        catch(error){if(error.name!=="AbortError")share.textContent="Paylaşım başarısız";}
+      });
+      panel.append(share);
     }
     async function showResearch(reference,button,panel,status,baseMeal=""){
       button.disabled=true;button.textContent="Araştırma hazırlanıyor…";panel.classList.add("open");status.textContent="Önce GitHub arşivi kontrol ediliyor…";
