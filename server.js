@@ -14,7 +14,7 @@ const ANALYZE_DAILY_LIMIT = Number.isFinite(configuredDailyLimit) ? Math.min(100
 const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
-const MAX_TOKENS = Math.min(3500, Math.max(500, Number(process.env.AI_MAX_TOKENS || 3500)));
+const MAX_TOKENS = Math.min(12000, Math.max(4000, Number(process.env.AI_MAX_TOKENS || 10000)));
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -458,7 +458,7 @@ BÖLÜM DÜZENİ:
     }
     const payload = await response.json();
     const raw = payload.choices?.[0]?.message?.content;
-    if (typeof raw !== "string" || !raw.trim()) throw new Error("AI yanıtı boş döndü.");
+    if (typeof raw !== "string" || !raw.trim()) { const finish = payload.choices?.[0]?.finish_reason || "bilinmiyor"; const usage = payload.usage?.completion_tokens; throw new Error(`AI yanıtı boş döndü (finish_reason: ${finish}${usage != null ? `, completion_tokens: ${usage}` : ""}).`); }
     const cleaned = raw.replace(/^\`\`\`(?:json)?\s*/i, "").replace(/\`\`\`\s*$/, "");
     const document = JSON.parse(cleaned);
     if (!document || typeof document !== "object" || !document.sections) throw new Error("AI analiz çıktısının yapısı geçersiz.");
