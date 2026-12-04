@@ -5,45 +5,69 @@
     "lafzi_anlam_ve_baglam": [
       {
         "heading": "Kelime kelime anlamı",
-        "content": "ذَٰلِكَ — o; الْكِتَابُ — kitap; لَا — yok; رَيْبَ — şüphe; فِيهِ — onda; هُدًى — hidayet; لِلْمُتَّقِينَ — takva sahipleri için."
+        "content": "ذٰلِكَ — şu/o; الْكِتَابُ — kitap; لَا — yok/değil; رَيْبَ — kuşku; فِيهِ — onda; هُدًى — yol gösterme; لِلْمُتَّقِينَ — sakınanlar için."
+      },
+      {
+        "heading": "Sarf",
+        "content": "ذٰلِكَ işaret zamiridir. الْكِتَابُ, ك-ت-ب kökünden فِعَال vezninde isimdir; رَيْبَ, ر-ي-ب kökünden mastardır. هُدًى, ه-د-ي kökünden mastar; الْمُتَّقِينَ ise و-ق-ي kökünün VIII. bâbı اتّقى fiilinden türemiş ism-i fâilin eril çoğuludur."
+      },
+      {
+        "heading": "Nahiv",
+        "content": "ذٰلِكَ mübteda, الْكِتَابُ onun bedeli veya açıklayıcısıdır; لَا, cinsini nefyeden edat, رَيْبَ ismi, فِيهِ haberidir. هُدًى, gizli bir mübtedanın haberi veya önceki cümlenin haberi olarak çözümlenir; لِلْمُتَّقِينَ ona bağlıdır."
       },
       {
         "heading": "Siyak-sibak",
-        "content": "Öncesinde: Bakara suresinin 1. ayetinde hurûf-ı mukattaa yer alır. Sonrasında: Bakara suresinin 3. ayeti, takva sahiplerini gayba iman, namazı kılma ve infakla tanımlar; bu ayetteki hidayetin kimlere yöneldiğini açıklar."
+        "content": "Öncesinde Bakara suresinin 1. ayetindeki hurûf-ı mukattaa yer alır. Sonrasında Bakara suresinin 3. ayeti, sakınanların gayba iman, namaz ve infak özelliklerini sıralayarak “sakınanlar için yol gösterme” ifadesini açar."
       },
       {
         "heading": "Nüzul",
-        "content": "Bu ayet için güvenilir, özel bir nüzul sebebi tespit edilemiyor."
+        "content": "Bu ayet için güvenilir kaynaklarla doğrulanmış özel bir nüzul sebebi tespit edilememektedir."
       }
     ],
     "anahtar_kavramlar_ve_kok_agi": [
       {
         "heading": "Anahtar kelimeler",
-        "content": "رَيْب (ر ي ب) — şüphe; هُدًى (ه د ي) — doğru yola yöneltme; الْمُتَّقِينَ (و ق ي) — sakınanlar. Doğrulanabilir bir Câhiliye şiiri şahidi tespit edilemiyor."
+        "content": "رَيْب (ر-ي-ب): kuşku; هُدًى (ه-د-ي): doğru yola yöneltme; مُتَّقِينَ (و-ق-ي): sakınma bilinci taşıyanlar."
+      },
+      {
+        "heading": "Kur'an içi kullanım",
+        "content": "رَيْب, Kur’an’da kuşku anlamıyla, örneğin Yûnus suresinin 37. ayetinde geçer. هُدًى Bakara suresinin 5. ayetinde ilahî rehberlik bağlamındadır; تقوى kökü Bakara suresinin 3. ayetinde sakınanların vasıflarıyla bağlantılıdır."
+      },
+      {
+        "heading": "Câhiliye dönemi kullanımı",
+        "content": "Bu üç kelime için adı geçen Câhiliye şairlerinin divanlarından doğrulanabilir, güvenilir kaynaklı bir beyit şahidi belirleyemiyorum; bu nedenle şiir örneği veya şair atfı vermiyorum. İslam öncesi şiirdeki kullanımlarına dair kesin anlam iddiası kurmak mümkün değildir."
       }
     ],
     "belagat_ve_semantik_gerilim": [
       {
         "heading": "Belâgat",
-        "content": "“Şüphe yoktur” ifadesi, kitabın güvenilirliğini güçlü ve doğrudan biçimde vurgular."
+        "content": "لَا رَيْبَ yapısı kuşkuyu cins olarak nefyeder; güçlü bir kesinlik vurgusu taşır. ذٰلِكَ işareti, bağlamda mekânsal uzaklıktan çok kitabın yüceliğini belirten bir kullanım olarak yorumlanabilir."
+      },
+      {
+        "heading": "Anlam ilişkisi",
+        "content": "“Kuşku yokluğu” kitabın güvenilirliğini, “yol gösterme” ise işlevini belirtir; rehberliğin özellikle sakınanlara nispet edilmesi Bakara suresinin 3. ayetindeki niteliklerle somutlaşır."
       }
     ],
     "hukuki_ahlaki_cikarimlar": [
       {
-        "heading": "Ahlaki / hukuki sonuç",
-        "content": "Ayet, Kur’an’ı hidayet kaynağı olarak tanıtır ve bu hidayetten yararlanmayı takva bilinciyle ilişkilendirir."
+        "heading": "Ahlaki sonuç",
+        "content": "Ayet, Kur’an’ı rehber edinmeyi ve sakınma bilinciyle ona yönelmeyi öne çıkarır."
+      },
+      {
+        "heading": "Hukuki boyut",
+        "content": "Bu ayette doğrudan bir hukuk hükmü bulunmuyor."
       }
     ],
     "derin_sembolik_okuma": [
       {
         "heading": "Derin okuma",
-        "content": "Hidayet, yalnızca bilgi sunmak değil, insanın doğru yöne açık oluşuyla karşılık bulan bir rehberliktir."
+        "content": "Ayet, vahyin rehberliğini yalnızca bilgi sunumu olarak değil, kişide sakınma ve yönelişle karşılık bulan bir hidayet olarak çerçeveler; bu okuma, hemen sonraki ayetin mümin niteliklerini saymasıyla desteklenir."
       }
     ]
   },
-  "analysisSchemaVersion": "2026-12-04-v4",
+  "analysisSchemaVersion": "2026-12-04-v5",
   "source": "KFGQPC Hafs Smart v0.8",
   "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
   "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
-  "createdAt": "2026-12-04T01:22:39.628Z"
+  "createdAt": "2026-12-04T01:27:10.031Z"
 }
