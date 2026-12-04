@@ -15,7 +15,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(2400, Math.max(1200, Number(process.env.AI_MAX_TOKENS || 1800)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-04-v4";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-04-v5";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -359,34 +359,44 @@ app.post("/api/analyze", requireAnalysisAccess, analyzeRateLimit, async (req, re
     if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
-    const prompt = `4T için kısa, açık ve ayet merkezli araştırma yaz. Toplam 220-320 Türkçe kelimeyi aşma. Gereksiz açıklama, tekrar ve akademik gösteriş kullanma. Her başlıkta yalnızca gerekli bilgi olsun.
+    const prompt = `4T için ayet merkezli, güvenilir ve özlü araştırma yaz. Yaklaşık 350-450 Türkçe kelimeyi aşma. Kısaltırken zorunlu araştırma başlıklarını ASLA çıkarma. Her başlıkta 1-3 kısa cümle kullan; veri yoksa bunu açıkça söyle.
 
-GENEL BİÇİM:
-- Beş ana bölümün uzun adlarını başlık olarak yazma; arayüz bunları zaten göstermiyor. Yalnızca aşağıdaki kısa alt başlıkları üret.
-- Beş bölümün tamamında aynı sadelik geçerli: kısa başlık + en fazla 1-2 açık cümle. Gereksiz alt başlık açma.
-- Ayet referanslarını hiçbir yerde "2:3" biçiminde yazma. Sure adını ve ayet numarasını doğal Türkçeyle yaz: "Bakara suresinin 3. ayetinde..." 
+GENEL:
+- Beş ana bölümün uzun adlarını tekrar başlık olarak yazma; yalnızca aşağıdaki kısa alt başlıkları üret.
+- Ayet referanslarını "2:3" biçiminde yazma. Sure adı ve ayet numarasını doğal Türkçeyle yaz: "Bakara suresinin 3. ayeti".
 - Üstteki Arapça metni veya Elmalılı mealini tekrar etme.
+- Başlıkları ve maddeleri birbirine karıştırma; her inceleme kendi kısa başlığında yer alsın.
 
-BÖLÜM İÇERİĞİ:
-1) İlk bölüm:
-- "Kelime kelime anlamı": Yalnızca Arapça kelime — Türkçe karşılığı biçiminde ver. Müfessir yorumu, cümle meali veya dilbilgisi dersi ekleme.
-- "Siyak-sibak": "Öncesinde" ve "Sonrasında" ifadeleriyle, aynı surenin yakın ayetlerinde ne anlatıldığını ve bu ayetle bağlantısını kısaca açıkla. Sure adını ve ayet numarasını doğal biçimde kullan; yalnızca verilen bağlam ayetlerine dayan.
-- "Nüzul": Yalnızca güvenilir bilgi varsa tek cümle. Özel sebep bilinmiyorsa "Bu ayet için güvenilir, özel bir nüzul sebebi tespit edilemiyor." de.
+1. LAFZÎ ANLAM VE BAĞLAM:
+- "Kelime kelime anlamı": Ayetteki her kelimeyi Arapça — kısa Türkçe karşılığı biçiminde ver. Yorum, meal cümlesi veya tefsir ekleme.
+- "Sarf": Önemli kelimelerin veznini, kökünü, türünü ve gerekiyorsa fiil kalıbını kısa belirt. Sadece ayetin anlaşılmasına katkı sağlayanları seç.
+- "Nahiv": Önemli kelimelerin cümledeki görevini (i'rab/gramer ilişkisini) ve anlamı etkileyen yapıyı kısa açıkla.
+- "Siyak-sibak": "Öncesinde" ve "Sonrasında" ifadeleriyle yakın ayetlerin konusunu ve bu ayetle bağını açıkla. Sure adı ve ayet numarası doğal biçimde yazılsın. Verilen bağlam ayetlerine dayan.
+- "Nüzul": Güvenilir sebeb-i nüzul varsa kısa belirt; yoksa özel sebep tespit edilemediğini söyle.
 
-2) Anahtar kavramlar ve kök ağı:
-- "Anahtar kelimeler": Ayetin anlamı için önemli en fazla 1-3 kelimeyi seç. Her biri için kök ve bu ayetteki anlamını birer kısa ifadeyle ver. Gereksiz kök listesi yapma.
-- Câhiliye şiiri: Yalnızca doğrulanmış beyit ve kaynak varsa belirt. Yoksa "Doğrulanabilir bir Câhiliye şiiri şahidi tespit edilemiyor." de. Şair veya eser adı uydurma.
+2. ANAHTAR KAVRAMLAR VE KÖK AĞI:
+- "Anahtar kelimeler": Ayetin anlamını taşıyan 1-3 kelimeyi, kökü ve bu bağlamdaki anlamıyla açıkla.
+- "Kur'an içi kullanım": Bu kelimelerin Kur'an'daki belirgin diğer kullanımlarını sure adı ve ayet numarasıyla, kısa karşılaştır.
+- "Câhiliye dönemi kullanımı": Kelimenin İslam öncesi şiir ve Arap dilindeki kullanımını araştır. İmruülkays, Züheyr, Lebîd, Antere, Tarafe, Nâbiğa ve A'şâ gibi şairlerin divanlarında doğrulanmış örnek varsa beyit/şiir adı ve güvenilir kaynakla aktar; kelimenin o dönemdeki anlamını açıkla. Beyit, şair atfı veya kaynak uydurma. Doğrulanabilir örnek yoksa bunu açıkça belirt; bu başlığı sessizce atlama.
 
-3) Belâgat ve semantik:
-- "Belâgat": Yalnızca ayette açıkça görülen bir anlatım özelliğini 1-2 cümleyle açıkla. Yoksa boş bırak.
+3. BELÂGAT VE SEMANTİK:
+- "Belâgat": Ayetteki gerçek söz sanatını, vurgu, takdim-tehir, hazif, kasr, teşbih veya mecaz gibi özelliklerden varsa açıkla.
+- "Anlam ilişkisi": Önemli kelimeler arasındaki karşıtlık, vurgu veya anlam bağlantısını yalnızca metin destekliyorsa belirt.
 
-4) Hukuki ve ahlaki çıkarımlar:
-- "Ahlaki / hukuki sonuç": Ayetin doğrudan desteklediği en önemli sonucu kısa yaz. Ayette olmayan hüküm üretme; hukuki sonuç yoksa ahlaki boyutla sınırlı kal.
+4. HUKUKİ VE AHLAKİ ÇIKARIMLAR:
+- "Ahlaki sonuç": Ayetin doğrudan desteklediği temel ilkeyi açıkla.
+- "Hukuki boyut": Ayet hüküm içeriyorsa kapsamını ve sınırını belirt; doğrudan hüküm yoksa "Bu ayette doğrudan bir hukuk hükmü bulunmuyor." de. Ayette olmayan hüküm çıkarma.
 
-5) Derin / sembolik okuma:
-- "Derin okuma": Lafzın ve bağlamın desteklediği kısa bir düşünce sun. Zoraki sembol, bâtınî iddia veya tekrar üretme.
+5. DERİN / SEMBOLİK OKUMA:
+- "Derin okuma": Lafız, bağlam ve Kur'an bütünlüğünün desteklediği bir anlam katmanını kısa açıkla. Zoraki sembol veya temelsiz bâtınî yorum üretme.
 
-Kaynak, şiir şahidi veya nüzul bilgisi doğrulanamıyorsa açıkça belirt; asla uydurma. Bir bölümde anlamlı bilgi yoksa o bölümü boş dizi bırak. JSON dışında hiçbir şey yazma.
+ZORUNLU İLKELER:
+- Sarf, nahiv ve Câhiliye dönemi kullanımı her ayette değerlendirilmelidir; anlamlı örnek yoksa neden bulunmadığı kısa yazılmalıdır.
+- Câhiliye şiirinde doğrulanmış beyit/kaynak olmadan örnek verme. Şair isimlerini kanıt yerine sıralama.
+- Kaynak, şiir şahidi veya nüzul bilgisi doğrulanamıyorsa açıkça belirt; asla uydurma.
+- Aynı bilgiyi farklı başlıklarda tekrarlama. Gereksiz giriş, sonuç, dipnot ve uzun kaynakça yazma.
+- Bölümde gerçekten uygulanmayan alt başlığı boş dizi bırakabilirsin; ancak zorunlu sarf, nahiv ve Câhiliye incelemesini atlama.
+- Yalnızca geçerli JSON döndür.
 
 BAĞLAM AYETLERİ:
 ${JSON.stringify(contextVerses)}
@@ -403,12 +413,24 @@ YALNIZCA şu JSON yapısını döndür:
  "sections":{
   "lafzi_anlam_ve_baglam":[
    {"heading":"Kelime kelime anlamı","content":"..."},
+   {"heading":"Sarf","content":"..."},
+   {"heading":"Nahiv","content":"..."},
    {"heading":"Siyak-sibak","content":"Öncesinde: ... Sonrasında: ..."},
    {"heading":"Nüzul","content":"..."}
   ],
-  "anahtar_kavramlar_ve_kok_agi":[{"heading":"Anahtar kelimeler","content":"..."}],
-  "belagat_ve_semantik_gerilim":[{"heading":"Belâgat","content":"..."}],
-  "hukuki_ahlaki_cikarimlar":[{"heading":"Ahlaki / hukuki sonuç","content":"..."}],
+  "anahtar_kavramlar_ve_kok_agi":[
+   {"heading":"Anahtar kelimeler","content":"..."},
+   {"heading":"Kur'an içi kullanım","content":"..."},
+   {"heading":"Câhiliye dönemi kullanımı","content":"..."}
+  ],
+  "belagat_ve_semantik_gerilim":[
+   {"heading":"Belâgat","content":"..."},
+   {"heading":"Anlam ilişkisi","content":"..."}
+  ],
+  "hukuki_ahlaki_cikarimlar":[
+   {"heading":"Ahlaki sonuç","content":"..."},
+   {"heading":"Hukuki boyut","content":"..."}
+  ],
   "derin_sembolik_okuma":[{"heading":"Derin okuma","content":"..."}]
  }
 }`;
