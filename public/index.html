@@ -275,14 +275,14 @@
     };
     function makeResearchPanel(){const panel=document.createElement("div");panel.className="research-panel";const status=document.createElement("p");status.className="research-status";panel.append(status);return {panel,status};}
     function cleanResearchText(value){
-      return String(value??"").split(/\\r?\\n/).map(line=>line.trim().replace(/^[-•*]\\s*/,"").replace(/^\\d+[.)]\\s*/,"")).filter(Boolean);
+      return String(value??"").split(/\r?\n/).map(line=>line.trim().replace(/^[-•*]\s*/,"").replace(/^\d+[.)]\s*/,"")).filter(line=>line&&!/(elmalılı|yerel arşiv|uygulamanın arşivinden|meal uygulamanın)/i.test(line));
     }
     function appendResearch(doc,panel,baseMeal=""){
       const status=panel.querySelector(".research-status");panel.replaceChildren();if(status)panel.append(status);
       const sections=doc.sections||{};
       Object.entries(sectionLabels).forEach(([key,label],index)=>{
         const value=sections[key];
-        if((value==null||value==="")&&!(index===0&&baseMeal))return;
+        if(value==null||value==="")return;
         const item=document.createElement("section");item.className="research-item";
         const title=document.createElement("h3");title.textContent=label;item.append(title);
         if(index===0&&value!=null&&value!==""){
