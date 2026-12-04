@@ -15,7 +15,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(2400, Math.max(1200, Number(process.env.AI_MAX_TOKENS || 1800)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-04-v5";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-04-v6";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -377,7 +377,7 @@ GENEL:
 2. ANAHTAR KAVRAMLAR VE KÖK AĞI:
 - "Anahtar kelimeler": Ayetin anlamını taşıyan 1-3 kelimeyi, kökü ve bu bağlamdaki anlamıyla açıkla.
 - "Kur'an içi kullanım": Bu kelimelerin Kur'an'daki belirgin diğer kullanımlarını sure adı ve ayet numarasıyla, kısa karşılaştır.
-- "Câhiliye dönemi kullanımı": Kelimenin İslam öncesi şiir ve Arap dilindeki kullanımını araştır. İmruülkays, Züheyr, Lebîd, Antere, Tarafe, Nâbiğa ve A'şâ gibi şairlerin divanlarında doğrulanmış örnek varsa beyit/şiir adı ve güvenilir kaynakla aktar; kelimenin o dönemdeki anlamını açıkla. Beyit, şair atfı veya kaynak uydurma. Doğrulanabilir örnek yoksa bunu açıkça belirt; bu başlığı sessizce atlama.
+- "Câhiliye dönemi kullanımı": Önemli kelimelerin İslam öncesi Arapçadaki anlamını ve kullanım alanını araştır. Yalnızca şiire dayanma; Câhiliye şiiri ve divanları yanında erken Arapça lehçeler, kitabeler/yazıtlar, dönemin dil malzemesi ve güvenilir tarihî sözlük-linguistik çalışmaları da incele. Kaynakların tarihini ve güvenilirliğini gözet; sonraki dönem sözlüklerini tek başına Câhiliye kanıtı sayma. Doğrulanmış veri varsa kelimenin o dönemdeki kullanımını ve kısa kaynak bilgisini ver. Hiçbir güvenilir tarihî şahit bulunamazsa yalnızca "Yok." yaz. Kaynak veya örnek uydurma.
 
 3. BELÂGAT VE SEMANTİK:
 - "Belâgat": Ayetteki gerçek söz sanatını, vurgu, takdim-tehir, hazif, kasr, teşbih veya mecaz gibi özelliklerden varsa açıkla.
@@ -391,9 +391,9 @@ GENEL:
 - "Derin okuma": Lafız, bağlam ve Kur'an bütünlüğünün desteklediği bir anlam katmanını kısa açıkla. Zoraki sembol veya temelsiz bâtınî yorum üretme.
 
 ZORUNLU İLKELER:
-- Sarf, nahiv ve Câhiliye dönemi kullanımı her ayette değerlendirilmelidir; anlamlı örnek yoksa neden bulunmadığı kısa yazılmalıdır.
+- Sarf ve nahiv her ayette değerlendirilmelidir. Câhiliye dönemi kullanımı, şiir dışındaki tarihî dil kaynakları da dikkate alınarak araştırılmalıdır; güvenilir şahit yoksa yalnızca "Yok." yaz.
 - Câhiliye şiirinde doğrulanmış beyit/kaynak olmadan örnek verme. Şair isimlerini kanıt yerine sıralama.
-- Kaynak, şiir şahidi veya nüzul bilgisi doğrulanamıyorsa açıkça belirt; asla uydurma.
+- Kaynak, tarihî dil şahidi veya nüzul bilgisi doğrulanamıyorsa uydurma; Câhiliye dönemi kullanımı için yalnızca "Yok." yaz.
 - Aynı bilgiyi farklı başlıklarda tekrarlama. Gereksiz giriş, sonuç, dipnot ve uzun kaynakça yazma.
 - Bölümde gerçekten uygulanmayan alt başlığı boş dizi bırakabilirsin; ancak zorunlu sarf, nahiv ve Câhiliye incelemesini atlama.
 - Yalnızca geçerli JSON döndür.
