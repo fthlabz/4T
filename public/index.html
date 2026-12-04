@@ -118,7 +118,46 @@
     @media(max-width:370px){.home-premium{padding-left:14px;padding-right:14px}.home-term span{font-size:11px}.home-term small{font-size:10px}.home-logo{font-size:80px}}
     @media(max-height:700px){.home-heading{margin-top:5px}.home-hero{min-height:180px}.home-logo{font-size:76px}.home-terms{margin-top:20px}}
     .research-item .research-subtitle{font-family:Georgia,"Times New Roman",serif;font-size:14px;color:#c6a96b;margin:13px 0 5px}
-  </style>
+
+    /* Mobil taşma ve okunabilirlik düzeltmeleri */
+    html,body{width:100%;max-width:100%;overflow-x:clip}
+    main{width:100%;min-width:0;max-width:900px;overflow-x:clip}
+    .reader-view,.home-view,.search-view,.result,#content,.verse-card,.research-panel,.research-item{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+    .result h2,.verse-ref,.meal-label,.meal-text,.research-item h3,.research-item p,.research-sources,.research-status{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+    .result .ayah,.result .surah-verse,.arabic-verse,.verse-card .ayah{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+    .result .translation,.meal-text{font-size:17px;line-height:1.95}
+    .research-item h3{font-size:17px;line-height:1.55}
+    .research-item .research-subtitle{font-size:16px;line-height:1.55}
+    .research-item p,.research-item ul{font-size:17px!important;line-height:1.95!important}
+    .research-sources{font-size:14px;line-height:1.85}
+    .verse-ref{font-size:13px}
+    .meal-label{font-size:12px;line-height:1.6;letter-spacing:.08em}
+    .detail-button,.back-button{font-size:15px;padding:13px 18px}
+    .page-head{min-width:0;gap:10px;flex-wrap:wrap}
+    .page-title{font-size:23px}
+    .home-terms{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:30px}
+    .home-term{min-width:0;min-height:112px;justify-content:center;padding:16px 10px;border:1px solid rgba(198,169,107,.3);border-radius:16px;background:linear-gradient(145deg,rgba(198,169,107,.10),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+    .home-term span{font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.35;letter-spacing:.02em;color:#e8dcc4;white-space:normal;text-align:center}
+    .home-term small{font-size:13px;line-height:1.55;color:#aaa294;white-space:normal;text-align:center}
+    .home-hero{width:100%;min-width:0}
+    .home-actions{min-width:0}
+    .home-field{min-width:0}
+    @media(max-width:520px){
+      main{padding-left:16px;padding-right:16px}
+      .reader-view{padding:0}
+      .result{margin-top:18px;padding-top:18px}
+      .verse-card{padding:24px 0}
+      .verse-card .ayah,.result .ayah{font-size:clamp(32px,8.5vw,42px);line-height:2.15;margin:18px 0}
+      .meal-text,.result .translation{font-size:17px;line-height:2}
+      .research-item{padding:21px 0}
+      .research-item h3{font-size:17px}
+      .research-item p,.research-item ul{font-size:17px!important;line-height:2!important}
+      .home-premium{padding-left:16px;padding-right:16px}
+      .home-term{min-height:118px;padding:15px 9px}
+      .home-term span{font-size:18px}
+      .home-term small{font-size:13px}
+    }
+\n  </style>
 </head>
 <body>
   <main>
@@ -131,17 +170,17 @@
       <section class="home-hero" aria-label="4T yaklaşımı">
         <div class="home-logo" aria-label="4T"><span>4</span><span class="gold-letter">T</span></div>
         <div class="home-terms">
-          <div class="home-term"><span>Tilavet</span><small>Okuma</small></div>
-          <div class="home-term"><span>Tertil</span><small>Düzenli okuma</small></div>
-          <div class="home-term"><span>Tedebbür</span><small>Derin düşünme</small></div>
-          <div class="home-term"><span>Tezekkür</span><small>Öğüt alma</small></div>
+          <div class="home-term"><span>Tilavet</span><small>Kur’an’ı doğru ve güzel okumak</small></div>
+          <div class="home-term"><span>Tertil</span><small>Ölçülü ve dikkatle okumak</small></div>
+          <div class="home-term"><span>Tedebbür</span><small>Anlamı ve bağlamı üzerinde düşünmek</small></div>
+          <div class="home-term"><span>Tezekkür</span><small>Hatırlamak ve öğüt almak</small></div>
         </div>
       </section>
       <section class="home-actions" aria-label="Kur’an arama">
         <form class="search" id="search">
           <div class="home-field searchline">
             <span class="home-field-icon" aria-hidden="true">⌕</span>
-            <input id="reference" type="text" inputmode="text" autocapitalize="sentences" autocomplete="off" placeholder="Ayet ara, örneğin 2:255" aria-label="Sure adı ve ayet numarası">
+            <input id="reference" type="text" inputmode="text" autocapitalize="sentences" autocomplete="off" placeholder="Sure adı ve ayet numarası" aria-label="Sure adı ve ayet numarası">
             <button class="home-submit" aria-label="Ara" type="submit">→</button>
           </div>
           <div id="message" role="status"></div>
@@ -256,7 +295,7 @@
     surahPicker.addEventListener("change",()=>{const surah=surahs.find(s=>s.number===Number(surahPicker.value));if(surah)openSurah(surah);});
     form.addEventListener("submit",event=>{
       event.preventDefault();const ref=parseReference(field.value);
-      if(!ref){message.textContent="Sure adı ve ayet numarası yaz. Örnek: Bakara 6 veya 2:255";return;}
+      if(!ref){message.textContent="Geçerli bir sure ve ayet numarası girin.";return;}
       openAyah(ref);
     });
   </script>
