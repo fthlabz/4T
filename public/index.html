@@ -266,17 +266,24 @@
     const heading=document.getElementById("heading"),content=document.getElementById("content"),readerTitle=document.getElementById("readerTitle");
     async function requestJSON(url){const response=await fetch(url,{cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"İstek tamamlanamadı.");return data;}
     const sectionLabels={
-      lafzi_meal:"Lafzî Çeviri",sarf_nahiv:"Morfolojik (Sarf) ve Nahiv Analizi",
-      etimoloji_cahiliye:"Etimoloji ve Câhiliye Dönemi Kullanımı",kuran_ici_kok_ve_kavram_agi:"Kur’an İçi Kök ve Kavram Ağı",
-      nuzul_kronolojisi:"Nüzul Kronolojisi",esbab_i_nuzul:"Esbâb-ı Nüzûl ve Tarihsel Bağlam",
-      siyak_sibak:"Siyak ve Sibak","kuranin_kuranla_tefsiri":"Kur’an’ın Kur’an’la Tefsiri",
-      belagat:"Belâgat ve Edebî Analiz",ontolojik_ahlaki_hukuki:"Ontolojik, Ahlaki ve Hukuki Çıkarımlar",
-      isari_tasavvufi:"İşârî ve Tasavvufi Yorum",semantik_karsitlik:"Semantik Karşıtlıklar"
+      lafzi_meal:"Lafzî Çeviri",
+      sarf_nahiv:"3. Morfolojik (Sarf) ve Nahiv (Sentaktik) Analizi",
+      etimoloji_cahiliye:"4. Etimoloji ve Câhiliye Dönemi Kullanımı",
+      kuran_ici_kok_ve_kavram_agi:"5. Kur’an İçi Kök ve Kavram Ağı",
+      nuzul_kronolojisi:"6. Nüzul Kronolojisi",
+      esbab_i_nuzul:"7. Esbâb-ı Nüzûl ve Tarihsel Bağlam",
+      siyak_sibak:"8. Siyak ve Sibak (Bağlam Analizi)",
+      kuranin_kuranla_tefsiri:"9. Kur’an’ın Kur’an’la Tefsiri",
+      belagat:"10. Belâgat ve Edebî Analiz",
+      ontolojik_ahlaki_hukuki:"11. Ontolojik, Ahlaki ve Hukuki Çıkarımlar",
+      isari_tasavvufi:"12. İşârî ve Tasavvufî Yorum",
+      semantik_karsitlik:"13. Semantik Karşıtlık ve Kavramsal Çiftler",
+      odak_kelime_incelemesi:"14. Ayetin Özü Olan Kelimenin İncelemesi"
     };
     function makeResearchPanel(){const panel=document.createElement("div");panel.className="research-panel";const status=document.createElement("p");status.className="research-status";panel.append(status);return {panel,status};}
     function appendResearch(doc,panel,baseMeal=""){
       const status=panel.querySelector(".research-status");panel.replaceChildren();if(status)panel.append(status);
-      if(baseMeal){const base=document.createElement("section");base.className="research-item";const title=document.createElement("h3");title.textContent="Temel Meal · Elmalılı Hamdi Yazır";const p=document.createElement("p");p.textContent=baseMeal;base.append(title,p);panel.append(base);}
+      if(baseMeal){const base=document.createElement("section");base.className="research-item";const title=document.createElement("h3");title.textContent="2. Temel Meal ve Lafzî (Kelime Kelime) Çeviri";const sub=document.createElement("h3");sub.textContent="Temel Anlam (Meâl) · Elmalılı Hamdi Yazır";const p=document.createElement("p");p.textContent=baseMeal;base.append(title,sub,p);panel.append(base);}
       const sections=doc.sections||{};
       Object.entries(sectionLabels).forEach(([key,label])=>{const value=sections[key];if(value==null||value==="")return;const item=document.createElement("section");item.className="research-item";const title=document.createElement("h3");title.textContent=label;item.append(title);const entries=typeof value==="object"?Object.entries(value):[["",value]];
         entries.forEach(([sub,valueText])=>{if(sub){const subhead=document.createElement("h3");subhead.textContent=sub.replaceAll("_"," ");item.append(subhead);}
