@@ -157,6 +157,37 @@
       .home-term span{font-size:18px}
       .home-term small{font-size:13px}
     }
+\n
+    /* Ana ekran arama alanları: cam yüzey ve merkezlenmiş metin */
+    .home-field{
+      min-height:76px;height:76px;padding:0 22px;gap:14px;
+      border:1px solid rgba(198,169,107,.34);
+      border-radius:24px;
+      background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.035) 48%,rgba(198,169,107,.075));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.25),0 12px 28px rgba(0,0,0,.20);
+      -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    }
+    .home-field-icon{font-size:22px;color:#d1b574}
+    .home-field input{
+      text-align:center;font-size:17px;font-weight:600;letter-spacing:.015em;
+      color:#f0e8d9;
+    }
+    .home-field input::placeholder{color:#c1b7a5;opacity:1;font-weight:600}
+    .home-submit{font-size:25px;color:#d5b875;padding:8px 0 8px 8px}
+    .surah-field{margin-top:18px}
+    .surah-field select{
+      text-align:center;text-align-last:center;font-size:17px;font-weight:600;
+      letter-spacing:.015em;color:#e8ddc8;cursor:pointer;
+    }
+    .surah-field select:invalid{color:#c1b7a5}
+    .surah-field select option{background:#181816;color:#ece6da}
+    .home-author{color:#c6a96b;font-weight:600;letter-spacing:.025em}
+    @media(max-width:520px){
+      .home-field{height:76px;min-height:76px;border-radius:23px;padding:0 18px}
+      .home-field input{font-size:17px}
+      .surah-field{margin-top:18px}
+      .surah-field select{font-size:17px}
+    }
 \n  </style>
 </head>
 <body>
@@ -180,19 +211,19 @@
         <form class="search" id="search">
           <div class="home-field searchline">
             <span class="home-field-icon" aria-hidden="true">⌕</span>
-            <input id="reference" type="text" inputmode="text" autocapitalize="sentences" autocomplete="off" placeholder="Sure adı ve ayet numarası" aria-label="Sure adı ve ayet numarası">
+            <input id="reference" type="text" inputmode="text" autocapitalize="sentences" autocomplete="off" placeholder="Ayet ara" aria-label="Sure adı ve ayet numarası">
             <button class="home-submit" aria-label="Ara" type="submit">→</button>
           </div>
           <div id="message" role="status"></div>
         </form>
         <div class="home-field surah-field">
           <span class="home-field-icon" aria-hidden="true">☷</span>
-          <select id="surahPicker" aria-label="Sure seç"><option value="">Sure seç</option></select>
+          <select id="surahPicker" aria-label="Sure seç"><option value="">Sureler</option></select>
         </div>
         <div class="home-footer-divider" aria-hidden="true"></div>
         <footer class="home-footer">
           <div>Kur’an’ın daha iyi anlaşılması için tasarlandı.</div>
-          <div class="home-author">Yapımcı: Fatih Sarı</div>
+          <div class="home-author">Geliştiren: Fatih Sarı</div>
           <div class="home-copyright">© 2026 Tüm hakları saklıdır</div>
         </footer>
       </section>
