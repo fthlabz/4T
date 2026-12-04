@@ -345,6 +345,396 @@ app.post("/api/analyze", requireAnalysisAccess, analyzeRateLimit, async (req, re
     if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
+    const prompt = `4T için ayet merkezli, kısa ve anlaşılır bir Kur’an araştırması hazırla. Akademik doğruluğu koru; gereksiz ayrıntı, tekrar, uzun uyarı ve dipnot üretme. Her bölüm en fazla 2-4 kısa madde olsun. Ayette karşılığı olmayan başlığı zorla doldurma; gerekiyorsa tek cümleyle belirt.
+
+KURALLAR:
+- Arapça ayet metnini aynen koru.
+- Elmalılı meali AI üretmez; uygulama yerel arşivden ayrıca gösterir. Sen yalnızca kelime kelime lafzî çeviriyi yaz.
+- Lafzî çeviride ayetteki kelimeleri sırayla ver: Arapça kelime, kısa okunuş ve Türkçe karşılığı. En sonda bir kısa, akıcı lafzî anlam cümlesi ekle.
+- Dilbilgisi, kök ve anlam açıklamalarını yalnızca ayeti anlamaya katkı sağladığı ölçüde ver.
+- Ayet dışı bilgi, rivayet, tarih, kıraat, şiir veya kaynak uydurma.
+- Kesin olmayan yorumu kesin bilgi gibi sunma. Kaynak veya dipnot listesi oluşturma.
+- Aynı bilgiyi farklı bölümlerde tekrarlama.
+- Çıktı yalnızca geçerli JSON olsun.
+
+Referans: ${reference}
+KFGQPC Hafs Smart kaynak metni: ${verse.aya_text}
+İmlaî arama metni: ${verse.aya_text_emlaey}
+
+JSON ŞEMASI:
+{
+ "reference":"${reference}",
+ "arabic":${JSON.stringify(verse.aya_text)},
+ "sections":{
+  "lafzi_meal":[],
+  "sarf_nahiv":[],
+  "kuran_ici_kok_ve_kavram_agi":[],
+  "siyak_sibak":[],
+  "kur anin_kuranla_tefsiri":[],
+  "belagat":[],
+  "ontolojik_ahlaki_hukuki":[]
+ }
+}
+
+BÖLÜM DÜZENİ:
+2. Meal ve Lafzî Çeviri: Uygulama Elmalılı mealini gösterir. Bu alanda yalnızca kelime kelime karşılıklar ve bir kısa lafzî anlam cümlesi yer alır.
+3. Dil ve Gramer: Ayette anlamı etkileyen temel kök, kelime yapısı ve cümle görevlerini kısa açıkla.
+4. Kelime ve Kavramların Kur’an’daki Kullanımı: Önemli kelimelerin Kur’an içindeki yakın kullanımlarını, gerekiyorsa ayet referansıyla belirt.
+5. Ayetin Bağlamı: Önceki ve sonraki ayetlerle ilişkisini kısa açıkla.
+6. Kur’an’ın Kur’an’la Açıklanması: Yalnızca gerçekten anlamı aydınlatan 1-3 paralel ayet ver.
+7. Üslup ve Anlatım: Belirgin dil/üslup özelliği varsa açıkla; yoksa başlığı boş bırak.
+8. Anlam ve Hayata Yansıması: Ayetin açık mesajını ve ölçülü ahlaki/pratik sonucunu kısa yaz. Ayet açıkça hüküm koymuyorsa fıkhî hüküm üretme.
+
+ÇIKTI:
+- sections yalnızca yukarıdaki yedi anahtarı içersin.
+- Her bölüm kısa olsun; madde başına ideal olarak tek cümle yaz.
+- sources, uncertainties, dipnot, bibliyografya veya ek açıklama alanı üretme.`;mport express from "express";
+import { timingSafeEqual } from "node:crypto";
+import path from "node:path";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+
+const app = express();
+const PORT = Number(process.env.PORT || 3000);
+const OWNER = process.env.GITHUB_OWNER || "fthlabz";
+const REPO = process.env.GITHUB_REPO || "4T";
+const ARCHIVE_BRANCH = process.env.ARCHIVE_BRANCH || "research-archive";
+const configuredDailyLimit = Number(process.env.ANALYZE_DAILY_LIMIT || 25);
+const ANALYZE_DAILY_LIMIT = Number.isFinite(configuredDailyLimit) ? Math.min(100, Math.max(1, configuredDailyLimit)) : 25;
+const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
+const AI_MODEL = process.env.AI_MODEL || "";
+const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
+const MAX_TOKENS = Math.min(12000, Math.max(4000, Number(process.env.AI_MAX_TOKENS || 10000)));
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
+const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
+
+app.disable("x-powered-by");
+app.set("trust proxy", 1);
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  next();
+});
+app.use(express.json({ limit: "80kb" }));
+const requestCounts = new Map();
+const analyzeMinuteCounts = new Map();
+let analyzeDaily = { day: new Date().toISOString().slice(0, 10), total: 0, byIp: new Map() };
+const analysisLocks = new Map();
+
+app.use("/api", (req, res, next) => {
+  const key = req.ip || "unknown";
+  const now = Date.now();
+  for (const [ip, entry] of requestCounts) if (now - entry.start > 60000) requestCounts.delete(ip);
+  const entry = requestCounts.get(key) || { start: now, count: 0 };
+  if (now - entry.start > 60000) { entry.start = now; entry.count = 0; }
+  entry.count += 1;
+  requestCounts.set(key, entry);
+  if (entry.count > 60) return res.status(429).json({ error: "Çok sık istek gönderildi. Bir dakika sonra tekrar dene." });
+  next();
+});
+
+function hasValidAnalysisAccess(req) {
+  const expected = process.env.ANALYZE_ACCESS_TOKEN || "";
+  const supplied = req.get("x-4t-access-key") || "";
+  if (!expected || !supplied) return false;
+  const expectedBuffer = Buffer.from(expected);
+  const suppliedBuffer = Buffer.from(supplied);
+  return expectedBuffer.length === suppliedBuffer.length && timingSafeEqual(expectedBuffer, suppliedBuffer);
+}
+function requireAnalysisAccess(req, res, next) {
+  if (!process.env.ANALYZE_ACCESS_TOKEN) return res.status(503).json({ error: "Analiz erişim anahtarı Render ortamında tanımlanmamış." });
+  if (!hasValidAnalysisAccess(req)) return res.status(401).json({ error: "Analiz erişim anahtarı geçersiz. Yeniden gir." });
+  next();
+}
+function analyzeRateLimit(req, res, next) {
+  const ip = req.ip || "unknown";
+  const now = Date.now();
+  for (const [key, entry] of analyzeMinuteCounts) if (now - entry.start > 60000) analyzeMinuteCounts.delete(key);
+  const minute = analyzeMinuteCounts.get(ip) || { start: now, count: 0 };
+  if (now - minute.start > 60000) { minute.start = now; minute.count = 0; }
+  minute.count += 1;
+  analyzeMinuteCounts.set(ip, minute);
+  if (minute.count > 3) return res.status(429).json({ error: "Bir dakikada en fazla 3 yeni analiz isteği gönderilebilir." });
+  const day = new Date().toISOString().slice(0, 10);
+  if (analyzeDaily.day !== day) analyzeDaily = { day, total: 0, byIp: new Map() };
+  const ipCount = analyzeDaily.byIp.get(ip) || 0;
+  if (analyzeDaily.total >= ANALYZE_DAILY_LIMIT) return res.status(429).json({ error: "Günlük toplam yeni analiz sınırına ulaşıldı. Arşiv kayıtları okunmaya devam eder." });
+  if (ipCount >= 5) return res.status(429).json({ error: "Bu bağlantı için günlük yeni analiz sınırına ulaşıldı." });
+  analyzeDaily.total += 1;
+  analyzeDaily.byIp.set(ip, ipCount + 1);
+  next();
+}
+app.use(express.static(path.join(__dirname, "public")));
+
+let sourcePromise;
+async function getQuranSource() {
+  if (!sourcePromise) {
+    sourcePromise = (async () => {
+      const raw = await readFile(KFGQPC_ARCHIVE_PATH, "utf8");
+      const rows = JSON.parse(raw);
+      if (!Array.isArray(rows) || rows.length !== 6236) {
+        throw new Error("Yerel KFGQPC arşivinin bütünlük kontrolü başarısız.");
+      }
+      const byReference = new Map();
+      for (const row of rows) {
+        if (Number.isInteger(row.sura_no) && Number.isInteger(row.aya_no) &&
+            typeof row.aya_text === "string" && row.aya_text.length > 0 &&
+            typeof row.aya_text_emlaey === "string" && row.aya_text_emlaey.length > 0) {
+          byReference.set(`${row.sura_no}:${row.aya_no}`, row);
+        }
+      }
+      if (byReference.size !== 6236) throw new Error("Yerel KFGQPC arşivindeki ayet sayısı doğrulanamadı.");
+      return { rows, byReference };
+    })().catch(error => { sourcePromise = null; throw error; });
+  }
+  return sourcePromise;
+}
+function validSyntax(value) {
+  return typeof value === "string" && /^\d{1,3}:\d{1,3}$/.test(value);
+}
+async function getSourceVerse(reference) {
+  if (!validSyntax(reference)) {
+    const error = new Error("Sure:Ayet biçiminde geçerli bir referans girin.");
+    error.status = 400;
+    throw error;
+  }
+  const source = await getQuranSource();
+  const verse = source.byReference.get(reference);
+  if (!verse) {
+    const error = new Error("Bu surede böyle bir ayet numarası yok.");
+    error.status = 404;
+    throw error;
+  }
+  return verse;
+}
+const ELMALILI_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "elmalili_original_tr.json");
+const ELMALILI_SOURCE = "Elmalılı Muhammed Hamdi Yazır — özgün Türkçe meali";
+const ELMALILI_VERSION = "1935–1938 özgün metin · Türkiye'de kamu malı";
+let elmaliliArchivePromise;
+
+async function getElmaliliArchive() {
+  if (!elmaliliArchivePromise) {
+    elmaliliArchivePromise = (async () => {
+      const raw = await readFile(ELMALILI_ARCHIVE_PATH, "utf8");
+      const archive = JSON.parse(raw);
+      if (!Array.isArray(archive.verses) || archive.verses.length !== 6236) {
+        throw new Error("Elmalılı yerel meal arşivinin bütünlük kontrolü başarısız.");
+      }
+      const byReference = new Map();
+      for (const item of archive.verses) {
+        if (!Array.isArray(item) || item.length !== 3) continue;
+        const [surah, ayah, text] = item;
+        if (!Number.isInteger(surah) || surah < 1 || surah > 114 ||
+            !Number.isInteger(ayah) || ayah < 1 ||
+            typeof text !== "string" || !text.trim()) continue;
+        const reference = `${surah}:${ayah}`;
+        if (byReference.has(reference)) throw new Error(`Elmalılı arşivinde yinelenen ayet: ${reference}`);
+        byReference.set(reference, text);
+      }
+      if (byReference.size !== 6236) throw new Error("Elmalılı arşivindeki 6.236 ayetin tamamı doğrulanamadı.");
+      return { archive, byReference };
+    })().catch(error => { elmaliliArchivePromise = null; throw error; });
+  }
+  return elmaliliArchivePromise;
+}
+
+async function getElmaliliAyah(surahNumber, ayahNumber) {
+  const { byReference } = await getElmaliliArchive();
+  const reference = `${surahNumber}:${ayahNumber}`;
+  const text = byReference.get(reference);
+  if (!text) {
+    const error = new Error(`Elmalılı arşivinde ${reference} ayeti bulunamadı.`);
+    error.status = 404;
+    throw error;
+  }
+  return text;
+}
+
+async function getElmaliliSurah(surahNumber) {
+  const { byReference } = await getElmaliliArchive();
+  const translations = {};
+  for (const [reference, text] of byReference) {
+    const [surah, ayah] = reference.split(":").map(Number);
+    if (surah === surahNumber) translations[String(ayah)] = text;
+  }
+  if (!Object.keys(translations).length) throw new Error("Elmalılı arşivinde bu sureye ait meal bulunamadı.");
+  return translations;
+}
+
+function publicVerse(verse) {
+  return {
+    reference: `${verse.sura_no}:${verse.aya_no}`,
+    surah: verse.sura_no,
+    ayah: verse.aya_no,
+    surahNameArabic: verse.sura_name_ar,
+    juz: verse.jozz,
+    page: verse.page,
+    arabic: verse.aya_text,
+    arabicEmlaey: verse.aya_text_emlaey,
+    source: "KFGQPC Hafs Smart v0.8",
+    sourceCommit: KFGQPC_COMMIT
+  };
+}
+function archivePath(reference) {
+  const [surah, ayah] = reference.split(":").map(Number);
+  return `archives/${surah}/${ayah}.json`;
+}
+async function githubRequest(url, options = {}) {
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) throw new Error("GitHub arşiv yazma anahtarı sunucuda tanımlı değil.");
+  const response = await fetch(url, {
+    ...options,
+    headers: {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${token}`,
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(options.headers || {})
+    }
+  });
+  if (!response.ok) {
+    const detail = await response.text();
+    const error = new Error(`GitHub arşiv işlemi başarısız (${response.status}): ${detail.slice(0, 250)}`);
+    error.status = response.status;
+    throw error;
+  }
+  return response.status === 204 ? null : response.json();
+}
+async function readArchive(reference) {
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${archivePath(reference)}?ref=${encodeURIComponent(ARCHIVE_BRANCH)}`;
+  const headers = { Accept: "application/vnd.github+json" };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  const response = await fetch(url, { headers });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`Arşiv okunamadı (GitHub ${response.status}).`);
+  const file = await response.json();
+  return JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
+}
+async function saveArchive(reference, document) {
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${archivePath(reference)}`;
+  const headers = { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GITHUB_TOKEN}` };
+  const existing = await fetch(`${url}?ref=${encodeURIComponent(ARCHIVE_BRANCH)}`, { headers });
+  if (existing.ok) {
+    const error = new Error("Bu ayetin arşiv kaydı zaten var; mevcut kayıt korunuyor.");
+    error.status = 409;
+    throw error;
+  }
+  if (existing.status !== 404) throw new Error("Arşivde mevcut kayıt kontrol edilemedi.");
+  try {
+    await githubRequest(url, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: `Add Quran research ${reference}`,
+        content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
+        branch: ARCHIVE_BRANCH
+      })
+    });
+  } catch (error) {
+    if (error.status === 422) {
+      const conflict = new Error("Bu ayetin kaydı eşzamanlı oluşturuldu; mevcut kayıt korundu.");
+      conflict.status = 409;
+      throw conflict;
+    }
+    throw error;
+  }
+}
+
+
+async function saveRevision(reference, revision) {
+  const [surah, ayah] = reference.split(":").map(Number);
+  const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
+  const revisionPath = `revisions/${surah}/${ayah}/${timestamp}.json`;
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${revisionPath}`;
+  await githubRequest(url, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: `Add research revision note ${reference}`,
+      content: Buffer.from(JSON.stringify(revision, null, 2), "utf8").toString("base64"),
+      branch: ARCHIVE_BRANCH
+    })
+  });
+  return revisionPath;
+}
+
+app.get("/api/health", (_req, res) => {
+  res.json({
+    ok: true,
+    app: "4T",
+    source: "Local KFGQPC Hafs Smart archive",
+    archiveConfigured: Boolean(process.env.GITHUB_TOKEN),
+    analysisConfigured: Boolean(AI_BASE_URL && AI_MODEL && !AI_MODEL_BLOCKED && process.env.AI_API_KEY),
+    analysisAccessConfigured: Boolean(process.env.ANALYZE_ACCESS_TOKEN),
+    archiveBranch: ARCHIVE_BRANCH
+  });
+});
+app.get("/api/source/:reference", async (req, res) => {
+  try {
+    const verse = await getSourceVerse(req.params.reference);
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.json(publicVerse(verse));
+  } catch (error) { res.status(error.status || 502).json({ error: error.message }); }
+});
+app.get("/api/translation/surah/:number", async (req, res) => {
+  try {
+    const number = Number(req.params.number);
+    if (!Number.isInteger(number) || number < 1 || number > 114) return res.status(400).json({ error: "Geçerli bir sure numarası girin." });
+    const translations = await getElmaliliSurah(number);
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+    res.json({ surah: number, source: ELMALILI_SOURCE, sourceUrl: "https://github.com/fthlabz/4T/blob/main/data/quran/elmalili_original_tr.json", sourceVersion: ELMALILI_VERSION, translations });
+  } catch (error) { res.status(error.name === "AbortError" ? 504 : 502).json({ error: error.message }); }
+});
+app.get("/api/translation/:reference", async (req, res) => {
+  try {
+    const verse = await getSourceVerse(req.params.reference);
+    const meal = await getElmaliliAyah(verse.sura_no, verse.aya_no);
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+    res.json({ reference: `${verse.sura_no}:${verse.aya_no}`, translation: meal, source: ELMALILI_SOURCE, sourceUrl: "https://github.com/fthlabz/4T/blob/main/data/quran/elmalili_original_tr.json", sourceVersion: ELMALILI_VERSION });
+  } catch (error) { res.status(error.status || (error.name === "AbortError" ? 504 : 502)).json({ error: error.message }); }
+});
+app.get("/api/source/surah/:number", async (req, res) => {
+  try {
+    const number = Number(req.params.number);
+    if (!Number.isInteger(number) || number < 1 || number > 114) {
+      return res.status(400).json({ error: "Geçerli bir sure numarası girin." });
+    }
+    const { rows } = await getQuranSource();
+    const verses = rows.filter(row => row.sura_no === number).map(publicVerse);
+    if (!verses.length) return res.status(404).json({ error: "Sure kaynağı bulunamadı." });
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.json({ surah: number, nameArabic: verses[0].surahNameArabic, count: verses.length, verses });
+  } catch (error) { res.status(error.status || 502).json({ error: error.message }); }
+});
+app.get("/api/ayah/:reference", async (req, res) => {
+  try {
+    await getSourceVerse(req.params.reference);
+    const document = await readArchive(req.params.reference);
+    if (!document) return res.status(404).json({ error: "Bu ayetin analizi henüz arşivde yok.", reference: req.params.reference });
+    res.json(document);
+  } catch (error) { res.status(error.status || 502).json({ error: error.message }); }
+});
+app.post("/api/analyze", requireAnalysisAccess, analyzeRateLimit, async (req, res) => {
+  const reference = req.body?.reference;
+  let activeLock = null;
+  let releaseLock = null;
+  try {
+    const verse = await getSourceVerse(reference);
+    const archived = await readArchive(reference);
+    if (archived) return res.json({ source: "archive", document: archived });
+    const running = analysisLocks.get(reference);
+    if (running) {
+      await running;
+      const completed = await readArchive(reference);
+      if (completed) return res.json({ source: "archive", document: completed });
+    }
+    activeLock = new Promise(resolve => { releaseLock = resolve; });
+    analysisLocks.set(reference, activeLock);
+    if (!process.env.GITHUB_TOKEN) return res.status(503).json({ error: "GitHub arşiv anahtarı tanımlı değil; analiz başlatılmadı." });
+    if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
+    if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
+
     const prompt = `4T akademik Kur'an araştırma motorusun. Kullanıcının belirlediği 14 maddelik çerçeveyi ayrıntılı, numaralı başlıklar ve madde işaretleriyle uygula. Dil Türkçe; terminoloji akademik ve tutarlı olsun.
 
 ARAŞTIRMA YÖNTEMİ VE KAYNAK HİYERARŞİSİ:
