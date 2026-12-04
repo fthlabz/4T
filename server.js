@@ -15,7 +15,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(12000, Math.max(4000, Number(process.env.AI_MAX_TOKENS || 10000)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-04-v2";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-04-v3";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -359,73 +359,45 @@ app.post("/api/analyze", requireAnalysisAccess, analyzeRateLimit, async (req, re
     if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
-    const prompt = `4T için ayet merkezli, akademik titizlikte ve derinlikli bir Kur’an araştırması üret. YALNIZCA aşağıdaki beş ana başlığı kullan; başlık ekleme, çıkarma, bölme veya birleştirme. Yüzeysel 2-3 cümleyle geçiştirme; ayetin gerektirdiği ölçüde ayrıntı ver.
+    const prompt = `4T için kısa, açık ve ayet merkezli araştırma hazırla. Akademik gösteriş, uzun giriş, tekrar ve gereksiz ayrıntı kullanma. Toplam çıktı yaklaşık 350-500 Türkçe kelimeyi geçmesin; gerektiğinde daha kısa olsun. Her bilgi doğrudan ayeti açıklasın.
 
-DEĞİŞTİRİLEMEZ KAYNAK SINIRI:
-- Verilen Arapça ayet metni üst bölümde zaten gösteriliyor. Aynen koru; düzeltme, yeniden yazma, hareke ekleme/çıkarma veya alternatif metin üretme.
-- Elmalılı meali üst bölümde zaten gösteriliyor. Meali yeniden yazma, alıntılama, özetleme veya yeni bir “Elmalılı meali” alanı üretme. JSON çıktısında meal alanı bulunmayacak.
-- “Meal uygulamanın arşivinden gelir”, “yerel arşiv”, “uygulama” gibi teknik açıklamalar yazma.
-- Yalnızca araştırma içeriği üret; mealin tekrarını ekleme.
+KURALLAR:
+- Üstte gösterilen Arapça metni ve Elmalılı mealini tekrar etme, değiştirme veya yorum diye yeniden yazma.
+- Beş uzun bölüm başlığı üretme. Yalnızca aşağıdaki kısa alt başlıkları kullan.
+- İlk bölümde sadece "Kelime kelime anlamı" başlığı olsun: her Arapça kelimeyi karşısına kısa Türkçe karşılığı gelecek şekilde ver. Müfessir yorumu, genel meal veya uzun dilbilgisi açıklaması ekleme.
+- "Siyak-sibak" altında ayetin öncesini ve sonrasını sure adı ve ayet numarasıyla doğal cümlelerle anlat. Örnek: "Tûn suresinin 4. ayetinde insanın en güzel biçimde yaratılışı anlatılır; 5. ayette ise..." Sadece "2:3" gibi numaralar yazma. Verilen yakın ayetleri kullan; konu akışını kısa ve somut açıkla.
+- "Nüzul" altında yalnızca güvenilir bilgi varsa kısa bilgi ver; özel sebep bilinmiyorsa bunu tek cümleyle belirt. Tahmin üretme.
+- Anahtar kelime/kök bölümünde yalnızca ayetin anlamını taşıyan 1-3 kelimeyi açıkla. Kök ve Kur’an'daki anlam farkını kısa tut.
+- Câhiliye şiiri için doğrulanmış somut beyit/kaynak yoksa şiir varmış gibi anlatma; "Doğrulanabilir bir şiir şahidi tespit edilemiyor" de. Şair isimlerini sırf liste olsun diye yazma.
+- Belâgat, ahlak/hukuk ve derin okuma bölümlerini yalnızca ayette gerçekten karşılığı varsa, kısa ve anlaşılır şekilde yaz. Ayette olmayan hüküm veya sembol üretme.
+- Kaynak ve eser adını yalnızca gerçekten doğrulanabiliyorsa belirt. Uzun kaynakça, dipnot veya teknik açıklama ekleme.
+- Her bölüm için yalnızca ilgili kısa alt başlık ve 1-3 cümlelik açıklama üret. Aynı bilgiyi tekrar etme.
 
-1. LAFZÎ ANLAM VE BAĞLAM (MEÂL, SİYAK-SİBAK, NÜZUL)
-- Ayetin Arapça dizilişini esas alarak kelime kelime lafzî karşılık ver: Arapça kelime, bağlamdaki Türkçe karşılık, gerekli yerde edat/zamir/fiil görevi ve anlam nüansı.
-- Ardından lafzî anlamı tek, akıcı bir cümleyle kur; Elmalılı mealini kopyalama.
-- Siyak-sibak zorunludur. Sağlanan önceki ve sonraki ayetleri tek tek dikkate al; konu devamlılığı, zamir/işaret gönderimi, bağlaç, gerekçe-sonuç ve kavram akışını somut biçimde açıkla.
-- İncelenen ayetin sure içindeki işlevini ve yakın pasajın ana düşüncesine katkısını açıkla. Yalnızca “öncesi/sonrası” diye isim sayma.
-- Nüzul ortamı, sure kronolojisi ve özel esbâb rivayetini birbirinden ayır. Güvenilir özel rivayet yoksa açıkça “bu ayet için güvenilir, özel bir nüzul sebebi tespit edilemiyor” de; genel sure kronolojisini özel sebep gibi sunma.
-
-2. ANAHTAR KAVRAMLAR VE KÖK AĞI (ETİMOLOJİ + KUR’AN İÇİ KULLANIM)
-- Anlamı taşıyan anahtar kelimeleri seç; kök, temel anlam alanı, sarf/iştikak ve ayetteki nüansı açıkla.
-- Kur’an içi kök ağı zorunludur: aynı kök ve ilişkili kavramların anlamlı geçtiği ayetleri sure:ayet referanslarıyla ver; bağlam farklarını açıkla, her kullanımı eş anlamlı sayma.
-- CÂHİLİYE DÖNEMİ ŞİİRİ VE ERKEN ARAPÇA KULLANIMI BU BAŞLIĞIN TEMEL ARAŞTIRMA BOYUTLARINDANDIR. Anahtar kelimelerin İslam öncesi şiirdeki kullanımını özellikle incele. İmruülkays, Züheyr b. Ebî Sülmâ, Lebîd, Antere, Tarafe, en-Nâbiğa ez-Zübyânî, A‘şâ ve diğer ilgili şairlerin divanları/şiirlerinde aynı kelimeyi, kökü veya anlam alanını araştır.
-- Şiir bağlamının kelimeye kazandırdığı anlamı ve Kur’an’daki kullanımla benzerlik/farkı açıkla. Şair adını süs olarak sıralama; şiir kanıtı ile iddia arasında doğrudan bağ kur.
-- Beyit aktaracaksan Arapça metni, şairi ve güvenilir divan/şiir referansını gerçekten doğrula. Ezberden beyit, şiir nispeti, sayfa veya kaynak uydurma. Doğrulayamadığın beyti yazma.
-- Doğrulanabilir Câhiliye şiir şahidi bulunamıyorsa bunu açıkça söyle; ilgili erken sözlük, şiir şerhi ve klasik lügatlerdeki şiir şahitlerini ayrıca değerlendir. “Câhiliye’de de kullanılırdı” gibi kanıtsız genel cümleyle geçiştirme.
-- Genel sözlük anlamı ile Kur’an’ın bağlam içinde kazandırdığı anlamı ayır. Halîl, Sîbeveyhi, İbn Fâris, Râgıb, İbn Manzûr, Zebîdî ve erişilebilir güvenilir kaynaklardan yalnızca gerçekten doğrulanabilen bilgiyi aktar.
-
-3. BELÂGAT VE SEMANTİK GERİLİM
-- Cümle yapısı, takdim-tehir, hazif, marife-nekre, tanımlılık, zamir/işaret kullanımı, ses ve ritim özelliklerinden ayette gerçekten bulunanları incele.
-- Sanatı yalnızca adıyla sayma; Arapça ibareyi, dilsel gerekçeyi ve anlam etkisini açıkla. Ayette bulunmayan sanat veya zıtlık icat etme.
-
-4. HUKUKİ VE AHLAKİ ÇIKARIMLAR
-- Ayetin doğrudan söylediği ilkeyi, bağlamdan çıkan ahlaki sonucu ve müfessir/fakih yorumunu birbirinden ayır.
-- Hüküm varsa kapsamını, muhatabını ve sınırını açıkla; ayette olmayan yaptırım veya mezhep hükmü üretme. Açık hukukî hüküm yoksa bunu söyle ve ahlaki/epistemik sorumluluk boyutunu incele.
-
-5. DERİN / SEMBOLİK OKUMA
-- Zahirî/lafzî anlamı iptal etmeden ayetin insan, bilgi, irade, ahlak ve iç dünya düzeyindeki anlam katmanlarını incele.
-- İşârî/tasavvufî yorumu kendi analitik çıkarımından ayır; bir müfessire nispet ediyorsan eserini belirt. Sembolik yorumu ayetin tek veya kesin anlamı gibi sunma.
-
-KAYNAK VE DOĞRULUK STANDARDI:
-- Öncelik: erken Arapça şiir divanları ve şerhleri; klasik sözlükler; Kur’an’ın kendi kullanımları; klasik tefsirler; modern hakemli araştırmalar.
-- Kaynağı fiilen kontrol etmediysen kontrol edilmiş gibi gösterme. Eser, sayfa, beyit, hadis veya ayet numarası uydurma. Tartışmalı görüşleri ve kanıt seviyelerini ayır.
-- Kaynakça/dipnot/ek başlık açma; kaynakları ilgili maddenin içinde kısa parantezle belirt.
-- Aynı bilgiyi başlıklarda tekrarlama. Yalnızca geçerli JSON üret.
-
-BAĞLAM AYETLERİ (incelenen ayetin aynı suresindeki 5 ayet öncesi/sonrası):
+BAĞLAM AYETLERİ:
 ${JSON.stringify(contextVerses)}
 
-İNCELENEN AYET:
-Referans: ${reference}
+İNCELEME:
+Sure adı: ${verse.sura_name_tr || verse.sura_name || reference}
+Sure/ayet: ${reference}
 Arapça: ${verse.aya_text}
-İmlaî arama metni: ${verse.aya_text_emlaey}
 
-JSON ŞEMASI:
+YALNIZCA şu JSON yapısını döndür:
 {
  "reference":"${reference}",
  "arabic":${JSON.stringify(verse.aya_text)},
  "sections":{
-  "lafzi_anlam_ve_baglam":[],
-  "anahtar_kavramlar_ve_kok_agi":[],
-  "belagat_ve_semantik_gerilim":[],
-  "hukuki_ahlaki_cikarimlar":[],
-  "derin_sembolik_okuma":[]
+  "lafzi_anlam_ve_baglam":[
+   {"heading":"Kelime kelime anlamı","content":"Arapça kelime — Türkçe karşılığı; ..."},
+   {"heading":"Siyak-sibak","content":"..."},
+   {"heading":"Nüzul","content":"..."}
+  ],
+  "anahtar_kavramlar_ve_kok_agi":[{"heading":"Anahtar kelimeler","content":"..."}],
+  "belagat_ve_semantik_gerilim":[{"heading":"Belâgat","content":"..."}],
+  "hukuki_ahlaki_cikarimlar":[{"heading":"Ahlaki / hukuki sonuç","content":"..."}],
+  "derin_sembolik_okuma":[{"heading":"Derin okuma","content":"..."}]
  }
 }
-
-JSON KISITLARI:
-- sections yalnızca bu beş anahtarı içersin; her değer ayrıntılı ama odaklı maddelerden oluşan dizi olsun.
-- “Elmalılı”, “meal uygulamanın arşivinden gelir”, “yerel arşiv”, “uygulama” gibi teknik/tekrarlı metinler üretme.
-- Arapça ayet metnini veya üstte gösterilen meali yeniden üretme.`;
+Eksik veya ayet için gereksiz alt başlığı boş bırak ya da hiç ekleme. JSON dışında hiçbir şey yazma.`;
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
