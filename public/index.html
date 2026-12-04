@@ -285,10 +285,8 @@
         if((value==null||value==="")&&!(index===0&&baseMeal))return;
         const item=document.createElement("section");item.className="research-item";
         const title=document.createElement("h3");title.textContent=label;item.append(title);
-        if(index===0&&baseMeal){
-          const mealLabel=document.createElement("p");mealLabel.style.cssText="margin:6px 0 3px;color:#bda77f;font-size:12px;font-weight:600";mealLabel.textContent="Elmalılı Hamdi Yazır Meali";item.append(mealLabel);
-          const meal=document.createElement("p");meal.textContent=baseMeal;item.append(meal);
-          if(value!=null&&value!==""){const wordLabel=document.createElement("p");wordLabel.style.cssText="margin:12px 0 3px;color:#bda77f;font-size:12px;font-weight:600";wordLabel.textContent="Kelime kelime lafzî karşılıklar";item.append(wordLabel);}
+        if(index===0&&value!=null&&value!==""){
+          const wordLabel=document.createElement("p");wordLabel.style.cssText="margin:6px 0 3px;color:#bda77f;font-size:12px;font-weight:600";wordLabel.textContent="Kelime kelime lafzî karşılıklar";item.append(wordLabel);
         }
         if(value!=null&&value!==""){
           const raw=Array.isArray(value)?value:[value];const lines=[];
