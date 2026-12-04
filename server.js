@@ -219,7 +219,11 @@ async function readArchive(reference) {
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Arşiv okunamadı (GitHub ${response.status}).`);
   const file = await response.json();
-  return JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
+  const document = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
+  const allowed = ["lafzi_anlam_ve_baglam","anahtar_kavramlar_ve_kok_agi","belagat_ve_semantik_gerilim","hukuki_ahlaki_cikarimlar","derin_sembolik_okuma"];
+  const sections = {};
+  for (const key of allowed) if (document.sections && Object.prototype.hasOwnProperty.call(document.sections, key)) sections[key] = document.sections[key];
+  return { ...document, sections };
 }
 async function saveArchive(reference, document) {
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${archivePath(reference)}`;
@@ -345,16 +349,18 @@ app.post("/api/analyze", requireAnalysisAccess, analyzeRateLimit, async (req, re
     if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
-    const prompt = `4T için ayet merkezli, kısa ve anlaşılır bir Kur’an araştırması hazırla. Akademik doğruluğu koru; gereksiz ayrıntı, tekrar, uzun uyarı ve dipnot üretme. Her bölüm en fazla 2-4 kısa madde olsun. Ayette karşılığı olmayan başlığı zorla doldurma; gerekiyorsa tek cümleyle belirt.
+    const prompt = `4T için yalnızca aşağıdaki BEŞ ana başlıkta ayet merkezli, kısa ve derinlikli bir araştırma üret. Başlık ekleme, çıkarma, bölme veya birleştirme. Her başlıkta en fazla 2-4 kısa madde kullan; ayetle ilgisizse zorla doldurma.
 
-KURALLAR:
+GENEL KURALLAR:
 - Arapça ayet metnini aynen koru.
-- Elmalılı meali AI üretmez; uygulama yerel arşivden ayrıca gösterir. Sen yalnızca kelime kelime lafzî çeviriyi yaz.
-- Lafzî çeviride ayetteki kelimeleri sırayla ver: Arapça kelime, kısa okunuş ve Türkçe karşılığı. En sonda bir kısa, akıcı lafzî anlam cümlesi ekle.
-- Dilbilgisi, kök ve anlam açıklamalarını yalnızca ayeti anlamaya katkı sağladığı ölçüde ver.
-- Ayet dışı bilgi, rivayet, tarih, kıraat, şiir veya kaynak uydurma.
-- Kesin olmayan yorumu kesin bilgi gibi sunma. Kaynak veya dipnot listesi oluşturma.
-- Aynı bilgiyi farklı bölümlerde tekrarlama.
+- Elmalılı meali uygulamanın yerel arşivinden gösterilir; sen birinci başlık altında kelime kelime lafzî karşılığı ve kısa lafzî anlamı üret.
+- Birinci başlıkta meâl, lafzî karşılık, siyak-sibak ve nüzul bağlamını birlikte ele al. Nüzul sebebi/tarihi hakkında güvenilir bilgi yoksa rivayet veya tarih uydurma; bunu kısa ve açık belirt.
+- İkinci başlıkta anahtar kelimelerin kökünü, etimolojisini ve Kur’an içindeki kullanımlarını karşılaştır.
+- Üçüncü başlıkta belâgat, vurgu, ifade tercihleri, zıtlıklar ve semantik gerilimi birlikte incele.
+- Dördüncü başlıkta ayetin açıkça ortaya koyduğu hukuki ve ahlaki kural, sınır veya sorumluluğu ayır. Açık hüküm yoksa fıkhî hüküm icat etme.
+- Beşinci başlıkta metne dayalı derin/sembolik okumayı sun; bunu kesin tarihsel bilgi veya ayetin tek anlamı gibi gösterme.
+- Aynı bilgiyi farklı başlıklarda tekrarlama. Kaynakça, dipnot, ek başlık veya altıncı bölüm oluşturma.
+- Ayet dışı bilgi, rivayet, tarih, kıraat, şiir veya kaynak uydurma. Kesin olmayan yorumu kesin bilgi gibi sunma.
 - Çıktı yalnızca geçerli JSON olsun.
 
 Referans: ${reference}
@@ -366,29 +372,18 @@ JSON ŞEMASI:
  "reference":"${reference}",
  "arabic":${JSON.stringify(verse.aya_text)},
  "sections":{
-  "lafzi_meal":[],
-  "sarf_nahiv":[],
-  "kuran_ici_kok_ve_kavram_agi":[],
-  "siyak_sibak":[],
-  "kuranin_kuranla_tefsiri":[],
-  "belagat":[],
-  "ontolojik_ahlaki_hukuki":[]
+  "lafzi_anlam_ve_baglam":[],
+  "anahtar_kavramlar_ve_kok_agi":[],
+  "belagat_ve_semantik_gerilim":[],
+  "hukuki_ahlaki_cikarimlar":[],
+  "derin_sembolik_okuma":[]
  }
 }
 
-BÖLÜM DÜZENİ:
-2. Meal ve Lafzî Çeviri: Uygulama Elmalılı mealini gösterir. Bu alanda yalnızca kelime kelime karşılıklar ve bir kısa lafzî anlam cümlesi yer alır.
-3. Dil ve Gramer: Ayette anlamı etkileyen temel kök, kelime yapısı ve cümle görevlerini kısa açıkla.
-4. Kelime ve Kavramların Kur’an’daki Kullanımı: Önemli kelimelerin Kur’an içindeki yakın kullanımlarını, gerekiyorsa ayet referansıyla belirt.
-5. Ayetin Bağlamı: Önceki ve sonraki ayetlerle ilişkisini kısa açıkla.
-6. Kur’an’ın Kur’an’la Açıklanması: Yalnızca gerçekten anlamı aydınlatan 1-3 paralel ayet ver.
-7. Üslup ve Anlatım: Belirgin dil/üslup özelliği varsa açıkla; yoksa başlığı boş bırak.
-8. Anlam ve Hayata Yansıması: Ayetin açık mesajını ve ölçülü ahlaki/pratik sonucunu kısa yaz. Ayet açıkça hüküm koymuyorsa fıkhî hüküm üretme.
-
-ÇIKTI:
-- sections yalnızca yukarıdaki yedi anahtarı içersin.
-- Her bölüm kısa olsun; madde başına ideal olarak tek cümle yaz.
-- sources, uncertainties, dipnot, bibliyografya veya ek açıklama alanı üretme.`;mport express from "express";
+ÇIKTI KISITLARI:
+- sections yalnızca yukarıdaki beş anahtarı içersin.
+- Her madde kısa, açık ve ayete doğrudan bağlı olsun.
+- sources, uncertainties, dipnot, bibliyografya veya başka alan üretme.`;mport express from "express";
 import { timingSafeEqual } from "node:crypto";
 import path from "node:path";
 import { readFile } from "node:fs/promises";
