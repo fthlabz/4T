@@ -1,0 +1,73 @@
+{
+  "reference": "10:60",
+  "arabic": "‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏‏‏ ‏ ‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏ ‏‏‏ ‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏ ‏‏‏‏‏‏‏ ‏",
+  "sections": {
+    "lafzi_anlam_ve_baglam": [
+      {
+        "heading": "Kelime kelime anlamı",
+        "content": "وما — ve ne; ظن — sanısı; الذين — o kimseler; يفترون — uydururlar; على — hakkında/karşı; الله — Allah; الكذب — yalanı; يوم — günü; القيامة — kıyametin; إن — şüphesiz; الله — Allah; لذو — elbette sahibidir; فضل — lütfun; على — karşı; الناس — insanlara; ولكن — fakat; أكثرهم — çoğu; لا — değil; يشكرون — şükrederler."
+      },
+      {
+        "heading": "Sarf",
+        "content": "ظنّ, ظ ن ن kökünden mâzi fiildir; burada isim olarak “sanı” anlamındadır. يفترون, ف ر ي kökünden iftiʿâl kalıbında geniş zaman, üçüncü çoğul fiildir. يشكرون, ش ك ر kökünden I. bâb geniş zaman fiilidir; فضل isimdir."
+      },
+      {
+        "heading": "Nahiv",
+        "content": "ما استفهامı inkârîdir; ظن özne anlamlı isim, الذين ona muzafun ileyh konumundadır. يفترون sıla cümlesidir; إن الله لذو فضل isim cümlesinde إن’in haberi ذو’dur, لَ vurgu bildirir. لكن استidrak kurar; أكثرهم özne, يشكرون yüklemdir."
+      },
+      {
+        "heading": "Siyak-sibak",
+        "content": "Öncesinde: Yunus suresinin 59. ayeti, Allah’ın rızık olarak indirdiği şeyleri haram-helal sayma iddiasını sorgular. Sonrasında: Yunus suresinin 61. ayeti, Allah’ın her şeyi kuşatan bilgisi ve tanıklığını bildirir; böylece uydurmanın sorumluluğunu pekiştirir."
+      },
+      {
+        "heading": "Nüzul",
+        "content": "Bu ayet için güvenilir kaynaklarda belirli bir nüzul sebebi tespit edilemedi."
+      }
+    ],
+    "anahtar_kavramlar_ve_kok_agi": [
+      {
+        "heading": "Anahtar kelimeler",
+        "content": "يفترون (ف ر ي): asılsız söz uydurmak. فضل (ف ض ل): lütuf ve ihsan. يشكرون (ش ك ر): nimeti tanıyıp karşılığını vermek."
+      },
+      {
+        "heading": "Kur'an içi kullanım",
+        "content": "İftira aynı bağlamda Yunus suresinin 59. ayetinde sorgulanır; En‘âm suresinin 21. ayeti Allah’a yalan isnadını ağır biçimde niteler. فضل, Bakara suresinin 64. ayetinde ilahî lütuf bağlamında geçer."
+      },
+      {
+        "heading": "Câhiliye dönemi kullanımı",
+        "content": "Yok."
+      }
+    ],
+    "belagat_ve_semantik_gerilim": [
+      {
+        "heading": "Belâgat",
+        "content": "“Ne sanıyorlar?” biçimindeki inkârî soru, uydurmanın ahiretteki sonucuna yönelik tehdidi vurgular. إن ve لَ pekiştirmesi ilahî lütfun kesinliğini öne çıkarır."
+      },
+      {
+        "heading": "Anlam ilişkisi",
+        "content": "Allah’ın insanlara lütfu ile insanların çoğunun şükretmemesi karşı karşıya getirilir."
+      }
+    ],
+    "hukuki_ahlaki_cikarimlar": [
+      {
+        "heading": "Ahlaki sonuç",
+        "content": "Allah adına dayanaksız hüküm uydurmak kınanır; nimet karşısında şükür sorumluluğu hatırlatılır."
+      },
+      {
+        "heading": "Hukuki boyut",
+        "content": "Bu ayette doğrudan bir hukuk hükmü bulunmuyor."
+      }
+    ],
+    "derin_sembolik_okuma": [
+      {
+        "heading": "Derin okuma",
+        "content": "Ayetteki ahiret sorusu, insanın dinî iddialarının sonuçsuz kalmayacağını bildirir; ilahî lütuf, şükürle karşılık verilmesi gereken bir nimet olarak sunulur."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-04-v6",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-04T19:19:58.532Z"
+}
