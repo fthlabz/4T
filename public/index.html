@@ -267,11 +267,11 @@
     const heading=document.getElementById("heading"),content=document.getElementById("content"),readerTitle=document.getElementById("readerTitle");
     async function requestJSON(url){const response=await fetch(url,{cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"İstek tamamlanamadı.");return data;}
     const sectionLabels={
-      lafzi_anlam_ve_baglam:"1. Lafzî Anlam ve Bağlam (Meâl, Siyak-Sibak, Nüzul)",
-      anahtar_kavramlar_ve_kok_agi:"2. Anahtar Kavramlar ve Kök Ağı (Etimoloji + Kur’an İçi Kullanım)",
-      belagat_ve_semantik_gerilim:"3. Belâgat ve Semantik Gerilim",
-      hukuki_ahlaki_cikarimlar:"4. Hukuki ve Ahlaki Çıkarımlar",
-      derin_sembolik_okuma:"5. Derin / Sembolik Okuma"
+      lafzi_anlam_ve_baglam:"",
+      anahtar_kavramlar_ve_kok_agi:"",
+      belagat_ve_semantik_gerilim:"",
+      hukuki_ahlaki_cikarimlar:"",
+      derin_sembolik_okuma:""
     };
     function makeResearchPanel(){const panel=document.createElement("div");panel.className="research-panel";const status=document.createElement("p");status.className="research-status";panel.append(status);return {panel,status};}
     function cleanResearchText(value){
@@ -280,39 +280,35 @@
     function appendResearch(doc,panel,baseMeal=""){
       const status=panel.querySelector(".research-status");panel.replaceChildren();if(status)panel.append(status);
       const sections=doc.sections||{};
-      Object.entries(sectionLabels).forEach(([key,label],index)=>{
-        const value=sections[key];
-        if(value==null||value==="")return;
-        const item=document.createElement("section");item.className="research-item";
-        const title=document.createElement("h3");title.textContent=label;item.append(title);
-        if(index===0&&value!=null&&value!==""){
-          const wordLabel=document.createElement("p");wordLabel.style.cssText="margin:6px 0 3px;color:#bda77f;font-size:12px;font-weight:600";wordLabel.textContent="Kelime kelime lafzî karşılıklar";item.append(wordLabel);
-        }
-        if(value!=null&&value!==""){
-          const raw=Array.isArray(value)?value:[value];const lines=[];
-          raw.forEach(entry=>{
-            if(entry&&typeof entry==="object"){
-              Object.entries(entry).forEach(([sub,val])=>{
-                if(/^\\d+$/.test(sub)){lines.push(...cleanResearchText(val));return;}
-                if(val&&typeof val==="object")lines.push(...cleanResearchText(Object.values(val).join("\\n")));
-                else{const cleaned=cleanResearchText(val);if(cleaned.length)lines.push(sub.replaceAll("_"," ")+": "+cleaned.join(" "));}
-              });
-            }else lines.push(...cleanResearchText(entry));
-          });
-          if(lines.length>1){const ul=document.createElement("ul");ul.style.cssText="margin:6px 0 0;padding-left:20px;color:#e0d9cd;font-size:14px;line-height:1.7";lines.slice(0,6).forEach(line=>{const li=document.createElement("li");li.textContent=line;ul.append(li);});item.append(ul);}
-          else if(lines.length){const p=document.createElement("p");p.textContent=lines[0];item.append(p);}
-        }
-        panel.append(item);
+      Object.keys(sectionLabels).forEach(key=>{
+        const value=sections[key];if(value==null||value==="")return;
+        const entries=Array.isArray(value)?value:[value];
+        entries.forEach(entry=>{
+          let heading="",content="";
+          if(entry&&typeof entry==="object"){
+            heading=String(entry.heading||entry.title||"").trim();
+            content=entry.content??entry.text??"";
+            if(!content){content=Object.entries(entry).filter(([k])=>!["heading","title"].includes(k)).map(([,v])=>typeof v==="string"?v:"").join("\n");}
+          }else{content=entry;}
+          const lines=cleanResearchText(content);
+          if(!heading&&!lines.length)return;
+          const item=document.createElement("section");item.className="research-item";
+          if(heading){const title=document.createElement("h3");title.textContent=heading;item.append(title);}
+          if(lines.length){const p=document.createElement("p");p.textContent=lines.join("\n");item.append(p);}
+          panel.append(item);
+        });
       });
       const share=document.createElement("button");share.type="button";share.className="detail-button research-share";share.textContent="Paylaş";
       share.addEventListener("click",async()=>{
-        const lines=["4T · AYET ARAŞTIRMASI",doc.reference||"",doc.arabic||"",baseMeal?"ELMALILI MEALİ\\n"+baseMeal:""];
-        Object.entries(sectionLabels).forEach(([key,label])=>{
-          const value=doc.sections?.[key];if(value==null||value==="")return;lines.push("\\n"+label);
-          const entries=Array.isArray(value)?value:[value];
-          entries.forEach(entry=>{if(entry&&typeof entry==="object")Object.values(entry).forEach(v=>lines.push(...cleanResearchText(v)));else lines.push(...cleanResearchText(entry));});
+        const lines=["4T · AYET ARAŞTIRMASI",doc.reference||"",doc.arabic||"",baseMeal?"ELMALILI MEALİ\n"+baseMeal:""];
+        Object.keys(sectionLabels).forEach(key=>{
+          const entries=Array.isArray(doc.sections?.[key])?doc.sections[key]:[doc.sections?.[key]];
+          entries.forEach(entry=>{
+            if(entry&&typeof entry==="object"){if(entry.heading)lines.push(entry.heading);const content=entry.content??entry.text??"";lines.push(...cleanResearchText(content));}
+            else lines.push(...cleanResearchText(entry));
+          });
         });
-        const shareText=lines.filter(Boolean).join("\\n\\n");
+        const shareText=lines.filter(Boolean).join("\n\n");
         try{if(navigator.share)await navigator.share({title:"4T · "+(doc.reference||"Ayet araştırması"),text:shareText});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);share.textContent="Kopyalandı";}else{const area=document.createElement("textarea");area.value=shareText;document.body.append(area);area.select();document.execCommand("copy");area.remove();share.textContent="Kopyalandı";}}
         catch(error){if(error.name!=="AbortError")share.textContent="Paylaşım başarısız";}
       });
