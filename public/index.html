@@ -275,7 +275,7 @@
     };
     function makeResearchPanel(){const panel=document.createElement("div");panel.className="research-panel";const status=document.createElement("p");status.className="research-status";panel.append(status);return {panel,status};}
     function cleanResearchText(value){
-      return String(value??"").split("\\n").map(line=>line.trim().replace(/^[-•*]\\s*/,"").replace(/^\\d+[.)]\\s*/,"")).filter(Boolean);
+      return String(value??"").split(/\\r?\\n/).map(line=>line.trim().replace(/^[-•*]\\s*/,"").replace(/^\\d+[.)]\\s*/,"")).filter(Boolean);
     }
     function appendResearch(doc,panel,baseMeal=""){
       const status=panel.querySelector(".research-status");panel.replaceChildren();if(status)panel.append(status);
