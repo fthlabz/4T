@@ -15,6 +15,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(12000, Math.max(4000, Number(process.env.AI_MAX_TOKENS || 10000)));
+const ANALYSIS_SCHEMA_VERSION = "2026-12-04-v2";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -220,6 +221,7 @@ async function readArchive(reference) {
   if (!response.ok) throw new Error(`Arşiv okunamadı (GitHub ${response.status}).`);
   const file = await response.json();
   const document = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
+  if (document.analysisSchemaVersion !== ANALYSIS_SCHEMA_VERSION) return null;
   const allowed = ["lafzi_anlam_ve_baglam","anahtar_kavramlar_ve_kok_agi","belagat_ve_semantik_gerilim","hukuki_ahlaki_cikarimlar","derin_sembolik_okuma"];
   const sections = {};
   for (const key of allowed) if (document.sections && Object.prototype.hasOwnProperty.call(document.sections, key)) sections[key] = document.sections[key];
@@ -230,22 +232,27 @@ async function saveArchive(reference, document) {
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${archivePath(reference)}`;
   const headers = { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GITHUB_TOKEN}` };
   const existing = await fetch(`${url}?ref=${encodeURIComponent(ARCHIVE_BRANCH)}`, { headers });
+  let existingSha = null;
   if (existing.ok) {
-    const error = new Error("Bu ayetin arşiv kaydı zaten var; mevcut kayıt korunuyor.");
-    error.status = 409;
-    throw error;
+    const file = await existing.json();
+    const previous = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
+    if (previous.analysisSchemaVersion === ANALYSIS_SCHEMA_VERSION) {
+      const error = new Error("Bu ayetin güncel arşiv kaydı zaten var; mevcut kayıt korunuyor.");
+      error.status = 409;
+      throw error;
+    }
+    existingSha = file.sha;
+  } else if (existing.status !== 404) {
+    throw new Error("Arşivde mevcut kayıt kontrol edilemedi.");
   }
-  if (existing.status !== 404) throw new Error("Arşivde mevcut kayıt kontrol edilemedi.");
   try {
-    await githubRequest(url, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: `Add Quran research ${reference}`,
-        content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
-        branch: ARCHIVE_BRANCH
-      })
-    });
+    const body = {
+      message: existingSha ? `Refresh Quran research ${reference} to ${ANALYSIS_SCHEMA_VERSION}` : `Add Quran research ${reference}` ,
+      content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
+      branch: ARCHIVE_BRANCH
+    };
+    if (existingSha) body.sha = existingSha;
+    await githubRequest(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   } catch (error) {
     if (error.status === 422) {
       const conflict = new Error("Bu ayetin kaydı eşzamanlı oluşturuldu; mevcut kayıt korundu.");
@@ -336,6 +343,8 @@ app.post("/api/analyze", requireAnalysisAccess, analyzeRateLimit, async (req, re
   let releaseLock = null;
   try {
     const verse = await getSourceVerse(reference);
+    const sourceArchive = await getQuranSource();
+    const contextVerses = sourceArchive.rows.filter(row => row.sura_no === verse.sura_no && Math.abs(row.aya_no - verse.aya_no) <= 5).map(row => ({ ayah: row.aya_no, arabic: row.aya_text, emlaey: row.aya_text_emlaey }));
     const archived = await readArchive(reference);
     if (archived) return res.json({ source: "archive", document: archived });
     const running = analysisLocks.get(reference);
@@ -350,22 +359,54 @@ app.post("/api/analyze", requireAnalysisAccess, analyzeRateLimit, async (req, re
     if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
-    const prompt = `4T için yalnızca aşağıdaki BEŞ ana başlıkta ayet merkezli, kısa ve derinlikli bir araştırma üret. Başlık ekleme, çıkarma, bölme veya birleştirme. Her başlıkta en fazla 2-4 kısa madde kullan; ayetle ilgisizse zorla doldurma.
+    const prompt = `4T için ayet merkezli, akademik titizlikte ve derinlikli bir Kur’an araştırması üret. YALNIZCA aşağıdaki beş ana başlığı kullan; başlık ekleme, çıkarma, bölme veya birleştirme. Yüzeysel 2-3 cümleyle geçiştirme; ayetin gerektirdiği ölçüde ayrıntı ver.
 
-GENEL KURALLAR:
-- Arapça ayet metnini aynen koru.
-- Elmalılı meali uygulamanın yerel arşivinden gösterilir; sen birinci başlık altında kelime kelime lafzî karşılığı ve kısa lafzî anlamı üret.
-- Birinci başlıkta meâl, lafzî karşılık, siyak-sibak ve nüzul bağlamını birlikte ele al. Nüzul sebebi/tarihi hakkında güvenilir bilgi yoksa rivayet veya tarih uydurma; bunu kısa ve açık belirt.
-- İkinci başlıkta anahtar kelimelerin kökünü, etimolojisini ve Kur’an içindeki kullanımlarını karşılaştır.
-- Üçüncü başlıkta belâgat, vurgu, ifade tercihleri, zıtlıklar ve semantik gerilimi birlikte incele.
-- Dördüncü başlıkta ayetin açıkça ortaya koyduğu hukuki ve ahlaki kural, sınır veya sorumluluğu ayır. Açık hüküm yoksa fıkhî hüküm icat etme.
-- Beşinci başlıkta metne dayalı derin/sembolik okumayı sun; bunu kesin tarihsel bilgi veya ayetin tek anlamı gibi gösterme.
-- Aynı bilgiyi farklı başlıklarda tekrarlama. Kaynakça, dipnot, ek başlık veya altıncı bölüm oluşturma.
-- Ayet dışı bilgi, rivayet, tarih, kıraat, şiir veya kaynak uydurma. Kesin olmayan yorumu kesin bilgi gibi sunma.
-- Çıktı yalnızca geçerli JSON olsun.
+DEĞİŞTİRİLEMEZ KAYNAK SINIRI:
+- Verilen Arapça ayet metni üst bölümde zaten gösteriliyor. Aynen koru; düzeltme, yeniden yazma, hareke ekleme/çıkarma veya alternatif metin üretme.
+- Elmalılı meali üst bölümde zaten gösteriliyor. Meali yeniden yazma, alıntılama, özetleme veya yeni bir “Elmalılı meali” alanı üretme. JSON çıktısında meal alanı bulunmayacak.
+- “Meal uygulamanın arşivinden gelir”, “yerel arşiv”, “uygulama” gibi teknik açıklamalar yazma.
+- Yalnızca araştırma içeriği üret; mealin tekrarını ekleme.
 
+1. LAFZÎ ANLAM VE BAĞLAM (MEÂL, SİYAK-SİBAK, NÜZUL)
+- Ayetin Arapça dizilişini esas alarak kelime kelime lafzî karşılık ver: Arapça kelime, bağlamdaki Türkçe karşılık, gerekli yerde edat/zamir/fiil görevi ve anlam nüansı.
+- Ardından lafzî anlamı tek, akıcı bir cümleyle kur; Elmalılı mealini kopyalama.
+- Siyak-sibak zorunludur. Sağlanan önceki ve sonraki ayetleri tek tek dikkate al; konu devamlılığı, zamir/işaret gönderimi, bağlaç, gerekçe-sonuç ve kavram akışını somut biçimde açıkla.
+- İncelenen ayetin sure içindeki işlevini ve yakın pasajın ana düşüncesine katkısını açıkla. Yalnızca “öncesi/sonrası” diye isim sayma.
+- Nüzul ortamı, sure kronolojisi ve özel esbâb rivayetini birbirinden ayır. Güvenilir özel rivayet yoksa açıkça “bu ayet için güvenilir, özel bir nüzul sebebi tespit edilemiyor” de; genel sure kronolojisini özel sebep gibi sunma.
+
+2. ANAHTAR KAVRAMLAR VE KÖK AĞI (ETİMOLOJİ + KUR’AN İÇİ KULLANIM)
+- Anlamı taşıyan anahtar kelimeleri seç; kök, temel anlam alanı, sarf/iştikak ve ayetteki nüansı açıkla.
+- Kur’an içi kök ağı zorunludur: aynı kök ve ilişkili kavramların anlamlı geçtiği ayetleri sure:ayet referanslarıyla ver; bağlam farklarını açıkla, her kullanımı eş anlamlı sayma.
+- CÂHİLİYE DÖNEMİ ŞİİRİ VE ERKEN ARAPÇA KULLANIMI BU BAŞLIĞIN TEMEL ARAŞTIRMA BOYUTLARINDANDIR. Anahtar kelimelerin İslam öncesi şiirdeki kullanımını özellikle incele. İmruülkays, Züheyr b. Ebî Sülmâ, Lebîd, Antere, Tarafe, en-Nâbiğa ez-Zübyânî, A‘şâ ve diğer ilgili şairlerin divanları/şiirlerinde aynı kelimeyi, kökü veya anlam alanını araştır.
+- Şiir bağlamının kelimeye kazandırdığı anlamı ve Kur’an’daki kullanımla benzerlik/farkı açıkla. Şair adını süs olarak sıralama; şiir kanıtı ile iddia arasında doğrudan bağ kur.
+- Beyit aktaracaksan Arapça metni, şairi ve güvenilir divan/şiir referansını gerçekten doğrula. Ezberden beyit, şiir nispeti, sayfa veya kaynak uydurma. Doğrulayamadığın beyti yazma.
+- Doğrulanabilir Câhiliye şiir şahidi bulunamıyorsa bunu açıkça söyle; ilgili erken sözlük, şiir şerhi ve klasik lügatlerdeki şiir şahitlerini ayrıca değerlendir. “Câhiliye’de de kullanılırdı” gibi kanıtsız genel cümleyle geçiştirme.
+- Genel sözlük anlamı ile Kur’an’ın bağlam içinde kazandırdığı anlamı ayır. Halîl, Sîbeveyhi, İbn Fâris, Râgıb, İbn Manzûr, Zebîdî ve erişilebilir güvenilir kaynaklardan yalnızca gerçekten doğrulanabilen bilgiyi aktar.
+
+3. BELÂGAT VE SEMANTİK GERİLİM
+- Cümle yapısı, takdim-tehir, hazif, marife-nekre, tanımlılık, zamir/işaret kullanımı, ses ve ritim özelliklerinden ayette gerçekten bulunanları incele.
+- Sanatı yalnızca adıyla sayma; Arapça ibareyi, dilsel gerekçeyi ve anlam etkisini açıkla. Ayette bulunmayan sanat veya zıtlık icat etme.
+
+4. HUKUKİ VE AHLAKİ ÇIKARIMLAR
+- Ayetin doğrudan söylediği ilkeyi, bağlamdan çıkan ahlaki sonucu ve müfessir/fakih yorumunu birbirinden ayır.
+- Hüküm varsa kapsamını, muhatabını ve sınırını açıkla; ayette olmayan yaptırım veya mezhep hükmü üretme. Açık hukukî hüküm yoksa bunu söyle ve ahlaki/epistemik sorumluluk boyutunu incele.
+
+5. DERİN / SEMBOLİK OKUMA
+- Zahirî/lafzî anlamı iptal etmeden ayetin insan, bilgi, irade, ahlak ve iç dünya düzeyindeki anlam katmanlarını incele.
+- İşârî/tasavvufî yorumu kendi analitik çıkarımından ayır; bir müfessire nispet ediyorsan eserini belirt. Sembolik yorumu ayetin tek veya kesin anlamı gibi sunma.
+
+KAYNAK VE DOĞRULUK STANDARDI:
+- Öncelik: erken Arapça şiir divanları ve şerhleri; klasik sözlükler; Kur’an’ın kendi kullanımları; klasik tefsirler; modern hakemli araştırmalar.
+- Kaynağı fiilen kontrol etmediysen kontrol edilmiş gibi gösterme. Eser, sayfa, beyit, hadis veya ayet numarası uydurma. Tartışmalı görüşleri ve kanıt seviyelerini ayır.
+- Kaynakça/dipnot/ek başlık açma; kaynakları ilgili maddenin içinde kısa parantezle belirt.
+- Aynı bilgiyi başlıklarda tekrarlama. Yalnızca geçerli JSON üret.
+
+BAĞLAM AYETLERİ (incelenen ayetin aynı suresindeki 5 ayet öncesi/sonrası):
+${JSON.stringify(contextVerses)}
+
+İNCELENEN AYET:
 Referans: ${reference}
-KFGQPC Hafs Smart kaynak metni: ${verse.aya_text}
+Arapça: ${verse.aya_text}
 İmlaî arama metni: ${verse.aya_text_emlaey}
 
 JSON ŞEMASI:
@@ -381,10 +422,10 @@ JSON ŞEMASI:
  }
 }
 
-ÇIKTI KISITLARI:
-- sections yalnızca yukarıdaki beş anahtarı içersin.
-- Her madde kısa, açık ve ayete doğrudan bağlı olsun.
-- sources, uncertainties, dipnot, bibliyografya veya başka alan üretme.`;
+JSON KISITLARI:
+- sections yalnızca bu beş anahtarı içersin; her değer ayrıntılı ama odaklı maddelerden oluşan dizi olsun.
+- “Elmalılı”, “meal uygulamanın arşivinden gelir”, “yerel arşiv”, “uygulama” gibi teknik/tekrarlı metinler üretme.
+- Arapça ayet metnini veya üstte gösterilen meali yeniden üretme.`;
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
@@ -420,6 +461,7 @@ JSON ŞEMASI:
     const document = JSON.parse(cleaned);
     if (!document || typeof document !== "object" || !document.sections) throw new Error("AI analiz çıktısının yapısı geçersiz.");
     delete document.translation;
+    document.analysisSchemaVersion = ANALYSIS_SCHEMA_VERSION;
     document.reference = reference;
     document.arabic = verse.aya_text;
     document.source = "KFGQPC Hafs Smart v0.8";
