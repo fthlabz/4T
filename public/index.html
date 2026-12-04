@@ -188,6 +188,24 @@
       .surah-field{margin-top:18px}
       .surah-field select{font-size:17px}
     }
+\n
+    /* Ana ekran bölümleri arasında kesin boşluk; kutular birbirine değmez */
+    .home-premium{gap:0}
+    .home-hero{flex:0 0 auto;min-height:0;margin:24px 0 30px;padding:0}
+    .home-terms{margin-top:30px;row-gap:18px}
+    .home-term{position:relative;isolation:isolate;margin:0;min-height:124px}
+    .home-actions{flex:0 0 auto;display:flex;flex-direction:column;gap:26px;margin:0 auto}
+    .home-actions .search{margin:0;padding:0}
+    .surah-field{margin-top:0}
+    #message{min-height:0;margin:8px 4px 0;text-align:center}
+    .home-footer-divider{margin-top:30px}
+    @media(max-width:520px){
+      .home-hero{margin:20px 0 30px}
+      .home-terms{row-gap:16px}
+      .home-term{min-height:124px}
+      .home-actions{gap:26px}
+      .home-footer-divider{margin-top:30px}
+    }
 \n  </style>
 </head>
 <body>
