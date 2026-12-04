@@ -223,6 +223,7 @@ async function readArchive(reference) {
   const allowed = ["lafzi_anlam_ve_baglam","anahtar_kavramlar_ve_kok_agi","belagat_ve_semantik_gerilim","hukuki_ahlaki_cikarimlar","derin_sembolik_okuma"];
   const sections = {};
   for (const key of allowed) if (document.sections && Object.prototype.hasOwnProperty.call(document.sections, key)) sections[key] = document.sections[key];
+  if (Object.keys(sections).length === 0) return null;
   return { ...document, sections };
 }
 async function saveArchive(reference, document) {
