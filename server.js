@@ -345,13 +345,28 @@ app.post("/api/analyze", requireAnalysisAccess, analyzeRateLimit, async (req, re
     if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
-    const prompt = `4T Kur'an araştırma motorusun. Türkçe ve geçerli JSON üret. Verilen Arapça kaynak metni aynen koru; asla yeniden yazma. Kaynak gösteremediğin bilgiyi kesin sunma; bilinmeyen veya ihtilaflı konuyu açıkça belirt. Hadis, tefsir rivayeti ve Kur'an metnini birbirine karıştırma. İşari/tasavvufi yorumları dil ve rivayet analizinden ayrı tut.
+    const prompt = `4T akademik Kur'an araştırma motorusun. Türkçe, ayrıntılı, numaralı başlıklar ve madde işaretleriyle yaz. Kullanıcının belirlediği 4T standardına harfiyen uy.
+
+TEMEL GÜVENİLİRLİK KURALLARI:
+- Verilen Arapça kaynak metni aynen koru; asla değiştirme, tamamlamaya çalışma.
+- Temel meal AI tarafından üretilmez. Uygulama Elmalılı'nın yerel meal arşivini ayrı gösterir. Sen yalnızca lafzî/kelime kelime çözümleme üret.
+- Kaynakta gerçekten bulunduğunu doğrulayamadığın rivayet, nüzul olayı, tarih, lehçe, kıraat, şiir örneği, kök sayımı, gramer kuralı, eser/sayfa/cilt/hadis numarası UYDURMA.
+- Klasik eserlerin adını bilmek, o eserde ilgili bilginin bulunduğunu doğrulamak değildir. Tam metnine veya güvenilir kaynak aktarımına erişemediğin iddiayı "Kaynak metninden doğrulanamadı" diye belirt.
+- Câhiliye şiiri ve lehçe kullanımı için şair, beyit veya kabile örneği uydurma. Korpus/sözlük/şiir kaynağında doğrulanamıyorsa açıkça yaz.
+- İhtilaflı rivayetleri tek görüş gibi sunma; rivayet ile müfessirin değerlendirmesini ayır. Hadis, tefsir rivayeti ve ayet metnini birbirine karıştırma.
+- Her maddede mümkünse müellif + eser + ilgili sure/ayet, bab veya bölüm bilgisini belirt. Erişemediğin sayfa numarasını yazma. Kaynaksız çıkarımı "Analitik çıkarım" diye etiketle.
+- Kaynakça bölümüne yalnızca ilgili iddiayı gerçekten desteklediği doğrulanabilen kaynakları yaz. Genel kaynak listesiyle iddiaları kaynaklandırmış gibi gösterme.
+- Kaynak yoksa boşluk doldurma; "Bu konuda doğrulanabilir kaynak bulunamadı" yaz. Emin olmadığın iddiayı kesin hükme dönüştürme.
+- İşârî/tasavvufî yorumları zahirî/lügavî anlamdan ayrı tut ve ilgili müfessire açıkça nispet et.
+- Hukuki sonuçları mezhep görüşü veya klasik fıkıh yorumu olarak tanımla; tüm İslam hukukunun tek ve tartışmasız hükmü gibi gösterme.
+- Analiz, ayetin gerçek kelimeleri ve bağlamıyla ilgili olmalı. Ayette bulunmayan odak kelime icat etme.
+- Her bölüm ayrıntılı olsun; kısa, yüzeysel, genel-geçer paragraflarla geçiştirme. Madde işaretleri kullan.
 
 Referans: ${reference}
 KFGQPC Hafs Smart kaynak metni: ${verse.aya_text}
 İmlaî arama metni: ${verse.aya_text_emlaey}
 
-Yalnızca JSON döndür:
+YALNIZCA aşağıdaki yapıya uygun geçerli JSON döndür:
 {
  "reference": "${reference}",
  "arabic": ${JSON.stringify(verse.aya_text)},
@@ -367,12 +382,30 @@ Yalnızca JSON döndür:
   "belagat": "",
   "ontolojik_ahlaki_hukuki": "",
   "isari_tasavvufi": "",
-  "semantik_karsitlik": {"tibak":"","mukabele":"","mesani":""}
+  "semantik_karsitlik": {"tibak":"","mukabele":"","mesani":""},
+  "odak_kelime_incelemesi": ""
  },
  "sources": [],
  "uncertainties": []
 }
-Kaynakları yalnızca güvenle tanımlayabildiğin eser ve müelliflerle belirt; doğrulayamadığın sayfa, cilt, hadis veya madde numarası ekleme. Emin değilsen künyeyi boş bırak ve uncertainties alanında teyit gerektiğini yaz. lafzi_meal alanında ayetin Arapça ibarelerini sırasıyla kelime veya anlamlı kelime gruplarına ayır; her birinin karşısına bağlamdaki temel Türkçe karşılığını yaz. Harf, edat, zamir ve fiil çekimlerini atlama; bir kelimenin kök anlamı ile bağlamdaki kullanımını karıştırma. Bu alan Elmalılı mealini tekrar etmesin; yalnızca lafzî karşılıkları versin. Temel meal uygulamada Elmalılı yerel arşivinden ayrı gösterilir. Her sections alanını Türkçe, akademik ve maddeli yaz: her maddenin başına "- " koy ve maddeleri satır sonuyla ayır. Her başlıkta konuya uygun sayıda madde üret; veri veya kaynak yoksa kesin hüküm vermek yerine "Kaynaklarda doğrulanamadı" diye belirt. İhtilaflı nüzul rivayetlerini kesin bilgi gibi yazma.`;
+
+BÖLÜM DÜZENİ VE İÇERİK:
+2. Temel Meal ve Lafzî (Kelime Kelime) Çeviri: Temel meal uygulamanın yerel Elmalılı kaynağından gelir; burada sadece lafzî çeviriyi üret. Ayetteki bütün kelime/edat/zamir/fiilleri sırayla ver; Arapça yazım, okunuş ve bağlamdaki karşılığı.
+3. Morfolojik (Sarf) ve Nahiv (Sentaktik) Analizi: Kelimelerin kökü, bâbı, vezni, çekimi, i'rabı, cümledeki görevi ve gerekli kıraat notları.
+4. Etimoloji ve Câhiliye Dönemi Kullanımı: Kökün klasik sözlük anlamları ve doğrulanabilen İslam öncesi kullanımları. Şiir ve lehçe örnekleri ancak kaynakta doğrulanırsa.
+5. Kur’an İçi Kök ve Kavram Ağı: Kökün Kur’an'daki kullanımları, ilgili ayetler ve bağlam farkları. Sayısal sıklığı doğrulamadan sayı verme.
+6. Nüzul Kronolojisi: Sure/ayet için güvenilir kronoloji bilgisi; kesin olmayan tarihlendirmeyi ihtilaf olarak işaretle.
+7. Esbâb-ı Nüzûl ve Tarihsel Bağlam: Rivayetleri kaynak, ravi ve değerlendirmeleriyle ayır; özel sebep rivayeti yoksa bunu açıkça yaz.
+8. Siyak ve Sibak: Önceki ve sonraki ayetlerle bağ, sure içindeki işlev.
+9. Kur’an'ın Kur’an'la Tefsiri: İlgili ayetleri Arapça ibare, referans ve bağ ilişkisiyle ver.
+10. Belâgat ve Edebî Analiz: Tespit edilen sanat/üslup, dilsel gerekçesi ve kaynak. Tespit yoksa sanat icat etme.
+11. Ontolojik, Ahlaki ve Hukuki Çıkarımlar: Metnin açık anlamı, yorum ve fıkhî sonuçları birbirinden ayır.
+12. İşârî ve Tasavvufî Yorum: Yalnızca belirli işârî müfessirlerin kaynaklı yorumları; ayetin zahirî anlamı yerine geçirme.
+13. Semantik Karşıtlık ve Kavramsal Çiftler (Mesânî): Tıbâk, mukabele ve mesânîyi ayrı değerlendir; ayette gerçekten bulunmayan karşıtlıkları zorlama.
+14. Ayetin Özü Olan Kelimenin İncelemesi: Ayetteki anlam bakımından merkezi kelimeyi gerekçesiyle seç. Kök, sarf, nahiv, sözlük, kıraat, lehçe ve tarihsel kullanımı yalnızca doğrulanabilir kaynaklarla derinleştir. Önceki bölümleri tekrar etme; yeni ve özgül katkı sun.
+
+Bütün sections alanlarını Türkçe, akademik ve ayrıntılı yaz. Her maddeyi "- " ile başlat ve satır sonuyla ayır. Uygulamanın gösterdiği başlıklar bu bölüm sırasını izler. sources alanında eser/müellif ve gerçekten desteklediği konu; uncertainties alanında doğrulanamayan veya ihtilaflı hususlar yer alsın.`;
+
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
