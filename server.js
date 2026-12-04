@@ -370,7 +370,7 @@ JSON ŞEMASI:
   "sarf_nahiv":[],
   "kuran_ici_kok_ve_kavram_agi":[],
   "siyak_sibak":[],
-  "kur anin_kuranla_tefsiri":[],
+  "kuranin_kuranla_tefsiri":[],
   "belagat":[],
   "ontolojik_ahlaki_hukuki":[]
  }
