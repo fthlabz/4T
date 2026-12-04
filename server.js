@@ -384,7 +384,7 @@ JSON ŞEMASI:
 ÇIKTI KISITLARI:
 - sections yalnızca yukarıdaki beş anahtarı içersin.
 - Her madde kısa, açık ve ayete doğrudan bağlı olsun.
-- sources, uncertainties, dipnot, bibliyografya veya başka alan üretme.`;mport express from "express";
+- sources, uncertainties, dipnot, bibliyografya veya başka alan üretme.`;
 import { timingSafeEqual } from "node:crypto";
 import path from "node:path";
 import { readFile } from "node:fs/promises";
