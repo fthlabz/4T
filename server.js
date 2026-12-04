@@ -14,8 +14,8 @@ const ANALYZE_DAILY_LIMIT = Number.isFinite(configuredDailyLimit) ? Math.min(100
 const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
-const MAX_TOKENS = Math.min(12000, Math.max(4000, Number(process.env.AI_MAX_TOKENS || 10000)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-04-v3";
+const MAX_TOKENS = Math.min(2400, Math.max(1200, Number(process.env.AI_MAX_TOKENS || 1800)));
+const ANALYSIS_SCHEMA_VERSION = "2026-12-04-v4";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -359,26 +359,41 @@ app.post("/api/analyze", requireAnalysisAccess, analyzeRateLimit, async (req, re
     if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
-    const prompt = `4T için kısa, açık ve ayet merkezli araştırma hazırla. Akademik gösteriş, uzun giriş, tekrar ve gereksiz ayrıntı kullanma. Toplam çıktı yaklaşık 350-500 Türkçe kelimeyi geçmesin; gerektiğinde daha kısa olsun. Her bilgi doğrudan ayeti açıklasın.
+    const prompt = `4T için kısa, açık ve ayet merkezli araştırma yaz. Toplam 220-320 Türkçe kelimeyi aşma. Gereksiz açıklama, tekrar ve akademik gösteriş kullanma. Her başlıkta yalnızca gerekli bilgi olsun.
 
-KURALLAR:
-- Üstte gösterilen Arapça metni ve Elmalılı mealini tekrar etme, değiştirme veya yorum diye yeniden yazma.
-- Beş uzun bölüm başlığı üretme. Yalnızca aşağıdaki kısa alt başlıkları kullan.
-- İlk bölümde sadece "Kelime kelime anlamı" başlığı olsun: her Arapça kelimeyi karşısına kısa Türkçe karşılığı gelecek şekilde ver. Müfessir yorumu, genel meal veya uzun dilbilgisi açıklaması ekleme.
-- "Siyak-sibak" altında ayetin öncesini ve sonrasını sure adı ve ayet numarasıyla doğal cümlelerle anlat. Örnek: "Tûn suresinin 4. ayetinde insanın en güzel biçimde yaratılışı anlatılır; 5. ayette ise..." Sadece "2:3" gibi numaralar yazma. Verilen yakın ayetleri kullan; konu akışını kısa ve somut açıkla.
-- "Nüzul" altında yalnızca güvenilir bilgi varsa kısa bilgi ver; özel sebep bilinmiyorsa bunu tek cümleyle belirt. Tahmin üretme.
-- Anahtar kelime/kök bölümünde yalnızca ayetin anlamını taşıyan 1-3 kelimeyi açıkla. Kök ve Kur’an'daki anlam farkını kısa tut.
-- Câhiliye şiiri için doğrulanmış somut beyit/kaynak yoksa şiir varmış gibi anlatma; "Doğrulanabilir bir şiir şahidi tespit edilemiyor" de. Şair isimlerini sırf liste olsun diye yazma.
-- Belâgat, ahlak/hukuk ve derin okuma bölümlerini yalnızca ayette gerçekten karşılığı varsa, kısa ve anlaşılır şekilde yaz. Ayette olmayan hüküm veya sembol üretme.
-- Kaynak ve eser adını yalnızca gerçekten doğrulanabiliyorsa belirt. Uzun kaynakça, dipnot veya teknik açıklama ekleme.
-- Her bölüm için yalnızca ilgili kısa alt başlık ve 1-3 cümlelik açıklama üret. Aynı bilgiyi tekrar etme.
+GENEL BİÇİM:
+- Beş ana bölümün uzun adlarını başlık olarak yazma; arayüz bunları zaten göstermiyor. Yalnızca aşağıdaki kısa alt başlıkları üret.
+- Beş bölümün tamamında aynı sadelik geçerli: kısa başlık + en fazla 1-2 açık cümle. Gereksiz alt başlık açma.
+- Ayet referanslarını hiçbir yerde "2:3" biçiminde yazma. Sure adını ve ayet numarasını doğal Türkçeyle yaz: "Bakara suresinin 3. ayetinde..." 
+- Üstteki Arapça metni veya Elmalılı mealini tekrar etme.
+
+BÖLÜM İÇERİĞİ:
+1) İlk bölüm:
+- "Kelime kelime anlamı": Yalnızca Arapça kelime — Türkçe karşılığı biçiminde ver. Müfessir yorumu, cümle meali veya dilbilgisi dersi ekleme.
+- "Siyak-sibak": "Öncesinde" ve "Sonrasında" ifadeleriyle, aynı surenin yakın ayetlerinde ne anlatıldığını ve bu ayetle bağlantısını kısaca açıkla. Sure adını ve ayet numarasını doğal biçimde kullan; yalnızca verilen bağlam ayetlerine dayan.
+- "Nüzul": Yalnızca güvenilir bilgi varsa tek cümle. Özel sebep bilinmiyorsa "Bu ayet için güvenilir, özel bir nüzul sebebi tespit edilemiyor." de.
+
+2) Anahtar kavramlar ve kök ağı:
+- "Anahtar kelimeler": Ayetin anlamı için önemli en fazla 1-3 kelimeyi seç. Her biri için kök ve bu ayetteki anlamını birer kısa ifadeyle ver. Gereksiz kök listesi yapma.
+- Câhiliye şiiri: Yalnızca doğrulanmış beyit ve kaynak varsa belirt. Yoksa "Doğrulanabilir bir Câhiliye şiiri şahidi tespit edilemiyor." de. Şair veya eser adı uydurma.
+
+3) Belâgat ve semantik:
+- "Belâgat": Yalnızca ayette açıkça görülen bir anlatım özelliğini 1-2 cümleyle açıkla. Yoksa boş bırak.
+
+4) Hukuki ve ahlaki çıkarımlar:
+- "Ahlaki / hukuki sonuç": Ayetin doğrudan desteklediği en önemli sonucu kısa yaz. Ayette olmayan hüküm üretme; hukuki sonuç yoksa ahlaki boyutla sınırlı kal.
+
+5) Derin / sembolik okuma:
+- "Derin okuma": Lafzın ve bağlamın desteklediği kısa bir düşünce sun. Zoraki sembol, bâtınî iddia veya tekrar üretme.
+
+Kaynak, şiir şahidi veya nüzul bilgisi doğrulanamıyorsa açıkça belirt; asla uydurma. Bir bölümde anlamlı bilgi yoksa o bölümü boş dizi bırak. JSON dışında hiçbir şey yazma.
 
 BAĞLAM AYETLERİ:
 ${JSON.stringify(contextVerses)}
 
 İNCELEME:
-Sure adı: ${verse.sura_name_tr || verse.sura_name || reference}
-Sure/ayet: ${reference}
+Sure adı: ${verse.sura_name_tr || verse.sura_name || "Sure adı kaynakta belirtilmemiş"}
+Sure ve ayet: ${reference}
 Arapça: ${verse.aya_text}
 
 YALNIZCA şu JSON yapısını döndür:
@@ -387,8 +402,8 @@ YALNIZCA şu JSON yapısını döndür:
  "arabic":${JSON.stringify(verse.aya_text)},
  "sections":{
   "lafzi_anlam_ve_baglam":[
-   {"heading":"Kelime kelime anlamı","content":"Arapça kelime — Türkçe karşılığı; ..."},
-   {"heading":"Siyak-sibak","content":"..."},
+   {"heading":"Kelime kelime anlamı","content":"..."},
+   {"heading":"Siyak-sibak","content":"Öncesinde: ... Sonrasında: ..."},
    {"heading":"Nüzul","content":"..."}
   ],
   "anahtar_kavramlar_ve_kok_agi":[{"heading":"Anahtar kelimeler","content":"..."}],
@@ -396,8 +411,7 @@ YALNIZCA şu JSON yapısını döndür:
   "hukuki_ahlaki_cikarimlar":[{"heading":"Ahlaki / hukuki sonuç","content":"..."}],
   "derin_sembolik_okuma":[{"heading":"Derin okuma","content":"..."}]
  }
-}
-Eksik veya ayet için gereksiz alt başlığı boş bırak ya da hiç ekleme. JSON dışında hiçbir şey yazma.`;
+}`;
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
