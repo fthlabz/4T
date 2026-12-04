@@ -1,0 +1,35 @@
+{
+  "reference": "2:2",
+  "arabic": "‏‏‏ ‏‏‏‏‏ ‏ ‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏",
+  "sections": {
+    "lafzi_anlam_ve_baglam": [
+      "Kelime kelime: ذٰلِكَ “şu/o”; الْكِتَابُ “kitap”; لَا “yoktur”; رَيْبَ “kuşku”; فِيهِ “onda”; هُدًى “bir yol gösterici”; لِلْمُتَّقِينَ “sakınanlar için”. Kısa lafzî anlam: “Şu kitapta kuşku yoktur; sakınanlar için yol göstericidir.”",
+      "Elmalılı meali uygulamanın yerel arşivinden gösterilir; burada ayetin lafzî karşılığı verilmiştir.",
+      "Siyak-sibak: 2:1’deki kesik harflerin ardından kitap ve onun hidayet niteliği tanıtılır; 2:3 ve devamı takvâ sahiplerini betimler.",
+      "Bu ayet için belirli bir nüzul sebebi veya tarih bilgisi burada kesin biçimde ileri sürülemez."
+    ],
+    "anahtar_kavramlar_ve_kok_agi": [
+      "الْكِتَابُ, ك-ت-ب kökünden “yazmak/kayda geçirmek” alanındadır; Kur’an’da vahyedilmiş kitap ve yazılı kayıt anlamlarında kullanılır.",
+      "رَيْبَ, ر-ي-ب kökünden kuşku ve içe düşen tereddüt alanını taşır; ayette kitapla ilişkilendirilerek bu kuşkunun reddi vurgulanır.",
+      "هُدًى, ه-د-ي kökünden yöneltme ve yol gösterme anlamındadır; Kur’an’da Allah’ın vahyi ve doğru yola eriştirmesi için de kullanılır.",
+      "الْمُتَّقِينَ, و-ق-ي kökünden korunma/sakınma fikrini taşır; Kur’an’daki kullanımları Allah’a karşı sorumluluk bilinciyle sakınanları niteler."
+    ],
+    "belagat_ve_semantik_gerilim": [
+      "ذٰلِكَ işaret zamiri, kitabı söylemde belirgin ve yüce bir konuma yerleştirir; uzaklık ifadesi tek başına fiziksel mesafe bildirmez.",
+      "لَا رَيْبَ kesin ve kapsamlı bir olumsuzlama kurar; ardından gelen هُدًى, kitabın yalnızca şüphe konusu olmadığını, yön gösterdiğini de bildirir.",
+      "هُدًى لِلْمُتَّقِينَ ifadesi hidayeti belirli bir alıcı grupla ilişkilendirir: kitap rehberdir; ondan yararlanma ise takvâ niteliğiyle birlikte anılır."
+    ],
+    "hukuki_ahlaki_cikarimlar": [
+      "Ayet, kitabı hidayet kaynağı olarak tanıtır; onu sakınanlar için yol gösterici sayar.",
+      "Takvâ, ayetin açıkça belirttiği ahlaki yöneliştir; bunun ötesinde belirli bir hukukî yaptırım veya fıkhî hüküm bu ayetten çıkarılmaz."
+    ],
+    "derin_sembolik_okuma": [
+      "“Kitap”tan “hidayet”e geçiş, metnin yalnızca okunacak bir kayıt değil, yön tayin eden bir rehber olarak düşünülebileceğini düşündürür.",
+      "“Kuşku yok” ifadesi ile “sakınanlar için hidayet”in yan yana gelişi, rehberliğin alımlanması ile insanın ahlaki hazırlığı arasında metinsel bir bağ kurar; bu, ayetin tek anlamı olarak sunulmaz."
+    ]
+  },
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-04T01:02:32.281Z"
+}
