@@ -14,7 +14,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(2400, Math.max(1200, Number(process.env.AI_MAX_TOKENS || 1800)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-06-v8";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-06-v9";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -384,12 +384,14 @@ KESİN SINIR:
 - Yalnızca ayetin anlamını gerçekten aydınlatan dil özelliklerini seç. Zoraki açıklama ekleme.
 
 5. İNİŞ BİLGİSİ:
-- Önce surenin ve mümkünse incelenen ayetin Mekki mi Medeni mi olduğunu belirt.
-- Mekki/Medeni sınıflandırmasının temel ölçütünün coğrafi yer değil, hicretten önce veya sonra inmiş olması olduğunu kısa biçimde açıkla.
-- Sure genel olarak Mekki veya Medeni ise bunu açıkça yaz. İncelenen ayetin sure genelinden farklı olduğuna dair güvenilir bilgi varsa ayrıca belirt. Böyle bir bilgi yoksa sure sınıflandırmasını ayet hakkında kesin istisna varmış gibi sunma.
-- Sınıflandırmada güvenilir ve yaygın kabulü esas al; ihtilaf varsa kısa biçimde belirt.
-- Ardından özel iniş sebebi (sebeb-i nüzul) için güvenilir rivayet olup olmadığını belirt. Güvenilir ve doğrudan rivayet varsa olayı bir-iki cümlede anlat. Yoksa "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor." yaz.
-- Surenin Mekki/Medeni oluşunu özel iniş sebebi gibi sunma. Genel sure konusu da iniş sebebi değildir.
+- Sure ve ayetin iniş sınıflandırmasını tek, kısa ve doğrudan cümleyle yaz.
+- Mekkî ise: "Mekkî — Hicretten önce, Mekke döneminde inmiştir."
+- Medenî ise: "Medenî — Hicretten sonra, Medine döneminde inmiştir."
+- Sure genel kabulüne göre sınıflandırılıyorsa bunu sure sınıflandırması olarak belirt; ayete özgü farklı bir hüküm ancak güvenilir bilgi varsa yaz.
+- Bu ayrımın ne anlama geldiğini ayrıca açıklama. Coğrafya, hicret tanımı veya uzun yöntem açıklaması ekleme.
+- İhtilaf varsa yalnızca kısa bir not düş.
+- Özel iniş sebebini ayrı başlıkta ele al. Güvenilir ve doğrudan rivayet varsa bir cümleyle anlat. Yoksa tam olarak "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor." yaz.
+- Sure sınıflandırmasını özel iniş sebebi gibi sunma.
 
 BAĞLAM VERİSİ:
 ${JSON.stringify(contextVerses)}
