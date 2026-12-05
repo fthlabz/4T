@@ -250,7 +250,7 @@
     <section class="reader-view" id="readerView" hidden>
         <header class="page-head">
           <button class="back-button" id="backHome" type="button">← Ana Menü</button>
-          <div><h1 class="page-title" id="readerTitle">Sure ve Ayet</h1><div class="page-subtitle">Kur’an metni ve meal</div></div>
+          <div><h1 class="page-title" id="readerTitle">Sure ve Ayet</h1><div class="page-subtitle">Kur’an metni, meal ve dil bilimi araştırması</div></div>
         </header>
       <section class="result" id="result">
         <h2 id="heading"></h2>
@@ -267,11 +267,11 @@
     const heading=document.getElementById("heading"),content=document.getElementById("content"),readerTitle=document.getElementById("readerTitle");
     async function requestJSON(url){const response=await fetch(url,{cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"İstek tamamlanamadı.");return data;}
     const sectionLabels={
-      lafzi_anlam_ve_baglam:"",
-      anahtar_kavramlar_ve_kok_agi:"",
-      belagat_ve_semantik_gerilim:"",
-      hukuki_ahlaki_cikarimlar:"",
-      derin_sembolik_okuma:""
+      kelime_kelime_anlam:"",
+      ayet_konusu_capraz_baglam:"",
+      siyak_sibak:"",
+      dil_bilimi:"",
+      inis_bilgisi:""
     };
     function makeResearchPanel(){const panel=document.createElement("div");panel.className="research-panel";const status=document.createElement("p");status.className="research-status";panel.append(status);return {panel,status};}
     function cleanResearchText(value){
@@ -315,10 +315,21 @@
       panel.append(share);
     }
     async function showResearch(reference,button,panel,status,baseMeal=""){
-      button.disabled=true;button.textContent="Araştırma hazırlanıyor…";panel.classList.add("open");status.textContent="Önce GitHub arşivi kontrol ediliyor…";
-      try{let doc;try{doc=await requestJSON("/api/ayah/"+encodeURIComponent(reference));}catch(error){if(!/arşivde yok/i.test(error.message))throw error;}
-        if(!doc){status.textContent="Bu ayet ilk kez araştırılıyor. AI araştırmayı hazırlıyor…";let accessKey=sessionStorage.getItem("4t-analysis-access-key")||"";if(!accessKey){accessKey=window.prompt("Yeni analiz için 4T analiz erişim anahtarını girin:")||"";if(!accessKey)throw new Error("Yeni analiz için erişim anahtarı gerekli.");sessionStorage.setItem("4t-analysis-access-key",accessKey);}const response=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json","X-4T-Access-Key":accessKey},body:JSON.stringify({reference})});const payload=await response.json();if(response.status===401)sessionStorage.removeItem("4t-analysis-access-key");if(!response.ok)throw new Error(payload.error||"Araştırma oluşturulamadı.");doc=payload.document;}
-        appendResearch(doc,panel,baseMeal);status.textContent="Araştırma GitHub JSON arşivinden yüklendi. Sonraki açılışlarda tekrar AI çalışmayacak.";button.textContent="Araştırmayı Gizle";button.disabled=false;
+      button.disabled=true;button.textContent="Dil bilimi hazırlanıyor…";panel.classList.add("open");status.textContent="Önce GitHub arşivi kontrol ediliyor…";
+      try{
+        let doc;
+        try{doc=await requestJSON("/api/ayah/"+encodeURIComponent(reference));}
+        catch(error){if(!/arşivde yok/i.test(error.message))throw error;}
+        if(!doc){
+          status.textContent="Bu ayetin yeni araştırması hazırlanıyor…";
+          const response=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference})});
+          const payload=await response.json();
+          if(!response.ok)throw new Error(payload.error||"Araştırma oluşturulamadı.");
+          doc=payload.document;
+        }
+        appendResearch(doc,panel,baseMeal);
+        status.textContent="Araştırma GitHub arşivinden yüklendi. Sonraki açılışlarda yeniden AI çalışmayacak.";
+        button.textContent="Araştırmayı Gizle";button.disabled=false;
       }catch(error){status.textContent=error.message;button.textContent="Yeniden Dene";button.disabled=false;}
     }
     function createVerseCard(verse,meal,reference,mealError=""){
@@ -326,9 +337,9 @@
       const arabic=document.createElement("div");arabic.className="ayah";arabic.lang="ar";arabic.dir="rtl";arabic.textContent=verse.arabic;card.append(arabic);
       const label=document.createElement("div");label.className="meal-label";label.textContent="ELMALILI HAMDI YAZIR · ÖZGÜN TÜRKÇE MEALİ";card.append(label);
       const mealText=document.createElement("p");mealText.className="meal-text";mealText.textContent=(meal|| (mealError?"Meal alınamadı: "+mealError:"Bu ayetin Elmalılı özgün meali şu anda yerel arşivden alınamadı.")).replace(/\\[\\d+\\]/g,"").trim();card.append(mealText);
-      const button=document.createElement("button");button.className="detail-button";button.type="button";button.textContent="Detaylı";card.append(button);
+      const button=document.createElement("button");button.className="detail-button";button.type="button";button.textContent="Dil Bilimi";card.append(button);
       const {panel,status}=makeResearchPanel();card.append(panel);
-      button.addEventListener("click",()=>{if(panel.classList.contains("open")&&button.textContent==="Araştırmayı Gizle"){panel.classList.remove("open");button.textContent="Detaylı";return;}showResearch(reference,button,panel,status,meal||"");});
+      button.addEventListener("click",()=>{if(panel.classList.contains("open")&&button.textContent==="Araştırmayı Gizle"){panel.classList.remove("open");button.textContent="Dil Bilimi";return;}showResearch(reference,button,panel,status,meal||"");});
       return card;
     }
     function renderAyah(data,archived,meal,mealError=""){
