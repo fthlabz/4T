@@ -472,7 +472,7 @@ YALNIZCA geçerli JSON döndür. Şema:
 });
 
 
-app.post("/api/revisions/:reference", requireAnalysisAccess, async (req, res) => {
+app.post("/api/revisions/:reference", async (req, res) => {
   try {
     await getSourceVerse(req.params.reference);
     const note = typeof req.body?.note === "string" ? req.body.note.trim() : "";
