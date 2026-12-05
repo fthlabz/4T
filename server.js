@@ -1,5 +1,4 @@
 import express from "express";
-import { timingSafeEqual } from "node:crypto";
 import path from "node:path";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -15,7 +14,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(2400, Math.max(1200, Number(process.env.AI_MAX_TOKENS || 1800)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-04-v6";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-06-v7";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -46,19 +45,6 @@ app.use("/api", (req, res, next) => {
   next();
 });
 
-function hasValidAnalysisAccess(req) {
-  const expected = process.env.ANALYZE_ACCESS_TOKEN || "";
-  const supplied = req.get("x-4t-access-key") || "";
-  if (!expected || !supplied) return false;
-  const expectedBuffer = Buffer.from(expected);
-  const suppliedBuffer = Buffer.from(supplied);
-  return expectedBuffer.length === suppliedBuffer.length && timingSafeEqual(expectedBuffer, suppliedBuffer);
-}
-function requireAnalysisAccess(req, res, next) {
-  if (!process.env.ANALYZE_ACCESS_TOKEN) return res.status(503).json({ error: "Analiz erişim anahtarı Render ortamında tanımlanmamış." });
-  if (!hasValidAnalysisAccess(req)) return res.status(401).json({ error: "Analiz erişim anahtarı geçersiz. Yeniden gir." });
-  next();
-}
 function analyzeRateLimit(req, res, next) {
   const ip = req.ip || "unknown";
   const now = Date.now();
@@ -222,7 +208,7 @@ async function readArchive(reference) {
   const file = await response.json();
   const document = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
   if (document.analysisSchemaVersion !== ANALYSIS_SCHEMA_VERSION) return null;
-  const allowed = ["lafzi_anlam_ve_baglam","anahtar_kavramlar_ve_kok_agi","belagat_ve_semantik_gerilim","hukuki_ahlaki_cikarimlar","derin_sembolik_okuma"];
+  const allowed = ["kelime_kelime_anlam","ayet_konusu_capraz_baglam","siyak_sibak","dil_bilimi","inis_bilgisi"];
   const sections = {};
   for (const key of allowed) if (document.sections && Object.prototype.hasOwnProperty.call(document.sections, key)) sections[key] = document.sections[key];
   if (Object.keys(sections).length === 0) return null;
@@ -288,7 +274,6 @@ app.get("/api/health", (_req, res) => {
     source: "Local KFGQPC Hafs Smart archive",
     archiveConfigured: Boolean(process.env.GITHUB_TOKEN),
     analysisConfigured: Boolean(AI_BASE_URL && AI_MODEL && !AI_MODEL_BLOCKED && process.env.AI_API_KEY),
-    analysisAccessConfigured: Boolean(process.env.ANALYZE_ACCESS_TOKEN),
     archiveBranch: ARCHIVE_BRANCH
   });
 });
@@ -337,7 +322,7 @@ app.get("/api/ayah/:reference", async (req, res) => {
     res.json(document);
   } catch (error) { res.status(error.status || 502).json({ error: error.message }); }
 });
-app.post("/api/analyze", requireAnalysisAccess, analyzeRateLimit, async (req, res) => {
+app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
   const reference = req.body?.reference;
   let activeLock = null;
   let releaseLock = null;
@@ -359,46 +344,52 @@ app.post("/api/analyze", requireAnalysisAccess, analyzeRateLimit, async (req, re
     if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
-    const prompt = `4T için ayet merkezli, güvenilir ve özlü araştırma yaz. Yaklaşık 350-450 Türkçe kelimeyi aşma. Kısaltırken zorunlu araştırma başlıklarını ASLA çıkarma. Her başlıkta 1-3 kısa cümle kullan; veri yoksa bunu açıkça söyle.
+    const prompt = `4T için yalnızca aşağıdaki beş bölümden oluşan, ayet merkezli, güvenilir ve anlaşılır bir araştırma hazırla. Türkçe yaz. Gereksiz akademik anlatımdan kaçın. Her bölüm kısa, net ve okuyucunun Arapça bilmediği varsayımıyla hazırlanmalı. Ayetin bütün kelimelerini atlama; kelime listesi gerektiğinde diğer bölümlerden uzun olabilir.
 
-GENEL:
-- Beş ana bölümün uzun adlarını tekrar başlık olarak yazma; yalnızca aşağıdaki kısa alt başlıkları üret.
-- Ayet referanslarını "2:3" biçiminde yazma. Sure adı ve ayet numarasını doğal Türkçeyle yaz: "Bakara suresinin 3. ayeti".
-- Üstteki Arapça metni veya Elmalılı mealini tekrar etme.
-- Başlıkları ve maddeleri birbirine karıştırma; her inceleme kendi kısa başlığında yer alsın.
+KESİN SINIR:
+- Tefsir, müfessir görüşü, dinî hüküm, ahlaki öğüt, tasavvufî/işârî/sembolik yorum üretme.
+- Eski araştırma şablonunu kullanma. Sarf, nahiv, belâgat, Câhiliye şiiri, kök ağı, hukuki/ahlaki çıkarım veya derin sembolik okuma başlıkları oluşturma.
+- Üstte gösterilen Arapça ayeti veya Elmalılı mealini tekrar etme.
+- Sure ve ayet referanslarını "2:3" biçiminde değil, "Bakara suresinin 3. ayeti" şeklinde yaz.
+- Kaynak, rivayet, ayet bağlantısı veya dil bilgisi iddiası uydurma.
 
-1. LAFZÎ ANLAM VE BAĞLAM:
-- "Kelime kelime anlamı": Ayetteki her kelimeyi Arapça — kısa Türkçe karşılığı biçiminde ver. Yorum, meal cümlesi veya tefsir ekleme.
-- "Sarf": Önemli kelimelerin veznini, kökünü, türünü ve gerekiyorsa fiil kalıbını kısa belirt. Sadece ayetin anlaşılmasına katkı sağlayanları seç.
-- "Nahiv": Önemli kelimelerin cümledeki görevini (i'rab/gramer ilişkisini) ve anlamı etkileyen yapıyı kısa açıkla.
-- "Siyak-sibak": "Öncesinde" ve "Sonrasında" ifadeleriyle yakın ayetlerin konusunu ve bu ayetle bağını açıkla. Sure adı ve ayet numarası doğal biçimde yazılsın. Verilen bağlam ayetlerine dayan.
-- "Nüzul": Güvenilir sebeb-i nüzul varsa kısa belirt; yoksa özel sebep tespit edilemediğini söyle.
+1. KELİME KELİME ANLAM:
+- Ayetteki bütün Arapça kelimeleri, ayetteki sıralarıyla tek tek yaz.
+- Her kelimenin karşısına sözlüklerde kayıtlı gerçek Türkçe anlamlarını sırala. Bir kelimenin birden fazla gerçek anlamı varsa önemli anlamları atlama.
+- Biçim: Arapça kelime — Türkçe anlamları.
+- Bu bölümde sadece kelime ve karşılıkları bulunsun. Tefsir, cümle yorumu, uzun gramer açıklaması veya başka ayetlere çapraz bağlantı ekleme.
+- Sözlükteki anlam zenginliği ile kelimenin bu ayetteki bağlama uygun anlamını karıştırma. Gerekirse bağlama uygun karşılığı kısa biçimde ayrıca belirt.
 
-2. ANAHTAR KAVRAMLAR VE KÖK AĞI:
-- "Anahtar kelimeler": Ayetin anlamını taşıyan 1-3 kelimeyi, kökü ve bu bağlamdaki anlamıyla açıkla.
-- "Kur'an içi kullanım": Bu kelimelerin Kur'an'daki belirgin diğer kullanımlarını sure adı ve ayet numarasıyla, kısa karşılaştır.
-- "Câhiliye dönemi kullanımı": Önemli kelimelerin İslam öncesi Arapçadaki anlamını ve kullanım alanını araştır. Yalnızca şiire dayanma; Câhiliye şiiri ve divanları yanında erken Arapça lehçeler, kitabeler/yazıtlar, dönemin dil malzemesi ve güvenilir tarihî sözlük-linguistik çalışmaları da incele. Kaynakların tarihini ve güvenilirliğini gözet; sonraki dönem sözlüklerini tek başına Câhiliye kanıtı sayma. Doğrulanmış veri varsa kelimenin o dönemdeki kullanımını ve kısa kaynak bilgisini ver. Hiçbir güvenilir tarihî şahit bulunamazsa yalnızca "Yok." yaz. Kaynak veya örnek uydurma.
+2. AYETİN KONUSU VE KUR'AN'DA ÇAPRAZ BAĞLAM:
+- Önce ayetin ana konusunu ve ele aldığı meseleyi bir-iki cümleyle belirle.
+- Ardından bu konunun Kur'an'ın başka sure ve ayetlerinde nerelerde ele alındığını araştır. Çapraz bağlam kelimelerin birebir tekrarını listelemek değildir; ayetin konusu ve düşünce akışı bakımından gerçek ilişkili ayetleri bul.
+- Her bağlantıda sure adı ve ayet numarasını yaz; ilgili ayetin konuyla ilişkisini ve aynı konuyu hangi açıdan ele aldığını kısa, açık Türkçeyle açıkla.
+- İlgisiz ayetleri sırf benzer bir kelime geçtiği için ekleme. Emin olmadığın referansı verme.
 
-3. BELÂGAT VE SEMANTİK:
-- "Belâgat": Ayetteki gerçek söz sanatını, vurgu, takdim-tehir, hazif, kasr, teşbih veya mecaz gibi özelliklerden varsa açıkla.
-- "Anlam ilişkisi": Önemli kelimeler arasındaki karşıtlık, vurgu veya anlam bağlantısını yalnızca metin destekliyorsa belirt.
+3. SİYAK-SİBAK (ÖNCESİ VE SONRASI):
+- İncelenen ayetin öncesindeki ve sonrasındaki ayetleri bağlam içinde değerlendir. Gerekirse yalnızca bir ayetle sınırlı kalma; anlam akışını kurmak için gerekli yakın ayetleri incele.
+- "Öncesinde:" diye başlayarak önceki ayetlerde ne anlatıldığını ve incelenen ayete nasıl bağlandığını açıkla.
+- "Bu ayette:" diye başlayarak ayetin bu akıştaki işlevini belirt.
+- "Sonrasında:" diye başlayarak sonraki ayetlerde ne anlatıldığını ve konunun nasıl devam ettiğini açıkla.
+- Örneğin önceki ayette inkârcıların tehdit edilmesi, bu ayette bir uyarı veya delilin sunulması, sonraki ayette müminlerin müjdelenmesi gibi bir akış varsa bunu açıkça anlat. Bu sadece anlatım örneğidir; her ayetin gerçek bağlamını metinden araştır.
+- Kendi sure içi bağlamını esas al; metnin desteklemediği bir akış uydurma.
 
-4. HUKUKİ VE AHLAKİ ÇIKARIMLAR:
-- "Ahlaki sonuç": Ayetin doğrudan desteklediği temel ilkeyi açıkla.
-- "Hukuki boyut": Ayet hüküm içeriyorsa kapsamını ve sınırını belirt; doğrudan hüküm yoksa "Bu ayette doğrudan bir hukuk hükmü bulunmuyor." de. Ayette olmayan hüküm çıkarma.
+4. DİL BİLİMİ VE ANLAMIN AÇIKLANMASI:
+- Bu bölüm Arapça gramer dersi değildir. Ayetin daha doğru anlaşılmasını sağlayan dil özelliklerini sade Türkçeyle açıkla.
+- Özne, zamir, tekil/çoğul, vurgu, kelime sırası, bir kelimenin Türkçede tek karşılığa sığmayan anlamı veya cümle kuruluşu anlamı etkiliyorsa bunları kısa ve anlaşılır şekilde açıkla.
+- Örneğin "Biz yarattık" ifadesindeki "biz" kullanımının bağlama göre azamet ve kudret bildiren anlatım olabileceğini, mutlaka birden fazla varlık anlamına gelmediğini herkesin anlayacağı şekilde açıkla.
+- Sarf/nahiv terimlerini sıralama; okuyucunun bilmediği Arapça terimleri kullanma. Gerekirse terimi Türkçeye çevirerek bir cümlede açıkla.
+- Yalnızca ayetin anlamını gerçekten aydınlatan dil özelliklerini seç. Zoraki açıklama ekleme.
 
-5. DERİN / SEMBOLİK OKUMA:
-- "Derin okuma": Lafız, bağlam ve Kur'an bütünlüğünün desteklediği bir anlam katmanını kısa açıkla. Zoraki sembol veya temelsiz bâtınî yorum üretme.
+5. İNİŞ BİLGİSİ:
+- Önce surenin ve mümkünse incelenen ayetin Mekki mi Medeni mi olduğunu belirt.
+- Mekki/Medeni sınıflandırmasının temel ölçütünün coğrafi yer değil, hicretten önce veya sonra inmiş olması olduğunu kısa biçimde açıkla.
+- Sure genel olarak Mekki veya Medeni ise bunu açıkça yaz. İncelenen ayetin sure genelinden farklı olduğuna dair güvenilir bilgi varsa ayrıca belirt. Böyle bir bilgi yoksa sure sınıflandırmasını ayet hakkında kesin istisna varmış gibi sunma.
+- Sınıflandırmada güvenilir ve yaygın kabulü esas al; ihtilaf varsa kısa biçimde belirt.
+- Ardından özel iniş sebebi (sebeb-i nüzul) için güvenilir rivayet olup olmadığını belirt. Güvenilir ve doğrudan rivayet varsa olayı bir-iki cümlede anlat. Yoksa "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor." yaz.
+- Surenin Mekki/Medeni oluşunu özel iniş sebebi gibi sunma. Genel sure konusu da iniş sebebi değildir.
 
-ZORUNLU İLKELER:
-- Sarf ve nahiv her ayette değerlendirilmelidir. Câhiliye dönemi kullanımı, şiir dışındaki tarihî dil kaynakları da dikkate alınarak araştırılmalıdır; güvenilir şahit yoksa yalnızca "Yok." yaz.
-- Câhiliye şiirinde doğrulanmış beyit/kaynak olmadan örnek verme. Şair isimlerini kanıt yerine sıralama.
-- Kaynak, tarihî dil şahidi veya nüzul bilgisi doğrulanamıyorsa uydurma; Câhiliye dönemi kullanımı için yalnızca "Yok." yaz.
-- Aynı bilgiyi farklı başlıklarda tekrarlama. Gereksiz giriş, sonuç, dipnot ve uzun kaynakça yazma.
-- Bölümde gerçekten uygulanmayan alt başlığı boş dizi bırakabilirsin; ancak zorunlu sarf, nahiv ve Câhiliye incelemesini atlama.
-- Yalnızca geçerli JSON döndür.
-
-BAĞLAM AYETLERİ:
+BAĞLAM VERİSİ:
 ${JSON.stringify(contextVerses)}
 
 İNCELEME:
@@ -406,32 +397,16 @@ Sure adı: ${verse.sura_name_tr || verse.sura_name || "Sure adı kaynakta belirt
 Sure ve ayet: ${reference}
 Arapça: ${verse.aya_text}
 
-YALNIZCA şu JSON yapısını döndür:
+YALNIZCA geçerli JSON döndür. Şema:
 {
  "reference":"${reference}",
  "arabic":${JSON.stringify(verse.aya_text)},
  "sections":{
-  "lafzi_anlam_ve_baglam":[
-   {"heading":"Kelime kelime anlamı","content":"..."},
-   {"heading":"Sarf","content":"..."},
-   {"heading":"Nahiv","content":"..."},
-   {"heading":"Siyak-sibak","content":"Öncesinde: ... Sonrasında: ..."},
-   {"heading":"Nüzul","content":"..."}
-  ],
-  "anahtar_kavramlar_ve_kok_agi":[
-   {"heading":"Anahtar kelimeler","content":"..."},
-   {"heading":"Kur'an içi kullanım","content":"..."},
-   {"heading":"Câhiliye dönemi kullanımı","content":"..."}
-  ],
-  "belagat_ve_semantik_gerilim":[
-   {"heading":"Belâgat","content":"..."},
-   {"heading":"Anlam ilişkisi","content":"..."}
-  ],
-  "hukuki_ahlaki_cikarimlar":[
-   {"heading":"Ahlaki sonuç","content":"..."},
-   {"heading":"Hukuki boyut","content":"..."}
-  ],
-  "derin_sembolik_okuma":[{"heading":"Derin okuma","content":"..."}]
+  "kelime_kelime_anlam":[{"heading":"Kelime kelime anlam","content":"..."}],
+  "ayet_konusu_capraz_baglam":[{"heading":"Ayetin konusu","content":"..."},{"heading":"Kur'an'da çapraz bağlam","content":"..."}],
+  "siyak_sibak":[{"heading":"Öncesi, bu ayet ve sonrası","content":"Öncesinde: ... Bu ayette: ... Sonrasında: ..."}],
+  "dil_bilimi":[{"heading":"Dil bilimi ve anlamın açıklanması","content":"..."}],
+  "inis_bilgisi":[{"heading":"Mekki / Medeni","content":"..."},{"heading":"İniş sebebi","content":"..."}]
  }
 }`;
 
