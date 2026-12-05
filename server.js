@@ -14,7 +14,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(2400, Math.max(1200, Number(process.env.AI_MAX_TOKENS || 1800)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-06-v7";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-06-v8";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -368,9 +368,11 @@ KESİN SINIR:
 
 3. SİYAK-SİBAK (ÖNCESİ VE SONRASI):
 - İncelenen ayetin öncesindeki ve sonrasındaki ayetleri bağlam içinde değerlendir. Gerekirse yalnızca bir ayetle sınırlı kalma; anlam akışını kurmak için gerekli yakın ayetleri incele.
-- "Öncesinde:" diye başlayarak önceki ayetlerde ne anlatıldığını ve incelenen ayete nasıl bağlandığını açıkla.
-- "Bu ayette:" diye başlayarak ayetin bu akıştaki işlevini belirt.
-- "Sonrasında:" diye başlayarak sonraki ayetlerde ne anlatıldığını ve konunun nasıl devam ettiğini açıkla.
+- Bu bölümü kesinlikle üç ayrı JSON girdisi olarak üret; tek paragrafta veya tek başlık altında birleştirme.
+- Birinci girdinin başlığı tam olarak "Öncesindeki ayetler" olsun; önceki ayetlerde ne anlatıldığını ve incelenen ayete nasıl bağlandığını kısa açıkla.
+- İkinci girdinin başlığı tam olarak "İncelenen ayet" olsun; bu ayetin akıştaki işlevini açıkla.
+- Üçüncü girdinin başlığı tam olarak "Sonrasındaki ayetler" olsun; sonraki ayetlerde ne anlatıldığını ve konunun nasıl devam ettiğini açıkla.
+- Her girdide ilgili sure ve ayet numaralarını doğal Türkçe biçiminde belirt. Başlıkları birleştirme veya "Öncesi, bu ayet ve sonrası" gibi genel bir başlık kullanma.
 - Örneğin önceki ayette inkârcıların tehdit edilmesi, bu ayette bir uyarı veya delilin sunulması, sonraki ayette müminlerin müjdelenmesi gibi bir akış varsa bunu açıkça anlat. Bu sadece anlatım örneğidir; her ayetin gerçek bağlamını metinden araştır.
 - Kendi sure içi bağlamını esas al; metnin desteklemediği bir akış uydurma.
 
@@ -404,7 +406,7 @@ YALNIZCA geçerli JSON döndür. Şema:
  "sections":{
   "kelime_kelime_anlam":[{"heading":"Kelime kelime anlam","content":"..."}],
   "ayet_konusu_capraz_baglam":[{"heading":"Ayetin konusu","content":"..."},{"heading":"Kur'an'da çapraz bağlam","content":"..."}],
-  "siyak_sibak":[{"heading":"Öncesi, bu ayet ve sonrası","content":"Öncesinde: ... Bu ayette: ... Sonrasında: ..."}],
+  "siyak_sibak":[{"heading":"Öncesindeki ayetler","content":"..."},{"heading":"İncelenen ayet","content":"..."},{"heading":"Sonrasındaki ayetler","content":"..."}],
   "dil_bilimi":[{"heading":"Dil bilimi ve anlamın açıklanması","content":"..."}],
   "inis_bilgisi":[{"heading":"Mekki / Medeni","content":"..."},{"heading":"İniş sebebi","content":"..."}]
  }
