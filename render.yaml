@@ -13,5 +13,3 @@ services:
         value: research-archive
       - key: ANALYZE_DAILY_LIMIT
         value: 25
-      - key: ANALYZE_ACCESS_TOKEN
-        sync: false
