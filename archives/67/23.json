@@ -5,35 +5,43 @@
     "kelime_kelime_anlam": [
       {
         "heading": "Kelime kelime anlam",
-        "content": "قل — de, söyle. هو — o; kendisi. الذي — ki o, o kimse/şey ki. أنشأكم — sizi var etti, meydana getirdi, yetiştirip geliştirdi. وجعل — ve yaptı, kıldı, meydana getirdi. لكم — sizin için, size; sizde/sizin sahip olacağınız şekilde. السمع — işitme, işitme duyusu, kulak. والأبصار — ve görmeler, görme duyuları, gözler. والأفئدة — ve kalpler, gönüller, zihinler. قليلا — az, pek az; kısa süre. ما — ne, şey; burada fiille birlikte “az” anlamını pekiştirir. تشكرون — şükredersiniz, teşekkür edersiniz, minnettarlık gösterirsiniz. Bağlama uygun karşılık: “çok az şükrediyorsunuz.”"
+        "content": "قُلْ — de, söyle.\nهُوَ — o.\nالَّذِي — ki o, o kimse/şey ki.\nأَنْشَأَكُمْ — sizi var etti, meydana getirdi, oluşturdu.\nوَ — ve.\nجَعَلَ — yaptı, kıldı, yerleştirdi, verdi.\nلَكُمْ — sizin için, size.\nالسَّمْعَ — işitme, işitme duyusu, kulak.\nوَالْأَبْصَارَ — ve görmeler, görme duyuları, gözler.\nوَالْأَفْئِدَةَ — ve gönüller, kalpler; düşünme ve kavrama merkezleri.\nقَلِيلًا — az, pek az, az miktarda. Bağlamda “pek az”.\nمَا — ne; şey; (burada miktarı bildiren kullanımla) ne kadar/pek.\nتَشْكُرُونَ — şükredersiniz, minnettarlık gösterirsiniz."
       }
     ],
     "ayet_konusu_capraz_baglam": [
       {
         "heading": "Ayetin konusu",
-        "content": "Ayet, insanların var edilmesini ve işitme, görme ve kalp gibi yetilerle donatılmasını hatırlatır. Bu nimetlere karşı şükrün azlığından söz eder."
+        "content": "Ayet, insanı var edenin ve ona işitme, görme ve kavrama yetileri verenin Allah olduğunu bildirir. İnsanların bu nimetlere karşı az şükrettiği de belirtilir."
       },
       {
         "heading": "Kur'an'da çapraz bağlam",
-        "content": "Nahl suresinin 78. ayeti, insanların annelerinin karnından bilgisiz çıkarıldığını; kendilerine işitme, görme ve gönüller verildiğini bildirir ve şükretmelerini anımsatır. Secde suresinin 9. ayeti de insanın biçimlendirilmesi, ona ruh verilmesi ve işitme, görme ve gönüllerin verilmesini birlikte anar. Müminun suresinin 78. ayeti, işitme, görme ve gönüllerin Allah tarafından verilmesini hatırlatır; ardından insanların az şükrettiğini belirtir."
+        "content": "Nahl suresinin 78. ayetinde insanların annelerinden hiçbir şey bilmez hâlde çıkarıldığı, ardından işitme, görme ve gönüllerin verildiği anlatılır; bu, ayetteki yetilerin insana verilmesi konusuyla ilişkilidir.\nSecde suresinin 9. ayetinde insanın yaratılışından sonra işitme, görme ve gönüllerin verildiği belirtilir; ardından şükür beklentisi anılır.\nMüminun suresinin 78. ayetinde de işitme, görme ve gönüllerin Allah tarafından verildiği bildirilir ve insanların az şükrettiği ifade edilir."
       }
     ],
     "siyak_sibak": [
       {
-        "heading": "Öncesi, bu ayet ve sonrası",
-        "content": "Öncesinde: Mülk suresinin 18–22. ayetlerinde geçmiş toplulukların inkârı ve cezalandırılması hatırlatılır; kuşların gökte tutulması ve insanın korunması, rızkı ve doğru yolu üzerine sorular yöneltilir. 22. ayette doğru yolda yürüyenle yüzü yere dönük yürüyen kişi karşılaştırılır. Bu ayette: İnsanların yaratılması ve kendilerine işitme, görme ve kalpler verilmesi hatırlatılır; bu imkânlara rağmen şükrün az olduğu belirtilir. Sonrasında: 24. ayet, insanların yeryüzüne yayılmasını ve sonunda Allah’ın huzurunda toplanmasını bildirir. 25–27. ayetlerde inkârcılar vaat edilen zamanın ne zaman geleceğini sorar; cevapta bu bilginin Allah katında olduğu belirtilir ve yaklaşan azabı gördükleri andaki durumları anlatılır. Böylece insanın yaratılışı ve verilen yetilerden, diriltilme ve hesap konusuna geçilir."
+        "heading": "Öncesindeki ayetler",
+        "content": "Mülk suresinin 20–22. ayetlerinde insanı Allah dışında koruyup destekleyecek bir gücün bulunmadığı ve doğru yolda olanla yüzüstü, şaşkın biçimde yürüyenin bir olmadığı anlatılır. 22. ayetteki yol karşılaştırmasının ardından 23. ayet, insanı var eden ve ona algılama yetileri verenin kim olduğunu bildirir."
+      },
+      {
+        "heading": "İncelenen ayet",
+        "content": "Mülk suresinin 23. ayeti, insanın yaratılışını ve işitme, görme, kavrama yetilerinin verilmesini hatırlatır. Böylece önceki ayetlerdeki yol ve yön bulma temasını insanın sahip olduğu yetilerle ilişkilendirir."
+      },
+      {
+        "heading": "Sonrasındaki ayetler",
+        "content": "Mülk suresinin 24. ayeti insanların yeryüzüne yayılmasını ve sonunda Allah'ın huzurunda toplanmasını bildirir. 25–27. ayetlerde ise vaat edilen zamanın ne zaman geleceği sorusu ve bu gelişin yakın görülmesi karşısındaki inkârcıların tepkisi yer alır."
       }
     ],
     "dil_bilimi": [
       {
         "heading": "Dil bilimi ve anlamın açıklanması",
-        "content": "Başlangıçtaki “De ki” ifadesi, hitabın Peygamber’e yöneltildiğini gösterir. “Sizi var etti” ve “size verdi” anlamındaki çoğul ifadeler, muhatapların insan topluluğu olduğunu belirtir. “İşitme, görme ve kalpler” sıralaması, insana verilen yetileri birlikte sayar; “kalpler” burada yalnızca bedensel organı değil, düşünme ve kavrama yetisini de karşılayabilir. Son cümledeki “az” sözü, şükrün yeterince gösterilmediğini ifade eder."
+        "content": "Ayetin başındaki “De ki” hitabı, sözü Peygamber'e yöneltir; devamında söylenmesi istenen ifade gelir. “Sizi var etti” ve “size verdi” anlamındaki çoğul hitap, insanlara topluca seslenir. “Gönüller” sözcüğü burada yalnızca duyguları değil, kavrama ve düşünme yetisini de kapsayabilir. Son bölümdeki “pek az” ifadesi, şükrün azlığını vurgular."
       }
     ],
     "inis_bilgisi": [
       {
         "heading": "Mekki / Medeni",
-        "content": "Mülk suresi genel kabul gören sınıflandırmaya göre Mekki bir suredir. Mekki denmesi, surenin hicretten önce indiği anlamına gelir; ölçüt yalnızca coğrafi yer değildir. Bu ayetin sure genelinden farklı olduğuna ilişkin güvenilir ve yaygın bir bilgi bulunmamaktadır."
+        "content": "Mülk suresi yaygın kabule göre Mekkîdir; bu ayet için sure genelinden farklı bir sınıflandırma olduğuna dair güvenilir bilgi belirtilmez. Mekkî ve Medenî ayrımı, ayetin Mekke veya Medine şehrinde inmesine değil, hicretten önce ya da sonra inmesine dayanır."
       },
       {
         "heading": "İniş sebebi",
@@ -41,9 +49,9 @@
       }
     ]
   },
-  "analysisSchemaVersion": "2026-12-06-v7",
+  "analysisSchemaVersion": "2026-12-06-v8",
   "source": "KFGQPC Hafs Smart v0.8",
   "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
   "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
-  "createdAt": "2026-12-05T23:15:08.523Z"
+  "createdAt": "2026-12-05T23:26:29.624Z"
 }
