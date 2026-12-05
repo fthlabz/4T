@@ -1,0 +1,57 @@
+{
+  "reference": "58:1",
+  "arabic": "‏‏ ‏‏‏ ‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "قد — gerçekten, artık, -mişti; bağlama uygun anlamı: kuşkusuz.\nسمع — işitti, duydu; dinledi.\nالله — Allah.\nقول — söz, konuşma, ifade.\nالتي — o kadın ki, ...-en kadın.\nتجادلك — seninle tartışıyor, seninle konuşup durumunu anlatıyor.\nفي — içinde, hakkında, konusunda.\nزوجها — onun eşi, kocası.\nوتشتكي — ve şikâyet ediyor, yakınmasını dile getiriyor.\nإلى — -e, -a; doğru.\nالله — Allah.\nوالله — ve Allah.\nيسمع — işitir, duyar; dinler.\nتحاوركما — ikinizin karşılıklı konuşması, ikinizin konuşup cevaplaşması.\nإن — şüphesiz, gerçekten.\nالله — Allah.\nسميع — işiten, her şeyi işitici.\nبصير — gören, her şeyi görücü."
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, eşiyle yaşadığı mesele hakkında konuşup Allah’a yakınmasını dile getiren kadının sesinin ve karşılıklı konuşmanın işitildiğini bildirir. Devamındaki ayetler, eşe “anne” demeyle ilgili zıhâr sözünü ele alır."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Ahzâb suresinin 4. ayeti, zıhâr sözünün eşleri gerçekten anne hâline getirmediğini açıklar; bu, burada sözü edilen evlilik meselesinin konusuyla ilişkilidir. Nisâ suresinin 148. ayeti, haksızlığa uğrayan kişinin kötülüğü dile getirmesine izin verildiğini belirtir; haksızlığa uğrayan kişinin sesini duyurma teması bakımından yakın bir bağ taşır."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Öncesindeki ayetler",
+        "content": "Mücâdele suresinin 1. ayeti surenin başlangıcıdır; önceki bir ayet bulunmadığından sure içindeki önceki ayetlere dayalı bir akış yoktur."
+      },
+      {
+        "heading": "İncelenen ayet",
+        "content": "Mücâdele suresinin 1. ayeti, bir kadının eşi hakkındaki yakınmasını ve Allah’a yönelttiği şikâyeti aktarır. Ayrıca karşılıklı konuşmanın Allah tarafından işitildiğini vurgulayarak sonraki açıklamaya giriş yapar."
+      },
+      {
+        "heading": "Sonrasındaki ayetler",
+        "content": "Mücâdele suresinin 2. ayeti zıhâr sözünün eşleri anne yapmadığını belirtir. 3. ve 4. ayetler ise bu sözü söyleyip eşlerine dönmek isteyenlerle ilgili kefaret seçeneklerini sıralar."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Ayet önce kadının konuşmasını ve yakınmasını, ardından Allah’ın ikisinin konuşmasını işitmesini dile getirir. “İkinizin konuşması” ifadesi, iki kişinin karşılıklı konuştuğunu anlatır. “İşiten” ve “gören” anlamındaki sıfatlar, ayetin sonunda Allah’ın işitme ve görme niteliğini birlikte vurgular."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Medenî — Mücâdele suresi genel kabulde Hicretten sonra, Medine döneminde inmiştir."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "Rivayetlerde ayet, eşi Evs b. Sâmit’le yaşadığı zıhâr meselesini Hz. Peygamber’e anlatan Havle bint Sa‘lebe’nin başvurusuyla ilişkilendirilir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v9",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-05T23:41:14.981Z"
+}
