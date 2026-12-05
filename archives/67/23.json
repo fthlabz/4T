@@ -1,0 +1,73 @@
+{
+  "reference": "67:23",
+  "arabic": "‏‏ ‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏",
+  "sections": {
+    "lafzi_anlam_ve_baglam": [
+      {
+        "heading": "Kelime kelime anlamı",
+        "content": "قُلْ — de; هُوَ — O; الَّذِي — ki O; أَنْشَأَكُمْ — sizi var etti; وَجَعَلَ — ve kıldı; لَكُمُ — sizin için; السَّمْعَ — işitme; وَالْأَبْصَارَ — ve görme duyuları; وَالْأَفْئِدَةَ — ve kalpler/zihinler; قَلِيلًا — az; مَا — ne kadar/pek; تَشْكُرُونَ — şükredersiniz."
+      },
+      {
+        "heading": "Sarf",
+        "content": "أَنْشَأَكُمْ, ن-ش-ء kökünden IV. bâb geçmiş fiil; “sizi” nesne zamiridir. جَعَلَ, ج-ع-ل kökünden üçlü geçmiş fiildir. السَّمْع mastar; الْأَبْصَار, ب-ص-ر kökünden بصر’ın çoğulu; الْأَفْئِدَة, ف-أ-د kökünden فؤاد’ın çoğuludur. تَشْكُرُونَ, ش-ك-ر kökünden I. bâb geniş zaman, eril çoğul."
+      },
+      {
+        "heading": "Nahiv",
+        "content": "قُلْ emir fiildir; هُوَ mübteda, الَّذِي haber konumundadır. أَنْشَأَكُمْ ve جَعَلَ صلة cümleleridir; جَعَلَ’nın لَكُمْ tümleci ve üç duyuyu gösteren nesneleri vardır. قَلِيلًا مَا تَشْكُرُونَ, az şükredildiğini bildiren yapıdır; مَا tekit/masdariyye olarak açıklanmıştır."
+      },
+      {
+        "heading": "Siyak-sibak",
+        "content": "Öncesinde: Mülk suresinin 22. ayeti, doğru yolda yürüyenle yüzüstü yürüyeni karşılaştırır; bu ayet insanın idrak araçlarını veren Yaratıcıyı hatırlatır. Sonrasında: Mülk suresinin 24. ayeti insanların yeryüzüne yayılışını ve Allah’a toplanışını bildirerek yaratılış vurgusunu sürdürür."
+      },
+      {
+        "heading": "Nüzul",
+        "content": "Bu ayet için güvenilir, özel bir nüzul sebebi tespit edilemedi."
+      }
+    ],
+    "anahtar_kavramlar_ve_kok_agi": [
+      {
+        "heading": "Anahtar kelimeler",
+        "content": "أَنْشَأَ (ن-ش-ء): var etmek, meydana getirmek. السَّمْع (س-م-ع): işitme. تَشْكُرُونَ (ش-ك-ر): nimeti tanıyıp karşılığını vermek."
+      },
+      {
+        "heading": "Kur'an içi kullanım",
+        "content": "İşitme ve görme, Nahl suresinin 78. ayetinde insanın doğum sonrası donatıldığı nimetler olarak anılır. Şükür, İbrahim suresinin 7. ayetinde nimetin artışıyla ilişkilendirilir."
+      },
+      {
+        "heading": "Câhiliye dönemi kullanımı",
+        "content": "Yok."
+      }
+    ],
+    "belagat_ve_semantik_gerilim": [
+      {
+        "heading": "Belâgat",
+        "content": "قُلْ hitabı, bildirimin peygamber aracılığıyla ilan edilmesini sağlar. Duyuların “işitme, görme, kalpler” sıralaması idrak alanlarını topluca anarak nimetin kapsamını vurgular."
+      },
+      {
+        "heading": "Anlam ilişkisi",
+        "content": "İnsana verilen idrak imkânları ile az şükretmesi karşı karşıya getirilir; nimet ile sorumluluk arasındaki bağ belirgindir."
+      }
+    ],
+    "hukuki_ahlaki_cikarimlar": [
+      {
+        "heading": "Ahlaki sonuç",
+        "content": "İşitme, görme ve akıl yetilerini yaratılmış nimetler olarak tanımak, şükür ve sorumlu kullanımı gerektirir."
+      },
+      {
+        "heading": "Hukuki boyut",
+        "content": "Bu ayette doğrudan bir hukuk hükmü bulunmuyor."
+      }
+    ],
+    "derin_sembolik_okuma": [
+      {
+        "heading": "Derin okuma",
+        "content": "Ayet, insanın bilgiye ulaşma araçlarını kendi kendine yeterli görmeyip yaratılış nimeti olarak değerlendirmeye çağırır; az şükür uyarısı bu imkânların ahlaki karşılığını hatırlatır."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-04-v6",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-05T22:47:49.863Z"
+}
