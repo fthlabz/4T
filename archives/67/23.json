@@ -2,72 +2,48 @@
   "reference": "67:23",
   "arabic": "‏‏ ‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏",
   "sections": {
-    "lafzi_anlam_ve_baglam": [
+    "kelime_kelime_anlam": [
       {
-        "heading": "Kelime kelime anlamı",
-        "content": "قُلْ — de; هُوَ — O; الَّذِي — ki O; أَنْشَأَكُمْ — sizi var etti; وَجَعَلَ — ve kıldı; لَكُمُ — sizin için; السَّمْعَ — işitme; وَالْأَبْصَارَ — ve görme duyuları; وَالْأَفْئِدَةَ — ve kalpler/zihinler; قَلِيلًا — az; مَا — ne kadar/pek; تَشْكُرُونَ — şükredersiniz."
-      },
-      {
-        "heading": "Sarf",
-        "content": "أَنْشَأَكُمْ, ن-ش-ء kökünden IV. bâb geçmiş fiil; “sizi” nesne zamiridir. جَعَلَ, ج-ع-ل kökünden üçlü geçmiş fiildir. السَّمْع mastar; الْأَبْصَار, ب-ص-ر kökünden بصر’ın çoğulu; الْأَفْئِدَة, ف-أ-د kökünden فؤاد’ın çoğuludur. تَشْكُرُونَ, ش-ك-ر kökünden I. bâb geniş zaman, eril çoğul."
-      },
-      {
-        "heading": "Nahiv",
-        "content": "قُلْ emir fiildir; هُوَ mübteda, الَّذِي haber konumundadır. أَنْشَأَكُمْ ve جَعَلَ صلة cümleleridir; جَعَلَ’nın لَكُمْ tümleci ve üç duyuyu gösteren nesneleri vardır. قَلِيلًا مَا تَشْكُرُونَ, az şükredildiğini bildiren yapıdır; مَا tekit/masdariyye olarak açıklanmıştır."
-      },
-      {
-        "heading": "Siyak-sibak",
-        "content": "Öncesinde: Mülk suresinin 22. ayeti, doğru yolda yürüyenle yüzüstü yürüyeni karşılaştırır; bu ayet insanın idrak araçlarını veren Yaratıcıyı hatırlatır. Sonrasında: Mülk suresinin 24. ayeti insanların yeryüzüne yayılışını ve Allah’a toplanışını bildirerek yaratılış vurgusunu sürdürür."
-      },
-      {
-        "heading": "Nüzul",
-        "content": "Bu ayet için güvenilir, özel bir nüzul sebebi tespit edilemedi."
+        "heading": "Kelime kelime anlam",
+        "content": "قل — de, söyle. هو — o; kendisi. الذي — ki o, o kimse/şey ki. أنشأكم — sizi var etti, meydana getirdi, yetiştirip geliştirdi. وجعل — ve yaptı, kıldı, meydana getirdi. لكم — sizin için, size; sizde/sizin sahip olacağınız şekilde. السمع — işitme, işitme duyusu, kulak. والأبصار — ve görmeler, görme duyuları, gözler. والأفئدة — ve kalpler, gönüller, zihinler. قليلا — az, pek az; kısa süre. ما — ne, şey; burada fiille birlikte “az” anlamını pekiştirir. تشكرون — şükredersiniz, teşekkür edersiniz, minnettarlık gösterirsiniz. Bağlama uygun karşılık: “çok az şükrediyorsunuz.”"
       }
     ],
-    "anahtar_kavramlar_ve_kok_agi": [
+    "ayet_konusu_capraz_baglam": [
       {
-        "heading": "Anahtar kelimeler",
-        "content": "أَنْشَأَ (ن-ش-ء): var etmek, meydana getirmek. السَّمْع (س-م-ع): işitme. تَشْكُرُونَ (ش-ك-ر): nimeti tanıyıp karşılığını vermek."
+        "heading": "Ayetin konusu",
+        "content": "Ayet, insanların var edilmesini ve işitme, görme ve kalp gibi yetilerle donatılmasını hatırlatır. Bu nimetlere karşı şükrün azlığından söz eder."
       },
       {
-        "heading": "Kur'an içi kullanım",
-        "content": "İşitme ve görme, Nahl suresinin 78. ayetinde insanın doğum sonrası donatıldığı nimetler olarak anılır. Şükür, İbrahim suresinin 7. ayetinde nimetin artışıyla ilişkilendirilir."
-      },
-      {
-        "heading": "Câhiliye dönemi kullanımı",
-        "content": "Yok."
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Nahl suresinin 78. ayeti, insanların annelerinin karnından bilgisiz çıkarıldığını; kendilerine işitme, görme ve gönüller verildiğini bildirir ve şükretmelerini anımsatır. Secde suresinin 9. ayeti de insanın biçimlendirilmesi, ona ruh verilmesi ve işitme, görme ve gönüllerin verilmesini birlikte anar. Müminun suresinin 78. ayeti, işitme, görme ve gönüllerin Allah tarafından verilmesini hatırlatır; ardından insanların az şükrettiğini belirtir."
       }
     ],
-    "belagat_ve_semantik_gerilim": [
+    "siyak_sibak": [
       {
-        "heading": "Belâgat",
-        "content": "قُلْ hitabı, bildirimin peygamber aracılığıyla ilan edilmesini sağlar. Duyuların “işitme, görme, kalpler” sıralaması idrak alanlarını topluca anarak nimetin kapsamını vurgular."
-      },
-      {
-        "heading": "Anlam ilişkisi",
-        "content": "İnsana verilen idrak imkânları ile az şükretmesi karşı karşıya getirilir; nimet ile sorumluluk arasındaki bağ belirgindir."
+        "heading": "Öncesi, bu ayet ve sonrası",
+        "content": "Öncesinde: Mülk suresinin 18–22. ayetlerinde geçmiş toplulukların inkârı ve cezalandırılması hatırlatılır; kuşların gökte tutulması ve insanın korunması, rızkı ve doğru yolu üzerine sorular yöneltilir. 22. ayette doğru yolda yürüyenle yüzü yere dönük yürüyen kişi karşılaştırılır. Bu ayette: İnsanların yaratılması ve kendilerine işitme, görme ve kalpler verilmesi hatırlatılır; bu imkânlara rağmen şükrün az olduğu belirtilir. Sonrasında: 24. ayet, insanların yeryüzüne yayılmasını ve sonunda Allah’ın huzurunda toplanmasını bildirir. 25–27. ayetlerde inkârcılar vaat edilen zamanın ne zaman geleceğini sorar; cevapta bu bilginin Allah katında olduğu belirtilir ve yaklaşan azabı gördükleri andaki durumları anlatılır. Böylece insanın yaratılışı ve verilen yetilerden, diriltilme ve hesap konusuna geçilir."
       }
     ],
-    "hukuki_ahlaki_cikarimlar": [
+    "dil_bilimi": [
       {
-        "heading": "Ahlaki sonuç",
-        "content": "İşitme, görme ve akıl yetilerini yaratılmış nimetler olarak tanımak, şükür ve sorumlu kullanımı gerektirir."
-      },
-      {
-        "heading": "Hukuki boyut",
-        "content": "Bu ayette doğrudan bir hukuk hükmü bulunmuyor."
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Başlangıçtaki “De ki” ifadesi, hitabın Peygamber’e yöneltildiğini gösterir. “Sizi var etti” ve “size verdi” anlamındaki çoğul ifadeler, muhatapların insan topluluğu olduğunu belirtir. “İşitme, görme ve kalpler” sıralaması, insana verilen yetileri birlikte sayar; “kalpler” burada yalnızca bedensel organı değil, düşünme ve kavrama yetisini de karşılayabilir. Son cümledeki “az” sözü, şükrün yeterince gösterilmediğini ifade eder."
       }
     ],
-    "derin_sembolik_okuma": [
+    "inis_bilgisi": [
       {
-        "heading": "Derin okuma",
-        "content": "Ayet, insanın bilgiye ulaşma araçlarını kendi kendine yeterli görmeyip yaratılış nimeti olarak değerlendirmeye çağırır; az şükür uyarısı bu imkânların ahlaki karşılığını hatırlatır."
+        "heading": "Mekki / Medeni",
+        "content": "Mülk suresi genel kabul gören sınıflandırmaya göre Mekki bir suredir. Mekki denmesi, surenin hicretten önce indiği anlamına gelir; ölçüt yalnızca coğrafi yer değildir. Bu ayetin sure genelinden farklı olduğuna ilişkin güvenilir ve yaygın bir bilgi bulunmamaktadır."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor."
       }
     ]
   },
-  "analysisSchemaVersion": "2026-12-04-v6",
+  "analysisSchemaVersion": "2026-12-06-v7",
   "source": "KFGQPC Hafs Smart v0.8",
   "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
   "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
-  "createdAt": "2026-12-05T22:47:49.863Z"
+  "createdAt": "2026-12-05T23:15:08.523Z"
 }
