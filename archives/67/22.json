@@ -1,0 +1,73 @@
+{
+  "reference": "67:22",
+  "arabic": "‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏ ‏ ‏‏‏ ‏‏‏‏‏‏ ‏",
+  "sections": {
+    "lafzi_anlam_ve_baglam": [
+      {
+        "heading": "Kelime kelime anlamı",
+        "content": "أفمن — öyleyse … mı; يمشي — yürür; مكبّا — yüzüstü eğilmiş; على — üzerinde; وجهه — yüzü; أهدى — daha doğru yolda; أم — yoksa; من — kimse mi; يمشي — yürür; سويا — doğrulmuş/düzgün; على — üzerinde; صراط — yol; مستقيم — dosdoğru."
+      },
+      {
+        "heading": "Sarf",
+        "content": "يمشي, م-ش-ي kökünden muzari fiildir. مكبّا, ك-ب-ب kökünden إفعال babı أَكَبَّ fiilinin ism-i fâilidir; سويا, س-و-ي kökünden sıfat; مستقيم, ق-و-م kökünden istif‘âl babı ism-i fâildir."
+      },
+      {
+        "heading": "Nahiv",
+        "content": "أفمن ile أم من karşılaştırmalı soru kurar; أهدى yüklem/karşılaştırma hükmüdür. مكبّا ve سويا, yürüyüşün hâlini bildirir; على وجهه ve على صراط مستقيم bu hâllerin yönünü tamamlar."
+      },
+      {
+        "heading": "Siyak-sibak",
+        "content": "Öncesinde: Mülk suresinin 21. ayeti rızkı verenin kim olduğunu sorar ve inkârcıların inatla uzaklaşmasını anlatır. Sonrasında: Mülk suresinin 23. ayeti işitme, görme ve gönüllerin Allah tarafından verildiğini hatırlatır."
+      },
+      {
+        "heading": "Nüzul",
+        "content": "Bu ayet için güvenilir kaynaklarda özel bir nüzul sebebi tespit edilemedi."
+      }
+    ],
+    "anahtar_kavramlar_ve_kok_agi": [
+      {
+        "heading": "Anahtar kelimeler",
+        "content": "مكبّا (ك-ب-ب): yüzüstü eğilmiş; سويا (س-و-ي): düzgün, doğrulmuş; صراط مستقيم (ص-ر-ط; ق-و-م): dosdoğru yol."
+      },
+      {
+        "heading": "Kur'an içi kullanım",
+        "content": "كبب kökü Şuarâ suresinin 94. ayetinde cehenneme yüzüstü atılmayı anlatır. سوي kökü Kehf suresinin 37. ayetinde yaratılışın tamamlanmasıyla; صراط مستقيم ise Fâtiha suresinin 6. ayetinde doğru yol duasıyla kullanılır."
+      },
+      {
+        "heading": "Câhiliye dönemi kullanımı",
+        "content": "Yok."
+      }
+    ],
+    "belagat_ve_semantik_gerilim": [
+      {
+        "heading": "Belâgat",
+        "content": "أفمن … أم من biçimindeki soru, iki hâli karşılaştırıp okuyucuyu hükme yöneltir; cevap açık bırakılarak birincinin şaşkınlığı, ikincinin doğruluğu vurgulanır."
+      },
+      {
+        "heading": "Anlam ilişkisi",
+        "content": "مكبّا على وجهه ile سويا على صراط مستقيم, yönünü bulamayan yürüyüş ile dengeli ve doğru yol üzerindeki yürüyüşü karşı karşıya getirir."
+      }
+    ],
+    "hukuki_ahlaki_cikarimlar": [
+      {
+        "heading": "Ahlaki sonuç",
+        "content": "İnsan, hakikate yönelirken inat ve şaşkınlık yerine doğruluğu ve bilinçli istikameti seçmelidir."
+      },
+      {
+        "heading": "Hukuki boyut",
+        "content": "Bu ayette doğrudan bir hukuk hükmü bulunmuyor."
+      }
+    ],
+    "derin_sembolik_okuma": [
+      {
+        "heading": "Derin okuma",
+        "content": "Yüzüstü yürüme, ayetin açık karşılaştırması içinde yön kaybını; dosdoğru yolda dengeli yürüme ise hidayetle uyumlu yaşamı temsil eden bir tasvir olarak okunabilir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-04-v6",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-05T22:33:56.957Z"
+}
