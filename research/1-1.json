@@ -1,0 +1,65 @@
+{
+  "reference": "1:1",
+  "arabic": "‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "بِسْمِ — adla, adında\nاللَّهِ — Allah'ın\nالرَّحْمَٰنِ — çok merhametli, rahmeti geniş\nالرَّحِيمِ — merhametli, esirgeyen"
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, Allah'ın adıyla başlamayı ifade eden bir açılış cümlesidir. Allah'ı merhamet bildiren iki adla anar."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Neml suresinin 30. ayetinde Süleyman'ın mektubu Allah'ın adıyla başlar. Hûd suresinin 41. ayetinde Nuh'un gemiye binme çağrısı da Allah'ın adıyla başlamayı içerir. Rahmet bildiren adlar Bakara suresinin 163. ayetinde ve Haşr suresinin 22. ayetinde de birlikte anılır."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Öncesindeki ayetler",
+        "content": "Fâtiha suresinin 1. ayeti surenin başlangıcıdır; aynı sure içinde öncesinde bir ayet yoktur. Bu açılış, ardından gelen hamd ifadesine geçiş sağlar."
+      },
+      {
+        "heading": "İncelenen ayet",
+        "content": "Fâtiha suresinin 1. ayeti, Allah'ın adını ve merhamet bildiren iki adını anarak surenin başlangıcını oluşturur."
+      },
+      {
+        "heading": "Sonrasındaki ayetler",
+        "content": "Fâtiha suresinin 2. ayetinde hamd Allah'a yöneltilir; 3. ayette merhamet bildiren adlar yeniden anılır, 4. ayette hesap gününün sahibi oluşu belirtilir. Böylece açılışın ardından Allah'ı anma ve övme sürer."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "«بِسْمِ اللَّهِ» ifadesi Türkçede doğal biçimde “Allah'ın adıyla” diye karşılanır. Ardından gelen iki ad, Allah'ı merhamet niteliğiyle tanımlar."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«بِسْمِ» başındaki «بِـ» edatı, ifadeye “ile” anlamı verir; bu nedenle «بِسْمِ اللَّهِ» doğal Türkçede “Allah'ın adıyla” biçiminde söylenir. «الرَّحْمَٰنِ» ve «الرَّحِيمِ» belirli biçimde kullanılır ve Allah'ın adları olarak birbirini izler."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "İfadede açıkça yazılmış bir fiil yoktur. Türkçede anlamı tamamlamak için “başlıyorum” gibi bir fiil eklenebilir; bu, Arapça ifadede ayrıca yazılmış bir kelime değildir. Son iki kelimenin sıralanması, açılışta Allah'ın iki adını art arda sunar."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Mekkî — Fâtiha suresi genel kabulde hicretten önce, Mekke döneminde inmiştir; sure sınıflandırmasında farklı görüşler de vardır."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v12",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-06T12:28:15.251Z"
+}
