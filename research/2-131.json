@@ -1,0 +1,65 @@
+{
+  "reference": "2:131",
+  "arabic": "‏‏ ‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "إذ — o sırada, -dığı zaman\nقال — dedi, söyledi\nله — ona, onun için\nربه — onun rabbi, onun sahibi\nأسلم — teslim ol, boyun eğ\nقال — dedi, söyledi\nأسلمت — teslim oldum, boyun eğdim\nلرب — rabbe, sahibine\nالعالمين — âlemler, bütün varlıklar"
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, İbrahim’in Rabbinden aldığı teslim olma emrine verdiği cevabı aktarır. Cevabında, âlemlerin Rabbine teslim olduğunu bildirir."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Bakara suresinin 128. ayetinde İbrahim ve İsmail, kendilerinin Allah’a teslim olanlardan kılınmasını ister. Bakara suresinin 132. ayetinde İbrahim’in oğullarına ve Yakub’un çocuklarına dini benimsemeleri ve Müslüman olarak ölmeleri yönündeki vasiyeti anlatılır. Âl-i İmrân suresinin 67. ayeti, İbrahim’in inanç çizgisini teslimiyetle ilişkilendirir."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Öncesindeki ayetler",
+        "content": "Bakara suresinin 130. ayetinde İbrahim’in yolundan yüz çevirme konusu ve onun dünyada seçilmiş, ahirette iyilerden oluşu anılır. 131. ayette aktarılan teslimiyet örneği bu konu akışını sürdürür."
+      },
+      {
+        "heading": "İncelenen ayet",
+        "content": "Bakara suresinin 131. ayeti, Allah’ın İbrahim’e yönelttiği emri ve İbrahim’in buna verdiği cevabı aktarır. Böylece önceki ayette anılan İbrahim’in yolu, teslimiyet ifadesiyle somutlaştırılır."
+      },
+      {
+        "heading": "Sonrasındaki ayetler",
+        "content": "Bakara suresinin 132. ayetinde İbrahim’in bu inanç çizgisini oğullarına vasiyet ettiği belirtilir. Bakara suresinin 133. ayeti Yakub’un ölüm döşeğindeki sözlerini ve ailesinin Allah’a kulluk edeceğine dair cevabını aktarır."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle önce İbrahim’e yöneltilen emri, ardından onun cevabını verir. İki kez geçen “قال” (“dedi”) söz aktarımını kurar; bu sayede emir ve cevap birbirinden ayrılır."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "“أسلم” (“teslim ol”) emir biçimindedir ve Rabbinden gelen sözü aktarır. “أسلمت” (“teslim oldum”) ise İbrahim’in birinci tekil kişiyle verdiği cevaptır. “لرب العالمين” (“âlemlerin Rabbine”) ifadesi teslimiyetin yöneldiği varlığı belirtir."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "İlk “قال”ın öznesi İbrahim’dir; “له” (“ona”) zamiri İbrahim’i, “ربه” (“onun Rabbi”) ifadesindeki “-hu” eki de İbrahim’i gösterir. İlk cümledeki emir, ardından gelen “قال أسلمت” sözünde birinci tekil kişiyle cevaplanır. Son bölümdeki “لـ” edatı yönelişi bildirir; böylece cevapta teslimiyetin kime olduğu açıkça belirtilir."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Medenî — Bakara suresi genel kabulüne göre Hicretten sonra, Medine döneminde inmiştir."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v12",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-06T21:15:09.573Z"
+}
