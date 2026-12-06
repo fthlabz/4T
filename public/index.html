@@ -190,6 +190,51 @@
       .surah-field select{font-size:17px}
     }
 \n
+
+    /* 4T ana ekran: 9:16 mobil yerleşim; arka plan görseli sonradan eklenecek */
+    body:has(.home-premium:not([hidden])){background:#07080a}
+    body:has(.home-premium:not([hidden])):before{display:none}
+    main:has(.home-premium:not([hidden])){width:100%;max-width:476px;height:100dvh;min-height:100dvh;overflow:hidden;padding:0;margin:0 auto}
+    .home-premium{position:relative;width:100%;height:100dvh;min-height:100dvh;max-width:440px;margin:0 auto;overflow:hidden;padding:calc(env(safe-area-inset-top) + 24px) 22px calc(env(safe-area-inset-bottom) + 18px);gap:0;background:
+      radial-gradient(ellipse at 78% 61%,rgba(164,37,40,.23),transparent 33%),
+      radial-gradient(ellipse at 50% 90%,rgba(90,58,39,.20),transparent 42%),
+      radial-gradient(circle at 18% 16%,rgba(255,255,255,.75) 0 1px,transparent 1.5px),
+      radial-gradient(circle at 78% 24%,rgba(255,255,255,.55) 0 1px,transparent 1.5px),
+      radial-gradient(circle at 35% 38%,rgba(255,255,255,.5) 0 1px,transparent 1.5px),
+      radial-gradient(circle at 88% 45%,rgba(255,255,255,.55) 0 1px,transparent 1.5px),
+      linear-gradient(180deg,#07080a 0%,#0b0b0e 52%,#171012 100%)}
+    .home-premium:before{content:"";position:absolute;z-index:0;pointer-events:none;width:160px;height:160px;border-radius:50%;right:-12px;bottom:25%;background:radial-gradient(circle at 40% 40%,#a94b48,#6c2028 62%,rgba(90,24,30,.05) 72%);filter:blur(.3px);opacity:.62}
+    .home-premium:after{content:"";position:absolute;z-index:0;pointer-events:none;left:-5%;right:-5%;bottom:0;height:31%;background:linear-gradient(180deg,transparent,rgba(7,8,10,.35) 20%,#07080a 92%);clip-path:polygon(0 42%,5% 42%,5% 33%,8% 33%,8% 46%,12% 46%,12% 24%,15% 24%,15% 43%,19% 43%,19% 36%,22% 36%,22% 48%,27% 48%,27% 19%,29% 19%,29% 43%,34% 43%,34% 31%,37% 31%,37% 48%,43% 48%,43% 25%,46% 25%,46% 42%,50% 42%,50% 34%,54% 34%,54% 48%,60% 48%,60% 17%,63% 17%,63% 43%,68% 43%,68% 30%,72% 30%,72% 47%,77% 47%,77% 23%,80% 23%,80% 44%,85% 44%,85% 35%,89% 35%,89% 48%,94% 48%,94% 27%,97% 27%,97% 44%,100% 44%,100% 100%,0 100%)}
+    .home-premium>*{position:relative;z-index:1}
+    .home-heading{margin:0;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;line-height:1.45;letter-spacing:.015em;color:#d2d2d7;font-weight:400}
+    .home-divider{display:none}
+    .home-hero{flex:1 1 auto;min-height:0;width:100%;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .home-logo{font-size:56px;line-height:1;letter-spacing:-.045em;font-weight:400;color:#f5f5f7}
+    .home-logo .gold-letter{color:#c8a35f}
+    .home-terms{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:27px 0 0;text-align:center}
+    .home-term{min-width:0;min-height:0;padding:0 2px;margin:0;border:0;border-radius:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px}
+    .home-term span{font-size:11px;line-height:1.3;color:#f5f5f7;white-space:nowrap;font-weight:600}
+    .home-term small{font-size:9px;line-height:1.35;color:#a1a1a6;white-space:normal}
+    .home-actions{width:100%;max-width:none;flex:0 0 auto;margin:0 auto 13%;padding:0;display:flex;flex-direction:column;gap:13px}
+    .home-actions .search{width:100%;max-width:none;margin:0;padding:0}
+    .home-field{height:58px;min-height:58px;padding:0 19px;gap:12px;border:1px solid rgba(255,255,255,.19);border-radius:30px;background:rgba(20,21,24,.68);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 30px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+    .home-field-icon{font-size:21px;color:#d2d2d7}
+    .home-field input{height:100%;padding:0;text-align:left;font-size:15px;font-weight:500;color:#f5f5f7}
+    .home-field input::placeholder{color:#d2d2d7;font-weight:500}
+    .home-submit{font-size:22px;color:#c8a35f}
+    .surah-field{margin:0;background:rgba(92,74,38,.62);border-color:rgba(200,163,95,.5)}
+    .surah-field .home-field-icon{color:#f0d8a7}
+    .surah-field select{font-size:15px;text-align:left;text-align-last:left;color:#f5f5f7}
+    .surah-field select option{background:#171614;color:#f5f5f7}
+    #message{min-height:0;margin:0;padding:0;text-align:center;font-size:11px;line-height:1.4;color:#d2d2d7}
+    #message:not(:empty){padding:8px 12px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(20,21,24,.68)}
+    .home-footer-divider{display:none}
+    .home-footer{font-size:10px;line-height:1.65;color:#a1a1a6;text-align:center}
+    .home-author{margin-top:3px;color:#d2d2d7;font-weight:500}
+    .home-copyright{color:#77777e}
+    @media(max-width:370px){.home-premium{padding-left:18px;padding-right:18px}.home-term span{font-size:10px}.home-term small{font-size:8px}}
+    @media(max-height:700px){.home-heading{margin-top:0}.home-hero{min-height:0}.home-actions{margin-bottom:7%}.home-terms{margin-top:20px}}
+
     /* Ana ekran bölümleri arasında kesin boşluk; kutular birbirine değmez */
     .home-premium{gap:0}
     .home-hero{flex:0 0 auto;min-height:0;margin:24px 0 30px;padding:0}
@@ -220,10 +265,10 @@
       <section class="home-hero" aria-label="4T yaklaşımı">
         <div class="home-logo" aria-label="4T"><span>4</span><span class="gold-letter">T</span></div>
         <div class="home-terms">
-          <div class="home-term"><span>Tilavet</span><small>Kur’an’ı doğru ve güzel okumak</small></div>
-          <div class="home-term"><span>Tertil</span><small>Ölçülü ve dikkatle okumak</small></div>
-          <div class="home-term"><span>Tedebbür</span><small>Anlamı ve bağlamı üzerinde düşünmek</small></div>
-          <div class="home-term"><span>Tezekkür</span><small>Hatırlamak ve öğüt almak</small></div>
+          <div class="home-term"><span>Tilavet</span><small>Güzel okuma</small></div>
+          <div class="home-term"><span>Tertil</span><small>Ölçülü okuma</small></div>
+          <div class="home-term"><span>Tedebbür</span><small>Anlamı düşünme</small></div>
+          <div class="home-term"><span>Tezekkür</span><small>Öğüt alma</small></div>
         </div>
       </section>
       <section class="home-actions" aria-label="Kur’an arama">
