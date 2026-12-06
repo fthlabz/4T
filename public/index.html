@@ -252,7 +252,22 @@
       .home-actions{gap:26px}
       .home-footer-divider{margin-top:30px}
     }
-\n  </style>
+\n
+    /* iPhone: arama alanına dokununca otomatik yakınlaştırmayı önle ve tüm ekran zeminini eşitle */
+    html,body{width:100%;min-height:100%;background:#07080a!important;-webkit-text-size-adjust:100%}
+    body{min-height:100dvh;background:#07080a!important}
+    body:before{display:none!important}
+    main{width:100%;min-height:100dvh;background:#07080a}
+    .home-premium{height:100dvh;min-height:100dvh;background-color:#07080a}
+    .home-field input{font-size:16px!important}
+    .home-field select{font-size:16px!important}
+    .reader-view{min-height:100dvh}
+    @supports(height:100dvh){
+      main{min-height:100dvh}
+      .home-premium{height:100dvh;min-height:100dvh}
+    }
+
+  </style>
 </head>
 <body>
   <main>
