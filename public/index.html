@@ -334,7 +334,7 @@
     <nav class="reader-toolbar" id="readerToolbar" aria-label="Okuma araçları" hidden>
       <button type="button" id="readerBack"><span>‹</span><span>Geri</span></button>
       <button type="button" id="setBookmark"><span>⚑</span><span>Ayraç</span></button>
-      <button type="button" id="resumeBookmark"><span>↪</span><span>Devam</span></button>
+      <button type="button" id="resumeBookmark"><span>▶</span><span>Devam</span></button>
       <button type="button" id="fontDown"><span>A−</span><span>Küçült</span></button>
       <button type="button" id="fontUp"><span>A+</span><span>Büyüt</span></button>
       <button type="button" id="scrollTop"><span>↑</span><span>Yukarı</span></button>
@@ -363,7 +363,7 @@
     }
     function visibleVerseCard(){const cards=[...document.querySelectorAll(".verse-card")];if(!cards.length)return null;return cards.find(card=>{const r=card.getBoundingClientRect();return r.top<=150&&r.bottom>150;})||cards.reduce((best,card)=>Math.abs(card.getBoundingClientRect().top-150)<Math.abs(best.getBoundingClientRect().top-150)?card:best,cards[0]);}
     function saveReaderBookmark(){const card=visibleVerseCard();if(!card)return;const ref=card.querySelector(".verse-ref")?.textContent?.trim();if(!ref)return;const rect=card.getBoundingClientRect();const bookmark={reference:ref,offset:Math.max(0,-rect.top),savedAt:Date.now()};try{localStorage.setItem("4t-reader-bookmark",JSON.stringify(bookmark));const btn=document.getElementById("setBookmark");btn.innerHTML="<span>✓</span><span>Kaydedildi</span>";setTimeout(()=>{btn.innerHTML="<span>⚑</span><span>Ayraç</span>";},1600);}catch{}}
-    async function resumeReaderBookmark(){let bookmark;try{bookmark=JSON.parse(localStorage.getItem("4t-reader-bookmark")||"null");}catch{}if(!bookmark?.reference)return;await openAyah(bookmark.reference);requestAnimationFrame(()=>{const card=visibleVerseCard();if(card)window.scrollTo({top:window.scrollY+card.getBoundingClientRect().top+Number(bookmark.offset||0),behavior:"instant"});});}
+    async function resumeReaderBookmark(){let bookmark;try{bookmark=JSON.parse(localStorage.getItem("4t-reader-bookmark")||"null");}catch{}if(!bookmark?.reference)return;const match=String(bookmark.reference).match(/^(\d+):(\d+)$/);if(!match)return;const surah=surahs.find(item=>item.number===Number(match[1]));if(!surah)return;await openSurah(surah);requestAnimationFrame(()=>{const card=[...document.querySelectorAll(".verse-card")].find(item=>item.querySelector(".verse-ref")?.textContent?.trim()===bookmark.reference);if(card)window.scrollTo({top:window.scrollY+card.getBoundingClientRect().top+Number(bookmark.offset||0),behavior:"instant"});});}
     function changeReaderFont(delta){const y=window.scrollY;readerFontSize=Math.min(30,Math.max(16,readerFontSize+delta));document.documentElement.style.setProperty("--reader-size",readerFontSize+"px");try{localStorage.setItem("4t-reader-font-size",String(readerFontSize));}catch{}requestAnimationFrame(()=>window.scrollTo({top:y,behavior:"instant"}));}
     document.getElementById("readerBack").addEventListener("click",showHome);
     document.getElementById("readerHome").addEventListener("click",showHome);
