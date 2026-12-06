@@ -14,7 +14,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(3600, Math.max(2800, Number(process.env.AI_MAX_TOKENS || 3200)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-06-v11";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-06-v12";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -364,15 +364,14 @@ KESİN SINIR:
 
 1. KELİME KELİME ANLAM:
 - Ayetteki bütün Arapça kelimeleri, ayetteki sıralarıyla tek tek yaz; hiçbir kelimeyi atlama.
-- Her kelimenin karşısına, kelimenin bu biçimi için güvenilir klasik Arapça sözlüklerde (özellikle Lisânü’l-Arab, Tâcü’l-Arûs, Müfredât ve temel sözlükler) kayıtlı bütün temel ve gerçek Türkçe anlam karşılıklarını yaz. Birden fazla anlamı varsa yalnızca ayette kullanılan anlamı seçip diğerlerini gizleme; anlam çeşitliliğini göster.
-- Anlamları kökün bütün türevleriyle karıştırma. Yalnızca incelenen kelimenin biçimine ve sözlük kayıtlarına ait anlamları ver. Aynı kökten gelen fakat bu kelimeye ait olmayan anlamları ekleme.
-- Her anlamın gerçekten sözlükte karşılığı bulunmalı. Tahmin, serbest çağrışım, tefsir yorumu veya sırf anlam listesi uzasın diye eklenmiş karşılık üretme. Bir karşılık tartışmalıysa kesin anlam gibi sunma.
-- "Tanrı" kelimesini hiçbir bölümde, hiçbir bağlamda kullanma. الله ve Allah için yalnızca "Allah" yaz; başka hiçbir karşılık kullanma. بالله gibi çekimli kullanımlarda da Allah'a / Allah ile gibi Arapça dilbilgisine uygun karşılık ver.
-- الصلاة gibi çok anlamlı kelimelerde sözlüklerde doğrulanan anlam çeşitlerini (ör. namaz/ibadet, dua/yakarış ve ilgili diğer gerçek sözlük anlamları) ayrı ayrı göster. الزكاة gibi kelimelerde de doğrulanmış sözlük anlamlarını (ör. zekât, arınma/temizlenme, artma/bereket) atlama. Örnekleri otomatik kalıp olarak uygulama; her kelimeyi kendi sözlük kayıtlarına göre incele. "Destek" gibi bir karşılık ancak incelenen kelimenin bu biçimi için güvenilir sözlük dayanağı varsa eklenebilir.
-- Biçim: Arapça kelime — Türkçe sözlük anlamları.
-- Kelimenin bu ayetteki bağlama uygun karşılığını, sözlük anlamları listesinden ayrı ve kısa biçimde belirt; bağlamda kullanılmayan anlamları ayette geçiyormuş gibi gösterme.
-- Bu bölümde yalnızca kelime ve karşılıkları bulunsun. Tefsir, cümle yorumu, uzun gramer açıklaması veya başka ayetlere çapraz bağlantı ekleme.
-
+- Her kelimenin karşısına yalnızca o kelimenin biçimi için güvenilir klasik Arapça sözlüklerde (özellikle Lisânü’l-Arab, Tâcü’l-Arûs, Müfredât ve temel sözlükler) doğrulanabilen gerçek Türkçe anlamlarını yaz.
+- Bir kelimenin birden fazla gerçek sözlük anlamı varsa bunları aynı satırda virgülle ayırarak göster. Anlamları kökün bütün türevleriyle karıştırma; aynı kökten gelen fakat incelenen kelime biçimine ait olmayan anlamları ekleme.
+- Tahmin, serbest çağrışım, tefsir yorumu veya sırf listeyi uzatmak için anlam üretme. Sözlük dayanağı bulunmayan karşılığı yazma.
+- "Tanrı" kelimesini hiçbir bölümde kullanma. الله ve Allah için yalnızca "Allah" yaz. بالله gibi çekimli biçimleri "Allah'a", "Allah ile" gibi doğru Türkçe karşılıklarla ver.
+- الصلاة ve الزكاة gibi kelimelerde doğrulanmış sözlük anlamlarının gerçek çeşitliliğini göster; örnekleri otomatik kalıp olarak uygulama. Her kelimeyi kendi biçimine ve sözlük kayıtlarına göre değerlendir.
+- Kesin biçim: "Arapça kelime — Türkçe anlam 1, Türkçe anlam 2, Türkçe anlam 3".
+- "Bu ayetteki karşılığı", "bağlamdaki anlamı", "burada şu anlama gelir" gibi ikinci bir açıklama veya etiket kesinlikle yazma. Her kelimenin anlamlarını bir kez ver; aynı anlamı başka ifadeyle tekrar etme.
+- Bu bölümde yalnızca kelime ve Türkçe anlamları bulunsun. Açıklama cümlesi, tefsir, gramer, bağlam yorumu veya başka ayet bağlantısı ekleme.
 2. AYETİN KONUSU VE KUR'AN'DA ÇAPRAZ BAĞLAM:
 - Önce ayetin ana konusunu ve ele aldığı meseleyi bir-iki cümleyle belirle.
 - Ardından bu konunun Kur'an'ın başka sure ve ayetlerinde nerelerde ele alındığını araştır. Çapraz bağlam kelimelerin birebir tekrarını listelemek değildir; ayetin konusu ve düşünce akışı bakımından gerçek ilişkili ayetleri bul.
