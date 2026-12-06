@@ -14,7 +14,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(3600, Math.max(2800, Number(process.env.AI_MAX_TOKENS || 3200)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-06-v9";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-06-v10";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -207,7 +207,7 @@ async function readArchive(reference) {
   if (!response.ok) throw new Error(`Arşiv okunamadı (GitHub ${response.status}).`);
   const file = await response.json();
   const document = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
-  if (document.analysisSchemaVersion !== ANALYSIS_SCHEMA_VERSION) return null;
+  // Şema sürümü farklı olsa da geçerli mevcut kayıtlar korunur ve yeniden AI'ya gönderilmez.
   const allowed = ["kelime_kelime_anlam","ayet_konusu_capraz_baglam","siyak_sibak","dil_bilimi","inis_bilgisi"];
   const sections = {};
   for (const key of allowed) if (document.sections && Object.prototype.hasOwnProperty.call(document.sections, key)) sections[key] = document.sections[key];
@@ -218,26 +218,21 @@ async function saveArchive(reference, document) {
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${archivePath(reference)}`;
   const headers = { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GITHUB_TOKEN}` };
   const existing = await fetch(`${url}?ref=${encodeURIComponent(ARCHIVE_BRANCH)}`, { headers });
-  let existingSha = null;
   if (existing.ok) {
-    const file = await existing.json();
-    const previous = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
-    if (previous.analysisSchemaVersion === ANALYSIS_SCHEMA_VERSION) {
-      const error = new Error("Bu ayetin güncel arşiv kaydı zaten var; mevcut kayıt korunuyor.");
-      error.status = 409;
-      throw error;
-    }
-    existingSha = file.sha;
+    // Herhangi bir kayıt varsa üzerine yazma. Eski şema, yeni şema veya bozuk JSON fark etmeksizin
+    // kullanıcının arşiv verisi otomatik olarak değiştirilmez.
+    const error = new Error("Bu ayet için arşivde zaten bir dosya var; mevcut kayıt korunuyor.");
+    error.status = 409;
+    throw error;
   } else if (existing.status !== 404) {
     throw new Error("Arşivde mevcut kayıt kontrol edilemedi.");
   }
   try {
     const body = {
-      message: existingSha ? `Refresh Quran research ${reference} to ${ANALYSIS_SCHEMA_VERSION}` : `Add Quran research ${reference}` ,
+      message: `Add Quran research ${reference} (${ANALYSIS_SCHEMA_VERSION})`,
       content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
       branch: ARCHIVE_BRANCH
     };
-    if (existingSha) body.sha = existingSha;
     await githubRequest(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   } catch (error) {
     if (error.status === 422) {
@@ -377,11 +372,16 @@ KESİN SINIR:
 - Kendi sure içi bağlamını esas al; metnin desteklemediği bir akış uydurma.
 
 4. DİL BİLİMİ VE ANLAMIN AÇIKLANMASI:
-- Bu bölüm Arapça gramer dersi değildir. Ayetin daha doğru anlaşılmasını sağlayan dil özelliklerini sade Türkçeyle açıkla.
-- Özne, zamir, tekil/çoğul, vurgu, kelime sırası, bir kelimenin Türkçede tek karşılığa sığmayan anlamı veya cümle kuruluşu anlamı etkiliyorsa bunları kısa ve anlaşılır şekilde açıkla.
-- Örneğin "Biz yarattık" ifadesindeki "biz" kullanımının bağlama göre azamet ve kudret bildiren anlatım olabileceğini, mutlaka birden fazla varlık anlamına gelmediğini herkesin anlayacağı şekilde açıkla.
-- Sarf/nahiv terimlerini sıralama; okuyucunun bilmediği Arapça terimleri kullanma. Gerekirse terimi Türkçeye çevirerek bir cümlede açıkla.
-- Yalnızca ayetin anlamını gerçekten aydınlatan dil özelliklerini seç. Zoraki açıklama ekleme.
+- Bu bölüm diğer bölümlerden daha ayrıntılı olabilir; fakat Arapça bilmeyen bir okuyucunun anlayacağı açık Türkçeyle yazılmalıdır. Gramer dersi veya terim listesi üretme.
+- Ayetteki anlamı belirleyen Arapça kelime ve ifadeleri tek tek incele. Her açıklamada önce Arapça kelime/ifade, sonra Türkçe temel karşılığı, ardından bu kullanımın ayetin anlamına katkısı anlatılsın.
+- Fiilin temel anlamını, gerekiyorsa eylemin nasıl gerçekleştiğini, özne ile nesne arasındaki ilişkiyi ve cümlede kime/neye gönderme yapıldığını açıkla.
+- Zamir, tekil-çoğul, belirli-belirsiz ifade, emir-haber anlatımı, olumsuzluk, vurgu, bağlaç ve kelime sırası anlamı gerçekten etkiliyorsa ayrı ayrı açıkla.
+- Bir Arapça kelimenin Türkçede tek sözcükle karşılanamayan anlam katmanları varsa, sözlük anlamıyla ayetteki bağlama uygun anlamı birbirinden ayır.
+- Aynı kökten gelen kelimelerin anlam ilişkisini ancak ayetin ifadesini açıklamaya doğrudan katkı sağlıyorsa belirt. Kök hakkında doğrulanmamış etimoloji veya varsayım üretme.
+- Türkçeye kelimesi kelimesine çevrildiğinde oluşan anlam ile doğal Türkçe karşılığın farkı önemliyse ikisini göster ve nedenini açıkla.
+- Her tespitin ayette hangi kelimeye/ifadeye dayandığı açıkça görülsün. Arapça metinde bulunmayan bir unsur üzerinden açıklama yapma.
+- Dil özelliği anlamı değiştirmiyorsa sırf bölüm dolsun diye açıklama ekleme. Emin olmadığın dilbilgisel iddiayı yazma.
+- Hedef: okuyucu ayetin hangi kelime ve cümle tercihlerinin anlamı nasıl kurduğunu adım adım anlayabilsin; yalnızca genel bir meal tekrarı okumasın.
 
 5. İNİŞ BİLGİSİ:
 - Sure ve ayetin iniş sınıflandırmasını tek, kısa ve doğrudan cümleyle yaz.
@@ -409,7 +409,7 @@ YALNIZCA geçerli JSON döndür. Şema:
   "kelime_kelime_anlam":[{"heading":"Kelime kelime anlam","content":"..."}],
   "ayet_konusu_capraz_baglam":[{"heading":"Ayetin konusu","content":"..."},{"heading":"Kur'an'da çapraz bağlam","content":"..."}],
   "siyak_sibak":[{"heading":"Öncesindeki ayetler","content":"..."},{"heading":"İncelenen ayet","content":"..."},{"heading":"Sonrasındaki ayetler","content":"..."}],
-  "dil_bilimi":[{"heading":"Dil bilimi ve anlamın açıklanması","content":"..."}],
+  "dil_bilimi":[{"heading":"Dil bilimi ve anlamın açıklanması","content":"..."},{"heading":"Kelime ve ifade incelemesi","content":"..."},{"heading":"Cümle yapısı ve anlam etkisi","content":"..."}],
   "inis_bilgisi":[{"heading":"Mekki / Medeni","content":"..."},{"heading":"İniş sebebi","content":"..."}]
  }
 }`;
