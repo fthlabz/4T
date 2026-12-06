@@ -227,7 +227,7 @@
     .surah-field select{font-size:15px;text-align:left;text-align-last:left;color:#f5f5f7}
     .surah-field select option{background:#171614;color:#f5f5f7}
     #message{min-height:0;margin:0;padding:0;text-align:center;font-size:11px;line-height:1.4;color:#d2d2d7}
-    #message:not(:empty){padding:8px 12px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(20,21,24,.68)}
+    #message:not(:empty){position:relative;padding:9px 12px 9px 25px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(20,21,24,.68);display:inline-block;align-self:center} #message:not(:empty):before{content:"";position:absolute;left:11px;top:50%;width:7px;height:7px;transform:translateY(-50%);border-radius:50%;background:#2ecc71;box-shadow:0 0 8px rgba(46,204,113,.55)}
     .home-footer-divider{display:none}
     .home-footer{font-size:10px;line-height:1.65;color:#a1a1a6;text-align:center}
     .home-author{margin-top:3px;color:#d2d2d7;font-weight:500}
@@ -278,7 +278,7 @@
             <input id="reference" type="text" inputmode="text" autocapitalize="sentences" autocomplete="off" placeholder="Ayet ara" aria-label="Sure adı ve ayet numarası">
             <button class="home-submit" aria-label="Ara" type="submit">→</button>
           </div>
-          <div id="message" role="status"></div>
+          <div id="message" role="status">Ayet metni ve meal kaynağı yüklendi.</div>
         </form>
         <div class="home-field surah-field">
           <span class="home-field-icon" aria-hidden="true">☷</span>
