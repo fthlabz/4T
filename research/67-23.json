@@ -1,0 +1,65 @@
+{
+  "reference": "67:23",
+  "arabic": "‏‏ ‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "قُلْ — söyle, de\nهُوَ — o\nالَّذِي — o kimse ki, o şey ki\nأَنْشَأَكُمْ — sizi var etti, sizi meydana getirdi\nوَجَعَلَ — ve yaptı, ve kıldı\nلَكُمْ — sizin için, size\nالسَّمْعَ — işitme, işitme duyusu\nوَالْأَبْصَارَ — ve görmeler, gözler\nوَالْأَفْئِدَةَ — ve kalpler, gönüller\nقَلِيلًا — az, az miktarda\nمَا — ne, şey; (bazı kullanımlarda) -dığı/-diği\nتَشْكُرُونَ — şükredersiniz, teşekkür edersiniz"
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, insanların var edilmesini ve işitme, görme ve kalp yetilerinin kendilerine verilmesini hatırlatır. Ardından şükrün azlığından söz eder."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Nahl suresinin 78. ayeti, insanın bilgisiz durumda dünyaya gelişini ve kendisine işitme, görme ve gönüller verilmesini birlikte anar. Secde suresinin 9. ayeti de insanın yaratılışından sonra işitme, görme ve gönüllerin verilmesini bildirir. Müminûn suresinin 78. ayeti bu duyuları veren Allah'ı anarak şükür temasını ele alır."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Öncesindeki ayetler",
+        "content": "Mülk suresinin 20–22. ayetlerinde insanı koruyacak veya rızıklandıracak gücün kime ait olduğu sorulur; ardından doğru yolda yürüyenle yüzüstü yürüyen kişi karşılaştırılır. Bu sorular, insanın durumunu ve sahip olduğu imkânları düşünmeye zemin hazırlar."
+      },
+      {
+        "heading": "İncelenen ayet",
+        "content": "Mülk suresinin 23. ayeti, insanın var edilişini ve kendisine verilen işitme, görme ve kalp yetilerini hatırlatarak önceki soruların odağını insanın yaratılışına ve sahip olduğu imkânlara çevirir."
+      },
+      {
+        "heading": "Sonrasındaki ayetler",
+        "content": "Mülk suresinin 24. ayeti, insanların yeryüzüne yayılmasını ve Allah'a döndürülmelerini anarak konuyu varoluştan dönüşe taşır. Mülk suresinin 25–27. ayetlerinde inkârcıların vaat edilen şeyin ne zaman gerçekleşeceğini sormaları ve onu yakında görmeleri anlatılır."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle, önce dinleyiciye bir şeyi söylemesini bildiren kısa bir sözle başlar; ardından insanı var eden ve ona yetiler veren özne tanıtılır. Son kısım, şükür eyleminin azlığını belirterek önceki bilgilerin cümledeki sonucunu öne çıkarır."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«هُوَ الَّذِي» ifadesi, ardından gelen fiilleri aynı özneye bağlar. «أَنْشَأَكُمْ» ve «جَعَلَ لَكُمْ» birlikte, insanın var edilmesiyle ona yetilerin verilmesini anlatır. «السَّمْعَ وَالْأَبْصَارَ وَالْأَفْئِدَةَ» sıralaması üç yetiyi art arda belirtir. «قَلِيلًا مَا» ifadesi, şükretme eyleminin azlığını vurgular."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«هُوَ» ile gösterilen özne, «أَنْشَأَكُمْ» fiilindeki «كُمْ» ekiyle muhataplara yönelir: yaratılanlar onlardır. «وَ» bağlacı, yetilerin verilmesini var edilme anlatımına ekler. Son fiildeki çoğul hitap da doğrudan muhataplara yöneliktir. «قَلِيلًا»nın şükretme bildiriminden önce gelmesi, miktar azlığını öne çıkarır."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Mekkî — Hicretten önce, Mekke döneminde inmiştir. Bu sınıflandırma Mülk suresinin genel kabulüne göredir."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v12",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-06T12:19:01.209Z"
+}
