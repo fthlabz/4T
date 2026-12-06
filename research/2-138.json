@@ -1,0 +1,65 @@
+{
+  "reference": "2:138",
+  "arabic": "‏‏‏‏ ‏‏ ‏‏‏ ‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏ ‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "صِبْغَةُ — boyama, boya, renk\nاللَّهِ — Allah\nوَمَنْ — ve kim, ve kimse\nأَحْسَنُ — daha güzel, daha iyi\nمِنْ — -den, -dan\nاللَّهِ — Allah\nصِبْغَةً — boyama, boya, renk\nوَنَحْنُ — ve biz\nلَهُ — O’na, O’nun için\nعَابِدُونَ — kulluk edenler, ibadet edenler"
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, Allah’a ait “boya/renk” ifadesini kullanır; ardından Allah’ı bu nitelikte eşsiz olarak anar ve konuşanların O’na kulluk ettiğini bildirir."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Bakara suresinin 136. ayeti, Allah’a ve peygamberlere indirilenlere inanmayı, peygamberler arasında ayrım yapmamayı dile getirir. Bakara suresinin 139. ayeti Allah’ın herkesin Rabbi olduğunu ve insanların kendi yaptıklarından sorumlu olduğunu vurgular. Âl-i İmrân suresinin 84. ayeti de peygamberlere verilenlere inanma konusunu ele alır."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Öncesindeki ayetler",
+        "content": "Bakara suresinin 136. ayeti, müminlerin Allah’a ve peygamberlere indirilenlere inandıklarını söyler; 137. ayet ise bu inancı kabul edenlerle karşı çıkanların durumunu karşılaştırır. İncelenen ayetteki kulluk bildirimi bu inanç anlatımını sürdürür."
+      },
+      {
+        "heading": "İncelenen ayet",
+        "content": "Bakara suresinin 138. ayeti, önceki ayetlerde dile getirilen inanç beyanının ardından Allah’a kulluk edildiğini ifade eder."
+      },
+      {
+        "heading": "Sonrasındaki ayetler",
+        "content": "Bakara suresinin 139. ayeti Allah’ın ortak Rab oluşunu ve insanların kendi işlerinden sorumlu olduğunu dile getirir. Bakara suresinin 140. ayeti, İbrahim ve diğer ataların dinî aidiyetine ilişkin iddialara cevap verir."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle, “صِبْغَةُ اللَّهِ” ifadesiyle bir adlandırma yapar; ardından “وَمَنْ أَحْسَنُ مِنَ اللَّهِ صِبْغَةً” sorusuyla bu adlandırmayı üstünlük vurgusuyla sürdürür. “وَنَحْنُ لَهُ عَابِدُونَ” bölümü ise konuşanların tutumunu bildirir."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "“صِبْغَةُ اللَّهِ” tamlamasında “صِبْغَة” Allah’a bağlanmıştır. “أَحْسَنُ مِنَ اللَّهِ صِبْغَةً” ifadesi, “boya/renk bakımından Allah’tan daha güzel kim?” biçiminde bir soru kurar. “لَهُ عَابِدُونَ” ifadesinde “له”, kulluğun yöneldiği kişiyi gösterir."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "“مَنْ” ile kurulan soru, ardından gelen “مِنَ اللَّهِ” karşılaştırmasıyla üstünlük anlamı kazanır. Son bölümde “نَحْنُ” açıkça “biz” öznesini belirtir; “عَابِدُونَ” çoğul biçimi bu özneyle uyumludur. “وَ” bağlacı önceki ifadeyi konuşanların kulluk beyanına bağlar."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Medenî — Bakara suresi Medenî kabul edilir; Hicretten sonra, Medine döneminde inmiştir."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v12",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-06T21:18:46.611Z"
+}
