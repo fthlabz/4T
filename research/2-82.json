@@ -1,0 +1,65 @@
+{
+  "reference": "2:82",
+  "arabic": "‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "وَالَّذِينَ — ve o kimseler, ve onlar\nآمَنُوا — inandılar, güven duydular\nوَعَمِلُوا — ve yaptılar, ve işlediler\nالصَّالِحَاتِ — iyi işler, doğru işler\nأُولَئِكَ — işte onlar, onlar\nأَصْحَابُ — arkadaşlar, yoldaşlar, sahipler\nالْجَنَّةِ — bahçe, cennet\nهُمْ — onlar, kendileri\nفِيهَا — onun içinde, orada\nخَالِدُونَ — kalıcı olanlar, sürekli kalanlar"
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, iman edip iyi işler yapanların cennetle ilişkilendirildiğini ve orada kalıcı olacaklarını bildirir."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Bakara suresinin 25. ayeti, iman edip iyi işler yapanlara cennetleri müjdeler ve orada kalışlarından söz eder. Nisâ suresinin 57. ayeti, iman edip iyi işler yapanların cennetlere konulmasını ve orada kalıcı oluşunu ele alır. Kehf suresinin 107–108. ayetleri de iman edip iyi işler yapanların cennetle karşılanmasını ve orada kalıcı kalmasını anlatır."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Öncesindeki ayetler",
+        "content": "Bakara suresinin 81. ayeti, kötülük işleyip günahı kendisini kuşatanların ateş ehli olacağını söyler. Bakara suresinin 82. ayeti bu anlatımın karşısına iman edip iyi işler yapanları ve cennetle ilgili sonucu koyar."
+      },
+      {
+        "heading": "İncelenen ayet",
+        "content": "Bakara suresinin 82. ayeti, önceki ayetteki olumsuz sonucun karşısında iman ve iyi işler yapanları anarak onların cennet ehli olduğunu ve orada kalıcı kalacağını bildirir."
+      },
+      {
+        "heading": "Sonrasındaki ayetler",
+        "content": "Bakara suresinin 83. ayeti, İsrailoğullarından alınan sözü ve bu sözde yer alan yükümlülükleri aktarır; ardından onların çoğunun yüz çevirdiğini belirtir. Böylece anlatım, 81–82. ayetlerdeki sonuçlardan bir ahit ve ona verilen karşılığa geçer."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle, «وَالَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ» ifadesiyle bir grubu tanımlar; «أُولَئِكَ أَصْحَابُ الْجَنَّةِ» ile bu grubun niteliğini bildirir. Son bölüm, «هُمْ فِيهَا خَالِدُونَ», cennetle ilişkili kalıcılığı açıkça vurgular."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«آمَنُوا وَعَمِلُوا» iki eylemi birlikte anar; böylece cümlenin tanımladığı grupta hem iman hem de iyi işler yapma niteliği bulunur. «أَصْحَابُ الْجَنَّةِ» ifadesi bu grubu cennet ehli olarak niteler. «فِيهَا» zamirindeki “-ها” eki, önce geçen cennete gönderme yapar."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«وَالَّذِينَ» ile başlayan ifade, cümlenin hakkında hüküm verdiği kişileri öne çıkarır; «آمَنُوا» ve «عَمِلُوا» bu kişilerin eylemleridir. Ardından gelen «أُولَئِكَ» bu gruba işaret ederek haber kısmını başlatır. «هُمْ» zamiri cennet ehli oluşunu yeniden vurgular; «خَالِدُونَ» ise onların oradaki durumunu bildirir."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Medenî — Bakara suresi genel kabulüne göre hicretten sonra, Medine döneminde inmiştir."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v12",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-06T20:43:17.466Z"
+}
