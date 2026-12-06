@@ -1,0 +1,65 @@
+{
+  "reference": "2:121",
+  "arabic": "‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "الذين — o kimseler, onlar\nآتيناهم — onlara verdik, onlara bağışladık\nالكتاب — kitap, yazılı belge\nيتلونه — onu okurlar, onu tilavet ederler\nحق — gerçek, hak, gereği gibi\nتلاوته — onun okunması, onun tilaveti\nأولئك — işte onlar, onlar\nيؤمنون — inanırlar, iman ederler\nبه — ona, onunla\nومن — ve kim, kim ise\nيكفر — inkâr eder, inanmaz\nبه — onu, ona\nفأولئك — işte onlar, o hâlde onlar\nهم — onlar\nالخاسرون — kaybedenler, zarara uğrayanlar"
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, kendilerine kitap verilenlerin onu gerektiği gibi okuyup ona inanmalarından söz eder. Ardından, kitaba karşı çıkanları kaybedenler olarak niteler."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Bakara suresinin 2. ayeti, bu kitabın Allah’a karşı duyarlı olanlar için yol gösterici oluşundan söz eder. Bakara suresinin 4. ayeti, önceki vahiylere ve ahirete inancı da iman kapsamına alır. Âl-i İmrân suresinin 199. ayeti, kitap verilenler arasından Allah’a ve kendilerine indirilene inananları anar. Bu ayetler, vahye inanma ve kitapla ilişki temasını farklı yönlerden ele alır."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Öncesindeki ayetler",
+        "content": "Bakara suresinin 120. ayetinde, Peygamber’e başkalarının isteklerine uymaması ve Allah’ın yol göstericiliğine bağlı kalması söylenir. 121. ayet, kitapla ilişkide inanç ve inkâr arasındaki ayrımı ortaya koyarak bu konu akışını sürdürür."
+      },
+      {
+        "heading": "İncelenen ayet",
+        "content": "Bakara suresinin 121. ayeti, kendilerine kitap verilenlerin onu doğru biçimde okuyup ona inanmalarını, inkâr edenlerin ise kaybedenler arasında kalmasını dile getirir."
+      },
+      {
+        "heading": "Sonrasındaki ayetler",
+        "content": "Bakara suresinin 122. ayeti İsrailoğullarına verilen nimetleri hatırlatır. Bakara suresinin 123. ayeti ise kimsenin başkası adına karşılık göremeyeceği ve yardım bulamayacağı günü hatırlatarak uyarıyı sürdürür."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle önce kitapla olumlu ilişki kuran bir grubu tanımlar; ardından karşıt bir ihtimali, kitaba inanmamayı ve bunun sonucunu bildirir. Böylece iki durum arasındaki karşıtlık cümle sırasıyla belirginleşir."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "يتلونه حق تلاوته ifadesi, okumayı حق ile niteler; bu niteleme okumanın niteliğini vurgular. أولئك يؤمنون به ifadesinde önce gösterilen grup belirtilir, ardından onların kitaba ilişkin tutumu verilir. ومن يكفر به ifadesi ise aynı konuya karşıt bir durumu başlatır."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "الذين ile başlayan bölüm çoğul bir grubu tanımlar; يتلونه fiilindeki ـه zamiri kitaba gönderme yapar. ومن يكفر به yapısındaki من, koşul anlamı taşıyarak “kim inkâr ederse” yapısını kurar. فأولئك هم الخاسرون bölümünde فَ önceki koşulun sonucunu bağlar; هم zamiri de hükmü vurgular."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Medenî — Bakara suresi genel kabulüne göre Hicretten sonra, Medine döneminde inmiştir."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v12",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-06T21:07:34.157Z"
+}
