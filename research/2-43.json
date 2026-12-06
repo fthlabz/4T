@@ -1,0 +1,65 @@
+{
+  "reference": "2:43",
+  "arabic": "‏‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "وَأَقِيمُوا — ve yerine getirin, ve dosdoğru kılın\nالصَّلَاةَ — namaz, dua\nوَآتُوا — ve verin, ve sunun\nالزَّكَاةَ — zekât, arınma\nوَارْكَعُوا — ve rükû edin, ve eğilin\nمَعَ — ile, birlikte\nالرَّاكِعِينَ — rükû edenler, eğilenler"
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, namazı yerine getirme, zekâtı verme ve rükû edenlerle birlikte bulunma konularını art arda dile getirir."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Bakara suresinin 110. ayeti namazı yerine getirme ve zekât verme konularını yeniden birlikte anarak bunların yanında iyi davranışların da önemini belirtir. Hac suresinin 77. ayeti rükû ve secdeyi Allah'a kulluk etme çağrısı içinde anar. Tevbe suresinin 71. ayeti de namaz ve zekâtı müminlerin ortak nitelikleri arasında sayar."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Öncesindeki ayetler",
+        "content": "Bakara suresinin 40-42. ayetlerinde İsrailoğullarına verilen nimet ve ahde ilişkin hatırlatmaların ardından, vahye inanma ve gerçeği gizlememe çağrısı yer alır. Bakara suresinin 43. ayeti bu hitabın devamında ibadetle ilgili buyrukları sıralar."
+      },
+      {
+        "heading": "İncelenen ayet",
+        "content": "Bakara suresinin 43. ayeti, önceki ayetlerdeki çağrıyı namaz, zekât ve rükû ifadeleriyle sürdürür; sonundaki “rükû edenlerle birlikte” ifadesi bu eylemleri ortak bir katılımla ilişkilendirir."
+      },
+      {
+        "heading": "Sonrasındaki ayetler",
+        "content": "Bakara suresinin 44. ayeti, insanlara iyiliği söyleyip kendini unutma durumunu gündeme getirir ve kitap okunurken düşünmeye çağırır. Böylece konu, 43. ayette sıralanan eylemlerden söz ile davranış arasındaki ilişkiye geçer."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Ayet, art arda gelen üç emirle kurulur: namazı yerine getirme, zekâtı verme ve rükû etme. Son ifade, rükû eylemini tek başına değil, bu eylemi yapanlarla birlikte gerçekleştirme yönünde tamamlar."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«أَقِيمُوا الصَّلَاةَ» ifadesinde «أقيموا» eylemi, «الصلاة» ise eylemin yöneldiği şeyi bildirir. «آتُوا الزَّكَاةَ» yapısı verme eylemini zekâta bağlar. «مَعَ الرَّاكِعِينَ» ifadesindeki «مع» birlikte olma ilişkisi kurar; «الراكعين» bu ilişkinin kurulduğu grubu belirtir."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "Emirler çoğul muhataba yöneltilmiştir; Türkçedeki “-ın/-in” biçimi bu yönelişi karşılar. «وَ» bağlacı buyrukları birbirine ekler. Son bölümde «مع» edatı rükû edenleri eylemin birlikte gerçekleştirildiği grup olarak gösterir. Ayette olumsuzluk yapısı yoktur."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Medenî — Hicretten sonra, Medine döneminde inmiştir. Bu, Bakara suresinin genel sınıflandırmasıdır."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v12",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-06T20:15:41.114Z"
+}
