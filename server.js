@@ -174,9 +174,17 @@ function publicVerse(verse) {
     sourceCommit: KFGQPC_COMMIT
   };
 }
+function replaceForbiddenTerm(value) {
+  if (typeof value === "string") return value.replace(/\bTanrı\b/gi, "Allah");
+  if (Array.isArray(value)) return value.map(replaceForbiddenTerm);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, replaceForbiddenTerm(item)]));
+  }
+  return value;
+}
 function archivePath(reference) {
   const [surah, ayah] = reference.split(":").map(Number);
-  return `archives/${surah}/${ayah}.json`;
+  return `research/${surah}-${ayah}.json`;
 }
 async function githubRequest(url, options = {}) {
   const token = process.env.GITHUB_TOKEN;
@@ -353,7 +361,7 @@ KESİN SINIR:
 - Her kelimenin karşısına, kelimenin bu biçimi için güvenilir klasik Arapça sözlüklerde (özellikle Lisânü’l-Arab, Tâcü’l-Arûs, Müfredât ve temel sözlükler) kayıtlı bütün temel ve gerçek Türkçe anlam karşılıklarını yaz. Birden fazla anlamı varsa yalnızca ayette kullanılan anlamı seçip diğerlerini gizleme; anlam çeşitliliğini göster.
 - Anlamları kökün bütün türevleriyle karıştırma. Yalnızca incelenen kelimenin biçimine ve sözlük kayıtlarına ait anlamları ver. Aynı kökten gelen fakat bu kelimeye ait olmayan anlamları ekleme.
 - Her anlamın gerçekten sözlükte karşılığı bulunmalı. Tahmin, serbest çağrışım, tefsir yorumu veya sırf anlam listesi uzasın diye eklenmiş karşılık üretme. Bir karşılık tartışmalıysa kesin anlam gibi sunma.
-- Allah'ın özel ismi olan الله yalnızca "Allah" diye yazılmalı; hiçbir durumda "Tanrı" karşılığı kullanılmamalı. بالله gibi çekimli kullanımlarda da Allah'a / Allah ile gibi Arapça dilbilgisine uygun karşılık ver.
+- "Tanrı" kelimesini hiçbir bölümde, hiçbir bağlamda kullanma. الله ve Allah için yalnızca "Allah" yaz; başka hiçbir karşılık kullanma. بالله gibi çekimli kullanımlarda da Allah'a / Allah ile gibi Arapça dilbilgisine uygun karşılık ver.
 - الصلاة gibi çok anlamlı kelimelerde sözlüklerde doğrulanan anlam çeşitlerini (ör. namaz/ibadet, dua/yakarış ve ilgili diğer gerçek sözlük anlamları) ayrı ayrı göster. الزكاة gibi kelimelerde de doğrulanmış sözlük anlamlarını (ör. zekât, arınma/temizlenme, artma/bereket) atlama. Örnekleri otomatik kalıp olarak uygulama; her kelimeyi kendi sözlük kayıtlarına göre incele. "Destek" gibi bir karşılık ancak incelenen kelimenin bu biçimi için güvenilir sözlük dayanağı varsa eklenebilir.
 - Biçim: Arapça kelime — Türkçe sözlük anlamları.
 - Kelimenin bu ayetteki bağlama uygun karşılığını, sözlük anlamları listesinden ayrı ve kısa biçimde belirt; bağlamda kullanılmayan anlamları ayette geçiyormuş gibi gösterme.
@@ -452,7 +460,7 @@ YALNIZCA geçerli JSON döndür. Şema:
     const raw = payload.choices?.[0]?.message?.content;
     if (typeof raw !== "string" || !raw.trim()) { const finish = payload.choices?.[0]?.finish_reason || "bilinmiyor"; const usage = payload.usage?.completion_tokens; throw new Error(`AI yanıtı boş döndü (finish_reason: ${finish}${usage != null ? `, completion_tokens: ${usage}` : ""}).`); }
     const cleaned = raw.replace(/^\`\`\`(?:json)?\s*/i, "").replace(/\`\`\`\s*$/, "");
-    const document = JSON.parse(cleaned);
+    const document = replaceForbiddenTerm(JSON.parse(cleaned));
     if (!document || typeof document !== "object" || !document.sections) throw new Error("AI analiz çıktısının yapısı geçersiz.");
     delete document.translation;
     document.analysisSchemaVersion = ANALYSIS_SCHEMA_VERSION;
