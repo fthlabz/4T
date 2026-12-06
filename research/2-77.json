@@ -1,0 +1,65 @@
+{
+  "reference": "2:77",
+  "arabic": "‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "أَوَلَا — öyle değil mi, yoksa ... değil mi\nيَعْلَمُونَ — bilirler, öğrenirler\nأَنَّ — ki, şüphesiz\nاللَّهَ — Allah'ı, Allah'ın\nيَعْلَمُ — bilir\nمَا — şey, ne\nيُسِرُّونَ — gizlerler, içlerinde saklarlar\nوَمَا — ve şey, ve ne\nيُعْلِنُونَ — açıklarlar, açığa vururlar"
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, insanların gizlediklerinin de açıkladıklarının da Allah tarafından bilindiğini bildirir. Önceki ayette geçen konuşmaların gizli kalmayacağı düşüncesini sürdürür."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Âl-i İmrân suresinin 29. ayeti, insanların içlerinde sakladıklarını ve açıkladıklarını Allah'ın bildiğini söyler. En'âm suresinin 3. ayeti de yerde ve gökte olanların, gizli ve açık durumların Allah'ın bilgisi içinde olduğunu belirtir."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Öncesindeki ayetler",
+        "content": "Bakara suresinin 75. ayeti, Allah'ın sözünü işitip anladıktan sonra onu değiştiren bir kesimden söz eder. 76. ayet, onların inananlarla ve kendi aralarında konuşmalarını aktarır; incelenen ayet, gizli ve açık sözlerin Allah'ın bilgisinden saklanamayacağını vurgulayarak bu akışı tamamlar."
+      },
+      {
+        "heading": "İncelenen ayet",
+        "content": "Bakara suresinin 77. ayeti, önceki ayette anlatılan konuşmaların ardına Allah'ın her şeyi bilmesini koyar. Böylece insanların gizledikleriyle açıkladıkları arasındaki ayrımın Allah'ın bilgisi bakımından bir sınır oluşturmadığını bildirir."
+      },
+      {
+        "heading": "Sonrasındaki ayetler",
+        "content": "Bakara suresinin 78. ayeti, Kitap hakkında yeterli bilgiye sahip olmayan bir kesimi ve onların varsayımlarını anlatır. 79. ayet ise kitabı kendi elleriyle yazıp onu Allah'tanmış gibi sunanlardan söz eder; konu, bilgi ve sözün nasıl aktarıldığı üzerinden devam eder."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle, soru biçimindeki «أَوَلَا يَعْلَمُونَ» ifadesiyle başlar: “Bilmiyorlar mı?” Ardından «أَنَّ اللَّهَ يَعْلَمُ» ifadesi bilinen içeriği verir; son bölüm bu bilginin hem gizlenenleri hem açıklananları kapsadığını söyler."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«مَا يُسِرُّونَ» gizledikleri şeyleri, «وَمَا يُعْلِنُونَ» ise açıkladıkları şeyleri ifade eder. İki ifade yan yana getirilerek karşıt iki durum da cümlenin kapsamına alınır."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«يَعْلَمُونَ» fiilinin öznesi, Arapçada çoğul olan “onlar”dır. «اللَّهَ» ardından gelen «يَعْلَمُ» fiilinin öznesidir. «وَ» bağlacı gizlenenler ile açıklananları bir araya getirir; soru biçimi de bildirimi doğrudan bir soru olarak sunar."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Medenî — Bakara suresi genel kabulüne göre hicretten sonra, Medine döneminde inmiştir."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v12",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-06T20:40:59.080Z"
+}
