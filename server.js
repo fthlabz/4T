@@ -175,7 +175,13 @@ function publicVerse(verse) {
   };
 }
 function replaceForbiddenTerm(value) {
-  if (typeof value === "string") return value.replace(/\bTanrı\b/gi, "Allah");
+  if (typeof value === "string") {
+    return value.replace(/(?<![\p{L}\p{N}_])Tanrı(?:(['’])(nın|nin|nun|nün|ya|ye|yı|yi|yu|yü|dan|den|dır|dir|dur|dür|yla|yle))?(?![\p{L}\p{N}_])/giu, (_match, quote, suffix) => {
+      if (!suffix) return "Allah";
+      const forms = { nın:"'ın", nin:"'in", nun:"'un", nün:"'ün", ya:"'a", ye:"'e", yı:"'ı", yi:"'i", yu:"'u", yü:"'ü", dan:"'tan", den:"'ten", dır:"'tır", dir:"'tir", dur:"'tur", dür:"'tür", yla:"'la", yle:"'le" };
+      return "Allah" + (forms[suffix.toLowerCase()] || "");
+    });
+  }
   if (Array.isArray(value)) return value.map(replaceForbiddenTerm);
   if (value && typeof value === "object") {
     return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, replaceForbiddenTerm(item)]));
