@@ -406,7 +406,12 @@
       });
       const share=document.createElement("button");share.type="button";share.className="detail-button research-share";share.textContent="Paylaş";
       share.addEventListener("click",async()=>{
-        const lines=["4T · AYET ARAŞTIRMASI",doc.reference||"",doc.arabic||"",baseMeal?"ELMALILI MEALİ\n"+baseMeal:""];
+        let shareArabic=doc.arabic||"";
+        try{
+          const sourceVerse=await requestJSON("/api/source/"+encodeURIComponent(doc.reference||reference));
+          shareArabic=sourceVerse.arabicEmlaey||shareArabic;
+        }catch{}
+        const lines=["4T · AYET ARAŞTIRMASI",doc.reference||"",shareArabic,baseMeal?"ELMALILI MEALİ\n"+baseMeal:""];
         Object.keys(sectionLabels).forEach(key=>{
           const entries=Array.isArray(doc.sections?.[key])?doc.sections[key]:[doc.sections?.[key]];
           entries.forEach(entry=>{
