@@ -1,0 +1,65 @@
+{
+  "reference": "67:25",
+  "arabic": "‏‏‏‏‏‏‏ ‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "وَيَقُولُونَ — ve derler, söylüyorlar; مَتَى — ne zaman, hangi vakit; هَذَا — bu; الْوَعْدُ — vaat, söz, verilen haber; إِنْ — eğer, şayet; كُنْتُمْ — siz oldunuz, siz iseniz; صَادِقِينَ — doğru söyleyenler, doğrular, dürüst olanlar. Bağlamdaki karşılığıyla الْوَعْدُ: sözü edilen vaat; صَادِقِينَ: söylediklerinizde doğru olanlar."
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, inkârcıların kendilerine bildirilen vaadin ne zaman gerçekleşeceğini sorduğunu aktarır. Sorularını, muhataplarının doğru söylediği şartına bağlar."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "A'râf suresinin 187. ayetinde kıyametin vaktinin yalnız Allah katında olduğu bildirilir. Enbiyâ suresinin 38–40. ayetlerinde, vaadin ne zaman gerçekleşeceğini soranların tutumu ve onun ansızın gelmesi anlatılır. Yâsîn suresinin 48–50. ayetlerinde de benzer bir soru aktarılır ve beklenen olayın insanları hazırlıksız yakalayabileceği belirtilir."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Öncesindeki ayetler",
+        "content": "Mülk suresinin 24. ayeti insanların yeryüzüne yayılıp sonunda Allah katında toplanacağını bildirir. 24–25. ayetler arasındaki akışta toplanma bildiriminin ardından, inkârcıların bunun ne zaman olacağını sorması gelir."
+      },
+      {
+        "heading": "İncelenen ayet",
+        "content": "Mülk suresinin 25. ayeti, inkârcıların vaadin gerçekleşme vaktini sorgulayan sözünü aktarır. Bu soru, bir sonraki ayette verilecek cevap için zemin oluşturur."
+      },
+      {
+        "heading": "Sonrasındaki ayetler",
+        "content": "Mülk suresinin 26. ayetinde vaktin bilgisinin Allah katında olduğu ve elçinin açık bir uyarıcı olduğu bildirilir. 27. ayette ise vaadin yaklaştığını gördüklerinde inkâr edenlerin yüzlerinin kötüleşeceği anlatılır; böylece sorunun cevabı vakit bildirmek yerine bilginin kime ait olduğu ve olayın gerçekleşmesi üzerinden sürer."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Ayet, önce konuşanların sözünü aktarır; ardından zaman sorusunu ve bu sorunun bağlı olduğu şartlı ifadeyi verir. Bu kuruluş, konuşmanın içeriğini ve konuşanların karşı tarafa yönelttiği meydan okumayı görünür kılar."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "وَيَقُولُونَ — “ve derler”: “وَ” önceki bağlama ekleme yapar; fiil, sözün ayette aktarıldığını gösterir. Gizli özne “onlar”dır; önceki ayetlerin bağlamındaki inkârcılara gönderme yapar. مَتَى — “ne zaman”: vaktin sorulduğunu belirtir. هَذَا الْوَعْدُ — kelimesi kelimesine “bu vaat”: “هَذَا” ile işaret edilen vaat, konuşanların bildiği ve önceki bağlamda gündeme gelen vaattir. إِنْ كُنْتُمْ صَادِقِينَ — “eğer doğru söyleyenler iseniz”: “إِنْ” şart anlamı verir; “كُنْتُمْ” muhataplara yöneliktir, “صَادِقِينَ” ise onların doğruluğuna gönderme yapar."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "“مَتَى هَذَا الْوَعْدُ” sözcük sırasıyla “Ne zaman bu vaat?” anlamındadır; doğal Türkçede “Bu vaat ne zaman gerçekleşecek?” denir. “Gerçekleşecek” sözcüğü Arapça ifadede ayrı bir kelime olarak yer almaz; Türkçede sorunun anlamını tamamlamak için kullanılır. “إِنْ كُنْتُمْ صَادِقِينَ” soruya şart ekler: konuşanlar, muhataplarının doğru söylediği durumda vaadin vaktini sorar. İfade bir bilgi bildiriminden ziyade, aktarılan konuşmacıların yönelttiği sorudur."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Mekkî — Hicretten önce, Mekke döneminde inmiştir. Bu, surenin genel sınıflandırmasıdır."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v10",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-06T00:34:10.908Z"
+}
