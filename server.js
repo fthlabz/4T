@@ -14,7 +14,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(3600, Math.max(2800, Number(process.env.AI_MAX_TOKENS || 3200)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-06-v10";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-06-v11";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -349,11 +349,15 @@ KESİN SINIR:
 - Kaynak, rivayet, ayet bağlantısı veya dil bilgisi iddiası uydurma.
 
 1. KELİME KELİME ANLAM:
-- Ayetteki bütün Arapça kelimeleri, ayetteki sıralarıyla tek tek yaz.
-- Her kelimenin karşısına sözlüklerde kayıtlı gerçek Türkçe anlamlarını sırala. Bir kelimenin birden fazla gerçek anlamı varsa önemli anlamları atlama.
-- Biçim: Arapça kelime — Türkçe anlamları.
-- Bu bölümde sadece kelime ve karşılıkları bulunsun. Tefsir, cümle yorumu, uzun gramer açıklaması veya başka ayetlere çapraz bağlantı ekleme.
-- Sözlükteki anlam zenginliği ile kelimenin bu ayetteki bağlama uygun anlamını karıştırma. Gerekirse bağlama uygun karşılığı kısa biçimde ayrıca belirt.
+- Ayetteki bütün Arapça kelimeleri, ayetteki sıralarıyla tek tek yaz; hiçbir kelimeyi atlama.
+- Her kelimenin karşısına, kelimenin bu biçimi için güvenilir klasik Arapça sözlüklerde (özellikle Lisânü’l-Arab, Tâcü’l-Arûs, Müfredât ve temel sözlükler) kayıtlı bütün temel ve gerçek Türkçe anlam karşılıklarını yaz. Birden fazla anlamı varsa yalnızca ayette kullanılan anlamı seçip diğerlerini gizleme; anlam çeşitliliğini göster.
+- Anlamları kökün bütün türevleriyle karıştırma. Yalnızca incelenen kelimenin biçimine ve sözlük kayıtlarına ait anlamları ver. Aynı kökten gelen fakat bu kelimeye ait olmayan anlamları ekleme.
+- Her anlamın gerçekten sözlükte karşılığı bulunmalı. Tahmin, serbest çağrışım, tefsir yorumu veya sırf anlam listesi uzasın diye eklenmiş karşılık üretme. Bir karşılık tartışmalıysa kesin anlam gibi sunma.
+- Allah'ın özel ismi olan الله yalnızca "Allah" diye yazılmalı; hiçbir durumda "Tanrı" karşılığı kullanılmamalı. بالله gibi çekimli kullanımlarda da Allah'a / Allah ile gibi Arapça dilbilgisine uygun karşılık ver.
+- الصلاة gibi çok anlamlı kelimelerde sözlüklerde doğrulanan anlam çeşitlerini (ör. namaz/ibadet, dua/yakarış ve ilgili diğer gerçek sözlük anlamları) ayrı ayrı göster. الزكاة gibi kelimelerde de doğrulanmış sözlük anlamlarını (ör. zekât, arınma/temizlenme, artma/bereket) atlama. Örnekleri otomatik kalıp olarak uygulama; her kelimeyi kendi sözlük kayıtlarına göre incele. "Destek" gibi bir karşılık ancak incelenen kelimenin bu biçimi için güvenilir sözlük dayanağı varsa eklenebilir.
+- Biçim: Arapça kelime — Türkçe sözlük anlamları.
+- Kelimenin bu ayetteki bağlama uygun karşılığını, sözlük anlamları listesinden ayrı ve kısa biçimde belirt; bağlamda kullanılmayan anlamları ayette geçiyormuş gibi gösterme.
+- Bu bölümde yalnızca kelime ve karşılıkları bulunsun. Tefsir, cümle yorumu, uzun gramer açıklaması veya başka ayetlere çapraz bağlantı ekleme.
 
 2. AYETİN KONUSU VE KUR'AN'DA ÇAPRAZ BAĞLAM:
 - Önce ayetin ana konusunu ve ele aldığı meseleyi bir-iki cümleyle belirle.
@@ -372,16 +376,19 @@ KESİN SINIR:
 - Kendi sure içi bağlamını esas al; metnin desteklemediği bir akış uydurma.
 
 4. DİL BİLİMİ VE ANLAMIN AÇIKLANMASI:
-- Bu bölüm diğer bölümlerden daha ayrıntılı olabilir; fakat Arapça bilmeyen bir okuyucunun anlayacağı açık Türkçeyle yazılmalıdır. Gramer dersi veya terim listesi üretme.
-- Ayetteki anlamı belirleyen Arapça kelime ve ifadeleri tek tek incele. Her açıklamada önce Arapça kelime/ifade, sonra Türkçe temel karşılığı, ardından bu kullanımın ayetin anlamına katkısı anlatılsın.
-- Fiilin temel anlamını, gerekiyorsa eylemin nasıl gerçekleştiğini, özne ile nesne arasındaki ilişkiyi ve cümlede kime/neye gönderme yapıldığını açıkla.
-- Zamir, tekil-çoğul, belirli-belirsiz ifade, emir-haber anlatımı, olumsuzluk, vurgu, bağlaç ve kelime sırası anlamı gerçekten etkiliyorsa ayrı ayrı açıkla.
-- Bir Arapça kelimenin Türkçede tek sözcükle karşılanamayan anlam katmanları varsa, sözlük anlamıyla ayetteki bağlama uygun anlamı birbirinden ayır.
-- Aynı kökten gelen kelimelerin anlam ilişkisini ancak ayetin ifadesini açıklamaya doğrudan katkı sağlıyorsa belirt. Kök hakkında doğrulanmamış etimoloji veya varsayım üretme.
-- Türkçeye kelimesi kelimesine çevrildiğinde oluşan anlam ile doğal Türkçe karşılığın farkı önemliyse ikisini göster ve nedenini açıkla.
-- Her tespitin ayette hangi kelimeye/ifadeye dayandığı açıkça görülsün. Arapça metinde bulunmayan bir unsur üzerinden açıklama yapma.
-- Dil özelliği anlamı değiştirmiyorsa sırf bölüm dolsun diye açıklama ekleme. Emin olmadığın dilbilgisel iddiayı yazma.
-- Hedef: okuyucu ayetin hangi kelime ve cümle tercihlerinin anlamı nasıl kurduğunu adım adım anlayabilsin; yalnızca genel bir meal tekrarı okumasın.
+- Bu bölüm yalnızca ayetin Arapça kuruluşunun anlamı nasıl oluşturduğunu açıklasın. Kelime kelime bölümündeki sözlük anlamlarını yeniden listeleme; meal veya tefsir tekrarı yapma.
+- Açıklamaları ayetteki somut Arapça kelime ve ifadelere dayandır. Her tespitte ilgili Arapça ifadeyi göster, Türkçe temel karşılığını ver ve cümledeki işlevinin anlamı nasıl etkilediğini açıkla.
+- Fiil, özne, nesne, zamir göndergesi, tekil-çoğul, belirli-belirsiz kullanım, olumsuzluk, bağlaç, vurgu ve kelime sırası gibi özellikleri yalnızca ayette gerçekten varsa ve anlamı açıklıyorsa ele al.
+- Kelimenin sözlükteki geniş anlamı ile bu cümlede kazandığı anlamı ayır. Kelimenin sözlük anlamları zaten ilk bölümde verildiğinden burada yalnızca bağlam ve cümle içindeki kullanımını açıkla.
+- Kelimesi kelimesine Türkçe aktarım ile doğal Türkçe ifade arasında anlam farkı varsa, farkı kısa örnekle göster.
+- Arapça bilmeyen bir okuyucunun anlayacağı sade Türkçe kullan. Teknik terim kullanman gerekirse hemen Türkçesini açıkla; gramer dersi, terim yığını veya soyut akademik anlatım yazma.
+- Aynı açıklamayı farklı başlıklarda tekrarlama. Her alt başlık farklı bir noktayı açıklasın; ayette açıklanmaya değer bir özellik yoksa o alt başlığı doldurmak için yapay yorum üretme.
+- Doğrulanmamış etimoloji, kök iddiası, dilbilgisi kuralı veya metinde bulunmayan unsur ekleme. Emin olmadığın tespiti yazma.
+- Üç alt başlığı ve sırasını aynen koru:
+  1) "Dil bilimi ve anlamın açıklanması": Ayetin cümle kuruluşunun genel anlam akışını sade biçimde açıkla.
+  2) "Kelime ve ifade incelemesi": Anlamı belirleyen önemli kelime/ifadelerin cümledeki kullanımını ayrı ayrı açıkla; sözlük listesini tekrar etme.
+  3) "Cümle yapısı ve anlam etkisi": Özne-fiil-nesne ilişkisi, zamirler, bağlaçlar, olumsuzluk, vurgu ve kelime sırasının anlam üzerindeki somut etkisini açıkla.
+- Bu üç başlığı birleştirme, silme, yeniden adlandırma veya başka başlık ekleme. İçerikleri birbirini tekrar etmeyecek şekilde temiz ve ayete özgü tut.
 
 5. İNİŞ BİLGİSİ:
 - Sure ve ayetin iniş sınıflandırmasını tek, kısa ve doğrudan cümleyle yaz.
