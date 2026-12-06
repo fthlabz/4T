@@ -1,0 +1,65 @@
+{
+  "reference": "2:116",
+  "arabic": "‏‏‏‏‏‏ ‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏ ‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏ ‏‏ ‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "وقالوا — ve dediler\nاتخذ — edindi, aldı\nالله — Allah\nولدا — çocuk, evlat\nسبحانه — O her türlü eksiklikten uzaktır\nبل — aksine, bilakis\nله — O’na ait, O’nundur\nما — şey, her ne\nفي — içinde, -de/-da\nالسماوات — gökler\nوالأرض — ve yer, yeryüzü\nكل — her biri, hepsi\nله — O’na ait, O’nundur\nقانتون — boyun eğenler, itaat edenler"
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, Allah’ın çocuk edindiği iddiasını aktarır ve Allah’ın göklerde ve yerde bulunanların sahibi olduğunu, hepsinin O’na boyun eğdiğini belirtir."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Nisâ suresinin 171. ayeti, Allah’ın bir çocuk edinmesi iddiasını reddeder. En‘âm suresinin 101. ayeti, gökleri ve yeri yaratan Allah’ın nasıl çocuğu olabileceğini sorar. Meryem suresinin 88–93. ayetleri, Rahmân’a çocuk isnat edilmesi iddiasını ele alır ve göklerdeki ve yerdeki herkesin Allah’a kul olarak geleceğini bildirir."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Öncesindeki ayetler",
+        "content": "Bakara suresinin 114. ayeti, Allah’ın mescitlerinde O’nun adının anılmasını engelleyenlerden söz eder. Bakara suresinin 115. ayeti, doğunun ve batının Allah’a ait olduğunu bildirir. Bu yakın bağlam, 116. ayette Allah’ın mülkiyeti ve egemenliği konusuna geçiş sağlar."
+      },
+      {
+        "heading": "İncelenen ayet",
+        "content": "Bakara suresinin 116. ayeti, Allah’ın çocuk edindiği iddiasını aktarır; ardından göklerde ve yerde bulunanların O’na ait olduğunu ve O’na boyun eğdiğini vurgular."
+      },
+      {
+        "heading": "Sonrasındaki ayetler",
+        "content": "Bakara suresinin 117. ayeti, Allah’ın gökleri ve yeri yoktan var ettiğini, bir şeyi dilediğinde ona “Ol” dediğini ve onun olduğunu bildirir. Bakara suresinin 118. ayeti ise bilgi sahibi olmayanların Allah’ın kendileriyle konuşmasını veya bir işaret gelmesini istemesini konu eder."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle önce bir iddiayı bildirir; ardından bu iddiadan uzaklaşarak Allah’ın gökler ve yer üzerindeki sahipliğini ve bütün varlıkların O’na bağlılığını öne çıkarır. Böylece ikinci kısım, ilk bölümde aktarılan iddiaya karşıt bir açıklama kurar."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«اتخذ الله ولدا» ifadesi “Allah çocuk edindi” iddiasını aktarır. «سبحانه» bu iddianın ardından Allah’ı eksikliklerden uzak tutan bir ifade olarak kullanılır. «بل له ما في السماوات والأرض» sözü, sahipliğin göklerde ve yerde bulunanların tümünü kapsadığını belirtir. «كل له قانتون» ifadesi ise hepsinin Allah’a boyun eğdiğini bildirir."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«وقالوا» fiilinin öznesi, Arapçada belirtilmeyen “onlar” zamiridir; söz aktarılarak iddia bu gruba bağlanır. «بل» önceki iddiadan karşıt bir açıklamaya geçiş yapar. «كل» kapsamı genelleştirir; onu izleyen «له» ifadesi, boyun eğişin yöneldiği merciyi açıkça gösterir. Cümlede olumsuzluk bildiren bir yapı yoktur."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Medenî — Hicretten sonra, Medine döneminde inmiştir. Bu, Bakara suresinin genel sınıflandırmasıdır."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v12",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-06T21:02:24.938Z"
+}
