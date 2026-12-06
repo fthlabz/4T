@@ -262,6 +262,21 @@
     .home-field input{font-size:16px!important}
     .home-field select{font-size:16px!important}
     .reader-view{min-height:100dvh}
+    :root{--reader-size:18px}
+    .reader-view{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+    .verse-card .ayah{font-size:calc(var(--reader-size) * 2.05)!important}
+    .meal-text,.research-item p,.research-item ul{font-size:var(--reader-size)!important}
+    .reader-toolbar{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:9px 8px calc(env(safe-area-inset-bottom) + 8px);background:rgba(12,12,11,.96);border-top:1px solid rgba(198,169,107,.32);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+    .reader-toolbar button{min-width:0;min-height:48px;border:1px solid rgba(198,169,107,.18);border-radius:12px;background:rgba(255,255,255,.035);color:#e7dcc7;font:600 10px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 1px;cursor:pointer;touch-action:manipulation}
+    .reader-toolbar button span:first-child{font-size:17px;line-height:1.1;color:#d4b574}
+    .reader-toolbar button:active,.verse-actions button:active{background:rgba(198,169,107,.18)}
+    .verse-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:4px}
+    .verse-actions .detail-button{min-height:48px}
+    .voice-button{border:1px solid rgba(198,169,107,.38);background:rgba(198,169,107,.08);color:#d6bb80;border-radius:11px;padding:13px 16px;font-size:15px;cursor:pointer;min-height:48px}
+    .home-submit{flex:0 0 56px;width:56px;height:56px;min-width:56px;border-radius:16px;background:rgba(198,169,107,.14);display:grid;place-items:center;font-size:30px;line-height:1;touch-action:manipulation}
+    .home-field{gap:12px}
+    .home-field input{font-size:18px!important}
+    @media(max-width:390px){.reader-toolbar{gap:2px;padding-left:5px;padding-right:5px}.reader-toolbar button{font-size:9px;border-radius:10px}}
     @supports(height:100dvh){
       main{min-height:100dvh}
       .home-premium{height:100dvh;min-height:100dvh}
@@ -290,7 +305,7 @@
         <form class="search" id="search">
           <div class="home-field searchline">
             <span class="home-field-icon" aria-hidden="true">⌕</span>
-            <input id="reference" type="text" inputmode="text" autocapitalize="sentences" autocomplete="off" placeholder="Ayet ara" aria-label="Sure adı ve ayet numarası">
+            <input id="reference" type="text" inputmode="search" enterkeyhint="search" autocapitalize="off" autocomplete="off" placeholder="Ayet ara" aria-label="Sure adı ve ayet numarası">
             <button class="home-submit" aria-label="Ara" type="submit">→</button>
           </div>
           <div id="message" role="status">Ayet metni ve meal kaynağı yüklendi.</div>
@@ -317,15 +332,48 @@
         <div id="content"></div>
       </section>
     </section>
+    <nav class="reader-toolbar" id="readerToolbar" aria-label="Okuma araçları" hidden>
+      <button type="button" id="readerBack"><span>‹</span><span>Geri</span></button>
+      <button type="button" id="setBookmark"><span>⚑</span><span>Ayraç</span></button>
+      <button type="button" id="resumeBookmark"><span>↪</span><span>Devam</span></button>
+      <button type="button" id="fontDown"><span>A−</span><span>Küçült</span></button>
+      <button type="button" id="fontUp"><span>A+</span><span>Büyüt</span></button>
+      <button type="button" id="scrollTop"><span>↑</span><span>Yukarı</span></button>
+      <button type="button" id="readerHome"><span>⌂</span><span>Ana Menü</span></button>
+    </nav>
   </main>
   <script>
     const homeView=document.getElementById("homeView"),readerView=document.getElementById("readerView");
-    function showHome(){readerView.hidden=true;homeView.hidden=false;window.scrollTo({top:0,behavior:"instant"});}
-    function showReader(){homeView.hidden=true;readerView.hidden=false;window.scrollTo({top:0,behavior:"instant"});}
+    const readerToolbar=document.getElementById("readerToolbar");
+    function showHome(){readerView.hidden=true;homeView.hidden=false;readerToolbar.hidden=true;field.value="";message.textContent="Ayet metni ve meal kaynağı yüklendi.";surahPicker.value="";window.scrollTo({top:0,behavior:"instant"});}
+    function showReader(){homeView.hidden=true;readerView.hidden=false;readerToolbar.hidden=false;window.scrollTo({top:0,behavior:"instant"});}
     document.getElementById("backHome").addEventListener("click",showHome);
     const form=document.getElementById("search"),field=document.getElementById("reference"),message=document.getElementById("message"),result=document.getElementById("result");
     const heading=document.getElementById("heading"),content=document.getElementById("content"),readerTitle=document.getElementById("readerTitle");
     async function requestJSON(url){const response=await fetch(url,{cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"İstek tamamlanamadı.");return data;}
+    let readerFontSize=18;
+    try{readerFontSize=Math.min(30,Math.max(16,Number(localStorage.getItem("4t-reader-font-size"))||18));}catch{}
+    document.documentElement.style.setProperty("--reader-size",readerFontSize+"px");
+    let activeSpeechButton=null;
+    function stopSpeech(){if("speechSynthesis" in window)window.speechSynthesis.cancel();if(activeSpeechButton){activeSpeechButton.textContent="▶ Ayeti Seslendir";activeSpeechButton.dataset.speaking="false";activeSpeechButton=null;}}
+    function speakVerse(arabic,meal,button){
+      if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){button.textContent="Seslendirme desteklenmiyor";return;}
+      if(activeSpeechButton===button&&button.dataset.speaking==="true"){stopSpeech();return;}
+      stopSpeech();activeSpeechButton=button;button.dataset.speaking="true";button.textContent="■ Durdur";
+      const parts=[{text:String(arabic||"").trim(),lang:"ar-SA"},{text:String(meal||"").trim(),lang:"tr-TR"}].filter(x=>x.text);let index=0;
+      const next=()=>{if(index>=parts.length){stopSpeech();return;}const part=parts[index++];const utterance=new SpeechSynthesisUtterance(part.text);utterance.lang=part.lang;utterance.rate=0.88;const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()===part.lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(part.lang.slice(0,2)));if(voice)utterance.voice=voice;utterance.onend=next;utterance.onerror=()=>stopSpeech();window.speechSynthesis.speak(utterance);};next();
+    }
+    function visibleVerseCard(){const cards=[...document.querySelectorAll(".verse-card")];if(!cards.length)return null;return cards.find(card=>{const r=card.getBoundingClientRect();return r.top<=150&&r.bottom>150;})||cards.reduce((best,card)=>Math.abs(card.getBoundingClientRect().top-150)<Math.abs(best.getBoundingClientRect().top-150)?card:best,cards[0]);}
+    function saveReaderBookmark(){const card=visibleVerseCard();if(!card)return;const ref=card.querySelector(".verse-ref")?.textContent?.trim();if(!ref)return;const rect=card.getBoundingClientRect();const bookmark={reference:ref,offset:Math.max(0,-rect.top),savedAt:Date.now()};try{localStorage.setItem("4t-reader-bookmark",JSON.stringify(bookmark));const btn=document.getElementById("setBookmark");btn.innerHTML="<span>✓</span><span>Kaydedildi</span>";setTimeout(()=>{btn.innerHTML="<span>⚑</span><span>Ayraç</span>";},1600);}catch{}}
+    async function resumeReaderBookmark(){let bookmark;try{bookmark=JSON.parse(localStorage.getItem("4t-reader-bookmark")||"null");}catch{}if(!bookmark?.reference)return;await openAyah(bookmark.reference);requestAnimationFrame(()=>{const card=visibleVerseCard();if(card)window.scrollTo({top:window.scrollY+card.getBoundingClientRect().top+Number(bookmark.offset||0),behavior:"instant"});});}
+    function changeReaderFont(delta){const y=window.scrollY;readerFontSize=Math.min(30,Math.max(16,readerFontSize+delta));document.documentElement.style.setProperty("--reader-size",readerFontSize+"px");try{localStorage.setItem("4t-reader-font-size",String(readerFontSize));}catch{}requestAnimationFrame(()=>window.scrollTo({top:y,behavior:"instant"}));}
+    document.getElementById("readerBack").addEventListener("click",showHome);
+    document.getElementById("readerHome").addEventListener("click",showHome);
+    document.getElementById("setBookmark").addEventListener("click",saveReaderBookmark);
+    document.getElementById("resumeBookmark").addEventListener("click",resumeReaderBookmark);
+    document.getElementById("fontDown").addEventListener("click",()=>changeReaderFont(-2));
+    document.getElementById("fontUp").addEventListener("click",()=>changeReaderFont(2));
+    document.getElementById("scrollTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
     const sectionLabels={
       kelime_kelime_anlam:"",
       ayet_konusu_capraz_baglam:"",
@@ -397,7 +445,9 @@
       const arabic=document.createElement("div");arabic.className="ayah";arabic.lang="ar";arabic.dir="rtl";arabic.textContent=verse.arabic;card.append(arabic);
       const label=document.createElement("div");label.className="meal-label";label.textContent="ELMALILI HAMDI YAZIR · ÖZGÜN TÜRKÇE MEALİ";card.append(label);
       const mealText=document.createElement("p");mealText.className="meal-text";mealText.textContent=(meal|| (mealError?"Meal alınamadı: "+mealError:"Bu ayetin Elmalılı özgün meali şu anda yerel arşivden alınamadı.")).replace(/\\[\\d+\\]/g,"").trim();card.append(mealText);
-      const button=document.createElement("button");button.className="detail-button";button.type="button";button.textContent="Dil Bilimi";card.append(button);
+      const actions=document.createElement("div");actions.className="verse-actions";
+      const speakButton=document.createElement("button");speakButton.className="voice-button";speakButton.type="button";speakButton.textContent="▶ Ayeti Seslendir";speakButton.addEventListener("click",()=>speakVerse(verse.arabic,meal,speakButton));actions.append(speakButton);
+      const button=document.createElement("button");button.className="detail-button";button.type="button";button.textContent="Dil Bilimi";actions.append(button);card.append(actions);
       const {panel,status}=makeResearchPanel();card.append(panel);
       button.addEventListener("click",()=>{if(panel.classList.contains("open")&&button.textContent==="Araştırmayı Gizle"){panel.classList.remove("open");button.textContent="Dil Bilimi";return;}showResearch(reference,button,panel,status,meal||"");});
       return card;
@@ -439,6 +489,7 @@
       }catch(error){message.textContent=error.message;}
     }
     surahPicker.addEventListener("change",()=>{const surah=surahs.find(s=>s.number===Number(surahPicker.value));if(surah)openSurah(surah);});
+    field.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.isComposing){event.preventDefault();form.requestSubmit();}});
     form.addEventListener("submit",event=>{
       event.preventDefault();const ref=parseReference(field.value);
       if(!ref){message.textContent="Geçerli bir sure ve ayet numarası girin.";return;}
