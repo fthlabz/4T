@@ -1,0 +1,65 @@
+{
+  "reference": "2:15",
+  "arabic": "‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "الله — Allah\nيستهزئ — alay eder, küçümser\nبهم — onlarla, onlara\nويمدهم — ve onlara mühlet verir, ve onları sürdürür\nفي — içinde, -de/-da\nطغيانهم — onların taşkınlığı, onların azgınlığı\nيعمهون — şaşkın şaşkın dolaşırlar, bocalarlar"
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, önceki ayette kendilerini müminlere karşı başka, kendi yakınlarına karşı başka biçimde tanıtan kişileri konu edinir. Onların alaycı tutumunu ve taşkınlıkları içinde bocalamalarını bildirir."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Bakara suresinin 14. ayetinde bu kişilerin müminlerle karşılaşınca inandıklarını söyledikleri, kendi şeytanlarıyla baş başa kalınca ise alay ettiklerini söyledikleri anlatılır. Bakara suresinin 16. ayeti, onların doğru yol yerine sapmayı seçmeleri ve ticaretlerinin kazanç getirmemesi temasını sürdürür. Nisâ suresinin 142. ayeti, ikiyüzlülerin Allah'ı aldatmaya çalıştıklarını ve aldatılma karşılığını görmelerini ele alır. Tevbe suresinin 79. ayeti ise inananlarla alay edenlerden ve bu davranışın karşılığından söz eder."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Öncesindeki ayetler",
+        "content": "Bakara suresinin 13. ayetinde, kendilerine inanmaları söylendiğinde karşılarındakileri küçümseyen bir cevap verilir. Bakara suresinin 14. ayetinde bu kişilerin müminlere ve kendi yakınlarına söyledikleri farklı sözler aktarılır. İncelenen ayet, bu tutuma ilişkin anlatımı devam ettirir."
+      },
+      {
+        "heading": "İncelenen ayet",
+        "content": "Bakara suresinin 15. ayeti, önceki ayette belirtilen alaycı tutumdan sonra onların içinde bulundukları durumu bildirir: taşkınlık sürerken bocalamaları."
+      },
+      {
+        "heading": "Sonrasındaki ayetler",
+        "content": "Bakara suresinin 16. ayeti, doğru yol yerine sapmayı seçmelerini ticaret benzetmesiyle anlatır. Bakara suresinin 17–20. ayetlerinde ise onların durumunu açıklayan ateş ve sağanak tasvirleri yer alır."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle, Allah'ı özne olarak veren bir fiille başlar; ardından “ve” bağlacıyla ikinci bir fiil gelir. Son bölüm, onların taşkınlık içindeki hâlini bildirir. Böylece ayet, alay edilmesi ve mühlet verilmesi bildirimlerini bocalama durumuyla bir araya getirir."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "“يستهزئ بهم” ifadesinde “بهم” zamiri, alayın yöneldiği kişileri belirtir. “ويمدهم في طغيانهم” ifadesindeki “في” bağlantısı, mühlet verme bildirimini onların taşkınlıklarının sürdüğü alanla ilişkilendirir. “يعمهون” fiilindeki çoğul biçim, önceki zamirle anılan kişilere döner."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "“الله” cümlenin açık öznesidir. “و” bağlacı, “يمدهم” fiilini önceki fiile ekler; bu fiildeki “هم” zamiri aynı kişilere gönderme yapar. Son fiil de çoğul biçimdedir ve öznesi ayrıca yazılmadan anlaşılır. Ayette olumsuzluk yapısı bulunmaz."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Medenî — Bakara suresi genel kabulüne göre hicretten sonra, Medine döneminde inmiştir."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v12",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-06T12:22:02.284Z"
+}
