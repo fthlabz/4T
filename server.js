@@ -221,11 +221,15 @@ async function readArchive(reference) {
   if (!response.ok) throw new Error(`Arşiv okunamadı (GitHub ${response.status}).`);
   const file = await response.json();
   const document = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
-  // Şema sürümü farklı olsa da geçerli mevcut kayıtlar korunur ve yeniden AI'ya gönderilmez.
+  // Yalnızca bu uygulamanın güncel araştırma şeması kabul edilir.
+  // Eski sürüm veya başka bir referansa ait kayıt hiçbir koşulda kullanıcıya gösterilmez.
+  if (document.analysisSchemaVersion !== ANALYSIS_SCHEMA_VERSION || document.reference !== reference) return null;
   const allowed = ["kelime_kelime_anlam","ayet_konusu_capraz_baglam","siyak_sibak","dil_bilimi","inis_bilgisi"];
   const sections = {};
-  for (const key of allowed) if (document.sections && Object.prototype.hasOwnProperty.call(document.sections, key)) sections[key] = document.sections[key];
-  if (Object.keys(sections).length === 0) return null;
+  for (const key of allowed) {
+    if (!document.sections || !Object.prototype.hasOwnProperty.call(document.sections, key)) return null;
+    sections[key] = document.sections[key];
+  }
   return { ...document, sections };
 }
 async function saveArchive(reference, document) {
