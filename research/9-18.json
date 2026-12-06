@@ -1,0 +1,65 @@
+{
+  "reference": "9:18",
+  "arabic": "‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏ ‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "إِنَّمَا — ancak, yalnızca\nيَعْمُرُ — imar eder, onarır, mamur hâle getirir\nمَسَاجِدَ — mescitler, secde yerleri\nاللَّهِ — Allah\nمَنْ — kim, kimse, kişi\nآمَنَ — inandı, iman etti, güvendi\nبِاللَّهِ — Allah'a, Allah'a iman ederek\nوَالْيَوْمِ — ve gün, ve vakit\nالْآخِرِ — son, sonraki\nوَأَقَامَ — ve kurdu, yerine getirdi, devam ettirdi\nالصَّلَاةَ — namaz, dua\nوَآتَى — ve verdi\nالزَّكَاةَ — zekât, arınma\nوَلَمْ — ve ...medi, ve ...madı\nيَخْشَ — korkar, çekinir\nإِلَّا — ancak, dışında\nاللَّهَ — Allah\nفَعَسَى — öyleyse umulur ki, belki\nأُولَئِكَ — onlar, işte onlar\nأَنْ — ki, ...mesi\nيَكُونُوا — olsunlar, bulunsunlar\nمِنَ — ...den, ...arasında\nالْمُهْتَدِينَ — doğru yolu bulanlar, hidayete erenler"
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, Allah'a ve ahiret gününe iman, namaz, zekât ve Allah'tan başkasından korkmama özelliklerini mescitleri imar edenlerle ilişkilendirir. Sonunda bu kişilerin doğru yolu bulmuş olabileceklerini belirtir."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Tevbe suresinin 17. ayeti, Allah'ı inkâr edenlerin mescitleri imar etmesi konusunu ele alır; 18. ayet bunun ardından mescitleri imar edenlerin özelliklerini sıralar. Tevbe suresinin 19. ayeti, hacılara su verme ve Mescid-i Haram'ı imar etme faaliyetlerini iman ve Allah yolunda çaba göstermeyle karşılaştırır. Nur suresinin 36-37. ayetleri ise Allah'ın adının anıldığı mescitleri ve oralarda namaz kılan kişileri konu edinir."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Öncesindeki ayetler",
+        "content": "Tevbe suresinin 17. ayeti, Allah'ı inkâr ettiklerini söyleyen müşriklerin Allah'ın mescitlerini imar etmesini ele alır. İncelenen ayet, bunun ardından mescitleri imar edenlerin özelliklerini bildirerek konuyu olumlu ölçütlerle sürdürür."
+      },
+      {
+        "heading": "İncelenen ayet",
+        "content": "Tevbe suresinin 18. ayeti, mescitleri imar edenleri iman, ibadet ve Allah'tan başkasından korkmama özellikleriyle tanımlar. Böylece önceki ayetteki konuya, kimlerin mescitleri imar ettiğini belirterek karşılık verir."
+      },
+      {
+        "heading": "Sonrasındaki ayetler",
+        "content": "Tevbe suresinin 19. ayeti, hacılara su verme ve Mescid-i Haram'ı imar etme işlerini iman ve Allah yolunda çaba göstermeyle karşılaştırır. 20-22. ayetler iman eden, hicret eden ve çaba gösterenlerin derecesini ve karşılıklarını anlatır."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle önce “إِنَّمَا” ile konuyu sınırlar; ardından “مَنْ” ile mescitleri imar edenleri tanımlayan bir nitelikler dizisi kurar. Son bölümde “فَعَسَى” ile bu kişilerin doğru yolu bulanlardan olacağı umudu ifade edilir."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "“إِنَّمَا يَعْمُرُ مَسَاجِدَ اللَّهِ” ifadesi, mescitleri imar etme konusunu öne çıkarıp bunu belirli niteliklere sahip kişilerle sınırlar. “مَنْ آمَنَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ” ifadesi bu kişileri tanımlar. “وَأَقَامَ الصَّلَاةَ وَآتَى الزَّكَاةَ” bu tanıma iki eylem daha ekler. “وَلَمْ يَخْشَ إِلَّا اللَّهَ” ise korkunun yöneldiği kişiyi “إِلَّا” aracılığıyla sınırlar."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "“مَنْ” cümlede mescitleri imar eden kişileri tanıtan öğedir; ardından gelen fiiller bu kişilerin özelliklerini sıralar. “وَ” bağlacı bu özellikleri birbirine ekler. “لَمْ” sonraki fiili olumsuz yapar; “إِلَّا” da Allah'tan başkasını dışarıda bırakır. “أُولَئِكَ” önce tanımlanan kişilere döner; çoğul biçimler anlatılanların bir kişiyle sınırlı olmadığını gösterir."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Medenî — Tevbe suresi genel kabulüne göre hicretten sonra, Medine döneminde inmiştir."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v12",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-06T11:24:29.063Z"
+}
