@@ -282,7 +282,15 @@
       .home-premium{height:100dvh;min-height:100dvh}
     }
 
-  </style>
+  
+    /* 4T ana ekran görsel arka planı: yalnızca ana sayfa */
+    .home-premium{background:#050507 url('/4t-home-bg.webp') center center / cover no-repeat!important}
+    .home-premium:before,.home-premium:after{display:none!important;content:none!important}
+    .home-premium{isolation:isolate}
+    .home-premium:where(:not([hidden])){background-attachment:scroll}
+    .home-premium .home-heading,.home-premium .home-logo,.home-premium .home-terms,.home-premium .home-actions,.home-premium .home-footer{ text-shadow:0 1px 5px rgba(0,0,0,.85)}
+    .home-premium .home-field{background:rgba(8,9,12,.78);border-color:rgba(255,255,255,.3);box-shadow:0 5px 24px rgba(0,0,0,.42)}
+</style>
 </head>
 <body>
   <main>
