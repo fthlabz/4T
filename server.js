@@ -13,7 +13,7 @@ const ANALYZE_DAILY_LIMIT = Number.isFinite(configuredDailyLimit) ? Math.min(100
 const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
-const MAX_TOKENS = Math.min(3600, Math.max(2800, Number(process.env.AI_MAX_TOKENS || 3200)));
+const MAX_TOKENS = Math.min(6400, Math.max(3200, Number(process.env.AI_MAX_TOKENS || 6000)));
 const ANALYSIS_SCHEMA_VERSION = "2026-12-06-v12";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
@@ -439,7 +439,7 @@ YALNIZCA geçerli JSON döndür. Şema:
 }`;
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 45000);
+    const timer = setTimeout(() => controller.abort(), 90000);
     let response;
     try {
       response = await fetch(`${AI_BASE_URL}/chat/completions`, {
