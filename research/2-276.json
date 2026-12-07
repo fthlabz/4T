@@ -1,0 +1,57 @@
+{
+  "reference": "2:276",
+  "arabic": "‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏ ‏ ‏‏ ‏ ‏‏‏‏ ‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "يَمْحَقُ — eksiltir, yok eder\nاللَّهُ — Allah\nالرِّبَا — artış, faiz\nوَيُرْبِي — artırır, büyütür\nالصَّدَقَاتِ — sadakalar, hayırlar\nوَاللَّهُ — ve Allah\nلَا — değil, -mez\nيُحِبُّ — sever\nكُلَّ — her, bütün\nكَفَّارٍ — çok inkâr eden, çok nankör\nأَثِيمٍ — günahkâr, günah işleyen"
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, faizin eksiltilmesi ile sadakaların artırılması arasında karşıtlık kurar. Ardından Allah’ın inkârda ve günah işlemekte ısrar edenleri sevmediğini bildirir."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Bakara suresinin 261. ayeti, Allah yolunda harcanan malın kat kat karşılık bulması temasını işler. Bakara suresinin 275. ayeti faiz ile alışverişi birbirinden ayırır; 278-279. ayetler faizden vazgeçme çağrısını sürdürür. Rûm suresinin 39. ayeti de faiz amacıyla verilen mal ile Allah’ın rızası gözetilerek verilen zekâtı karşılaştırır."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Ayetin Bağlamı (Siyak-Sibak)",
+        "content": "Bakara suresinin 275. ayetinde faiz ile alışverişin aynı olmadığı belirtilir ve faizden vazgeçme konusu açılır. İncelenen ayet, bu akışta faizi ve sadakayı karşılaştırır; sonundaki ifade, Allah’ın inkârda ve günah işlemekte ısrar edenleri sevmediğini söyler. Bakara suresinin 277. ayetinde ise iman, iyi işler, namaz ve zekât anılarak konu bu niteliklere sahip olanların karşılığına geçer."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle iki fiilli ifadeyi karşı karşıya getirir: önce faizin eksiltilmesinden, ardından sadakaların artırılmasından söz edilir. Sonraki cümle Allah’ı özne yapar ve olumsuz bir sevme bildiriminde bulunur."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "يَمْحَقُ الرِّبَا ifadesinde fiil, faiz hakkında eksilme ve silinme bildirir. وَيُرْبِي الصَّدَقَاتِ ifadesindeki «وَ» iki yargıyı birbirine bağlar; ikinci fiil sadakaların artırılmasını anlatır. كُلَّ كَفَّارٍ أَثِيمٍ ifadesi, olumsuz sevme bildiriminin kapsamını geniş bir nitelemeyle belirtir."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "İlk iki fiilin öznesi اللَّهُ (Allah), nesneleri ise sırasıyla الرِّبَا (faiz) ve الصَّدَقَاتِ (sadakalar) kelimeleridir. وَاللَّهُ لَا يُحِبُّ cümlesinde Allah yeniden özne olarak anılır; لَا, sevme fiilini olumsuz yapar. كُلَّ kelimesi olumsuz yargının kapsamını «her» anlamıyla belirtir."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Bakara suresi Medenî kabul edilir; yani hicretten sonra inmiştir. Sure, Medine’de Müslüman topluluğun oluştuğu ve toplumsal düzenlemelerin ele alındığı döneme aittir; bu ayetin kesin iniş tarihi belirlenmiş değildir."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "İncelenen kaynaklarda bu ayete bağlanan özel bir nüzul rivayeti tespit edilemedi. Ayetin faiz ve sadaka konusundaki yeri, tek başına belirli bir olayın doğrudan iniş sebebi olduğunu göstermez."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v12",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-07T20:09:32.238Z"
+}
