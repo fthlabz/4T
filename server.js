@@ -236,30 +236,29 @@ async function saveArchive(reference, document) {
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${archivePath(reference)}`;
   const headers = { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GITHUB_TOKEN}` };
   const existing = await fetch(`${url}?ref=${encodeURIComponent(ARCHIVE_BRANCH)}`, { headers });
+  let existingSha;
   if (existing.ok) {
-    // Herhangi bir kayıt varsa üzerine yazma. Eski şema, yeni şema veya bozuk JSON fark etmeksizin
-    // kullanıcının arşiv verisi otomatik olarak değiştirilmez.
-    const error = new Error("Bu ayet için arşivde zaten bir dosya var; mevcut kayıt korunuyor.");
-    error.status = 409;
-    throw error;
+    const file = await existing.json();
+    let current;
+    try { current = JSON.parse(Buffer.from(file.content || "", "base64").toString("utf8")); }
+    catch { current = null; }
+    if (current?.analysisSchemaVersion === ANALYSIS_SCHEMA_VERSION && current?.reference === reference) {
+      const error = new Error("Bu ayetin v13 araştırması zaten güncel.");
+      error.status = 409;
+      throw error;
+    }
+    // Eski şemalı dosya, yalnızca kullanıcı yeniden araştırma istediğinde v13 ile değiştirilir.
+    existingSha = file.sha;
   } else if (existing.status !== 404) {
     throw new Error("Arşivde mevcut kayıt kontrol edilemedi.");
   }
-  try {
-    const body = {
-      message: `Add Quran research ${reference} (${ANALYSIS_SCHEMA_VERSION})`,
-      content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
-      branch: ARCHIVE_BRANCH
-    };
-    await githubRequest(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  } catch (error) {
-    if (error.status === 422) {
-      const conflict = new Error("Bu ayetin kaydı eşzamanlı oluşturuldu; mevcut kayıt korundu.");
-      conflict.status = 409;
-      throw conflict;
-    }
-    throw error;
-  }
+  const body = {
+    message: `Write v13 Quran research ${reference}`,
+    content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
+    branch: ARCHIVE_BRANCH
+  };
+  if (existingSha) body.sha = existingSha;
+  await githubRequest(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 }
 
 
@@ -357,7 +356,7 @@ app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
     if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
-    const prompt = `4T için yalnızca aşağıdaki beş bölümden oluşan, ayet merkezli, güvenilir ve anlaşılır bir araştırma hazırla. Türkçe yaz. Gereksiz akademik anlatımdan kaçın. Her bölüm kısa, net ve okuyucunun Arapça bilmediği varsayımıyla hazırlanmalı. Ayetin bütün kelimelerini atlama; kelime listesi gerektiğinde diğer bölümlerden uzun olabilir.
+    const prompt = `4T için yalnızca v13 JSON şemasındaki dört bölümden oluşan, ayet merkezli, güvenilir ve anlaşılır bir araştırma hazırla. Türkçe yaz. Gereksiz akademik anlatımdan kaçın. Her bölüm kısa, net ve okuyucunun Arapça bilmediği varsayımıyla hazırlanmalı. Ayetin bütün kelimelerini atlama; kelime listesi gerektiğinde diğer bölümlerden uzun olabilir.
 
 KESİN SINIR:
 - Tefsir, müfessir görüşü, dinî hüküm, ahlaki öğüt, tasavvufî/işârî/sembolik yorum üretme.
@@ -454,7 +453,18 @@ YALNIZCA geçerli JSON döndür. Şema:
     if (typeof raw !== "string" || !raw.trim()) { const finish = payload.choices?.[0]?.finish_reason || "bilinmiyor"; const usage = payload.usage?.completion_tokens; throw new Error(`AI yanıtı boş döndü (finish_reason: ${finish}${usage != null ? `, completion_tokens: ${usage}` : ""}).`); }
     const cleaned = raw.replace(/^\`\`\`(?:json)?\s*/i, "").replace(/\`\`\`\s*$/, "");
     const document = replaceForbiddenTerm(JSON.parse(cleaned));
-    if (!document || typeof document !== "object" || !document.sections) throw new Error("AI analiz çıktısının yapısı geçersiz.");
+    if (!document || typeof document !== "object" || !document.sections || typeof document.sections !== "object") {
+      throw new Error("AI analiz çıktısının yapısı geçersiz.");
+    }
+    const v13Keys = ["kelime_kelime_anlam", "dil_bilimi", "siyak_sibak", "kisa_ozet"];
+    const cleanSections = {};
+    for (const key of v13Keys) {
+      const value = document.sections[key];
+      if (key === "siyak_sibak" && value == null) { cleanSections[key] = []; continue; }
+      if (!Array.isArray(value)) throw new Error(`v13 araştırmasında ${key} bölümü eksik veya geçersiz.`);
+      cleanSections[key] = value;
+    }
+    document.sections = cleanSections;
     delete document.translation;
     document.analysisSchemaVersion = ANALYSIS_SCHEMA_VERSION;
     document.reference = reference;
