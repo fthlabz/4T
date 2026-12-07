@@ -342,7 +342,7 @@ app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
   try {
     const verse = await getSourceVerse(reference);
     const sourceArchive = await getQuranSource();
-    const contextVerses = sourceArchive.rows.filter(row => row.sura_no === verse.sura_no && Math.abs(row.aya_no - verse.aya_no) <= 5).map(row => ({ ayah: row.aya_no, arabic: row.aya_text, emlaey: row.aya_text_emlaey }));
+    const contextVerses = await Promise.all(sourceArchive.rows.filter(row => row.sura_no === verse.sura_no && Math.abs(row.aya_no - verse.aya_no) <= 5).map(async row => ({ ayah: row.aya_no, arabic: row.aya_text, translation: await getElmaliliAyah(row.sura_no, row.aya_no).catch(() => "") })));
     const archived = await readArchive(reference);
     if (archived) return res.json({ source: "archive", document: archived });
     const running = analysisLocks.get(reference);
@@ -382,15 +382,15 @@ KESİN SINIR:
 - Her bağlantıda sure adı ve ayet numarasını yaz; ilgili ayetin konuyla ilişkisini ve aynı konuyu hangi açıdan ele aldığını kısa, açık Türkçeyle açıkla.
 - İlgisiz ayetleri sırf benzer bir kelime geçtiği için ekleme. Emin olmadığın referansı verme.
 
-3. SİYAK-SİBAK (ÖNCESİ VE SONRASI):
-- İncelenen ayetin öncesindeki ve sonrasındaki ayetleri bağlam içinde değerlendir. Gerekirse yalnızca bir ayetle sınırlı kalma; anlam akışını kurmak için gerekli yakın ayetleri incele.
-- Bu bölümü kesinlikle üç ayrı JSON girdisi olarak üret; tek paragrafta veya tek başlık altında birleştirme.
-- Birinci girdinin başlığı tam olarak "Öncesindeki ayetler" olsun; önceki ayetlerde ne anlatıldığını ve incelenen ayete nasıl bağlandığını kısa açıkla.
-- İkinci girdinin başlığı tam olarak "İncelenen ayet" olsun; bu ayetin akıştaki işlevini açıkla.
-- Üçüncü girdinin başlığı tam olarak "Sonrasındaki ayetler" olsun; sonraki ayetlerde ne anlatıldığını ve konunun nasıl devam ettiğini açıkla.
-- Her girdide ilgili sure ve ayet numaralarını doğal Türkçe biçiminde belirt. Başlıkları birleştirme veya "Öncesi, bu ayet ve sonrası" gibi genel bir başlık kullanma.
-- Örneğin önceki ayette inkârcıların tehdit edilmesi, bu ayette bir uyarı veya delilin sunulması, sonraki ayette müminlerin müjdelenmesi gibi bir akış varsa bunu açıkça anlat. Bu sadece anlatım örneğidir; her ayetin gerçek bağlamını metinden araştır.
-- Kendi sure içi bağlamını esas al; metnin desteklemediği bir akış uydurma.
+3. AYETİN BAĞLAMI (SİYAK-SİBAK):
+- Bu bölüm tek başlık ve tek JSON girdisi olacak. Başlık tam olarak "Ayetin Bağlamı (Siyak-Sibak)" olsun.
+- İncelenen ayeti merkez al; önceki ve sonraki ayetleri yalnızca bu ayetin doğru anlaşılmasına katkı sağladıkları ölçüde kullan.
+- Gerekli yakın ayetlerin hem Arapça metnini hem Elmalılı mealini BAĞLAM VERİSİ'nden oku. Bağlamı tahmin etme; ayetlerin gerçek içeriğine dayan.
+- Kısa ve tek bir bütün hâlinde açıkla: Öncesinde hangi konu/ifade hazırlanıyor, incelenen ayet bu akışta ne söylüyor, sonrasında konu nasıl devam ediyor? Bu üç aşamayı ayrı ayrı başlıklandırma veya üç ayrı özet yazma.
+- Mevcut ayeti tek başına okuyan kişinin yanlış anlamasını önleyecek kadar açıklama yap; ayetin anlamını genişletip başka bir konuya dönüştürme.
+- Yalnızca anlam için gerekli ayet aralığını belirt. Her yakın ayeti tek tek sıralama; örneğin "Bakara suresinin 183-186. ayetlerinde..." biçiminde topluca referans ver.
+- Önceki veya sonraki ayetle anlamlı bir bağ yoksa yapay bağ kurma; bunu kısa ve açık biçimde belirt.
+- Hedef: ayetin öncesi ve sonrasıyla birlikte ne anlattığını okuyucuya tek okumada kavratmak. Kısa, öz ve ayete özgü yaz.
 
 4. DİL BİLİMİ VE ANLAMIN AÇIKLANMASI:
 - Bu bölüm yalnızca ayetin Arapça kuruluşunun anlamı nasıl oluşturduğunu açıklasın. Kelime kelime bölümündeki sözlük anlamlarını yeniden listeleme; meal veya tefsir tekrarı yapma.
@@ -408,13 +408,16 @@ KESİN SINIR:
 - Bu üç başlığı birleştirme, silme, yeniden adlandırma veya başka başlık ekleme. İçerikleri birbirini tekrar etmeyecek şekilde temiz ve ayete özgü tut.
 
 5. İNİŞ BİLGİSİ:
-- Sure ve ayetin iniş sınıflandırmasını tek, kısa ve doğrudan cümleyle yaz.
-- Mekkî ise: "Mekkî — Hicretten önce, Mekke döneminde inmiştir."
-- Medenî ise: "Medenî — Hicretten sonra, Medine döneminde inmiştir."
-- Sure genel kabulüne göre sınıflandırılıyorsa bunu sure sınıflandırması olarak belirt; ayete özgü farklı bir hüküm ancak güvenilir bilgi varsa yaz.
-- Bu ayrımın ne anlama geldiğini ayrıca açıklama. Coğrafya, hicret tanımı veya uzun yöntem açıklaması ekleme.
-- İhtilaf varsa yalnızca kısa bir not düş.
-- Özel iniş sebebini ayrı başlıkta ele al. Güvenilir ve doğrudan rivayet varsa bir cümleyle anlat. Yoksa tam olarak "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor." yaz.
+- "Mekki / Medeni" ve "İniş sebebi" alt başlıklarını koru; birbirine karıştırma.
+- MEKKÎ / MEDENÎ: Yalnızca "Mekkî" veya "Medenî" demekle yetinme. Önce hicretten önce/sonra oluşunu belirt; ardından ayetin/surenin bilinen tarihsel dönemini ve güvenilir kaynakların ilişkilendirdiği olay veya şartları bir-iki kısa cümleyle açıkla.
+- Tarihsel çerçeve için varsa savaş, hicret, antlaşma, Müslüman topluluğun oluşumu, müşrik baskısı veya belirli bir olayla ilişkisini belirt. Olayın ayetin inişine doğrudan sebep olduğu kanıtlanmıyorsa "şu olaydan sonra/şu dönemde" gibi kronolojik bağ kur; "bu olay sebebiyle indi" deme.
+- Ayetin kesin iniş tarihi bilinmiyorsa kesin tarih uydurma. Sure genel olarak Mekkî/Medenî kabul ediliyorsa bunu açıkça "sure genel sınıflandırmasına göre" diye belirt; ayetin özel zamanı konusunda kesinlik iddia etme.
+- Dönem veya olay bağlantısı kaynaklarda ihtilaflıysa bunu kısa biçimde belirt. Sırf boşluğu doldurmak için tarihsel arka plan üretme.
+- İNİŞ SEBEBİ: Bu başlıkta önce klasik esbâb-ı nüzûl kaynaklarında ve güvenilir hadis/tefsir rivayetlerinde ayete doğrudan bağlanan anlatımları araştır. Özellikle Vâhidî, Süyûtî, Taberî ve ilgili sahih hadis kaynaklarında aktarılan rivayetleri dikkate al.
+- Bir rivayet varsa olayın özünü, rivayetin kime dayandırıldığını ve kaynağını kısa biçimde yaz. Rivayetin sıhhat durumu veya isnadı hakkında kaynakta değerlendirme varsa bunu belirt; farklı rivayetler varsa aralarındaki farkı karıştırmadan özetle.
+- Ayetin konusuyla ilgili genel tarihsel olayları, doğrudan nüzul sebebi rivayetiymiş gibi sunma. Birden fazla rivayeti tek kesin olay gibi birleştirme.
+- Kaynakta açıkça sebeb-i nüzul rivayeti bulunmadığını doğrulamadan "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor." deme. Kaynaklarda özel bir rivayet bulunamadığında daha ihtiyatlı biçimde "İncelenen kaynaklarda bu ayete bağlanan özel bir nüzul rivayeti tespit edilemedi." yaz.
+- "Her ayetin mutlaka özel bir nüzul sebebi vardır" varsayımını da yapma. Rivayet varsa aktar; yoksa yokluğunu kaynak taramasının sınırını belirterek ifade et.
 - Sure sınıflandırmasını özel iniş sebebi gibi sunma.
 
 BAĞLAM VERİSİ:
@@ -432,7 +435,7 @@ YALNIZCA geçerli JSON döndür. Şema:
  "sections":{
   "kelime_kelime_anlam":[{"heading":"Kelime kelime anlam","content":"..."}],
   "ayet_konusu_capraz_baglam":[{"heading":"Ayetin konusu","content":"..."},{"heading":"Kur'an'da çapraz bağlam","content":"..."}],
-  "siyak_sibak":[{"heading":"Öncesindeki ayetler","content":"..."},{"heading":"İncelenen ayet","content":"..."},{"heading":"Sonrasındaki ayetler","content":"..."}],
+  "siyak_sibak":[{"heading":"Ayetin Bağlamı (Siyak-Sibak)","content":"..."}],
   "dil_bilimi":[{"heading":"Dil bilimi ve anlamın açıklanması","content":"..."},{"heading":"Kelime ve ifade incelemesi","content":"..."},{"heading":"Cümle yapısı ve anlam etkisi","content":"..."}],
   "inis_bilgisi":[{"heading":"Mekki / Medeni","content":"..."},{"heading":"İniş sebebi","content":"..."}]
  }
