@@ -1,0 +1,57 @@
+{
+  "reference": "3:43",
+  "arabic": "‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "يا — ey\nمريم — Meryem\nاقنتي — itaat et, ibadette devamlı ol\nلربك — Rabbine, efendine\nواسجدي — ve secde et, yere kapan\nواركعي — ve rükû et, eğil\nمع — ile, beraber\nالراكعين — rükû edenler, eğilenler"
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, Meryem’e Rabbine yönelme, secde etme ve rükû edenlerle birlikte rükû etme talimatını aktarır. Konusu ibadet ve bu ibadete katılımdır."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Bakara suresinin 43. ayetinde namazı yerine getirme ve rükû edenlerle birlikte rükû etme ifadeleri yer alır; toplu ibadet yönüyle bu ayetle ilişkilidir. Âl-i İmrân suresinin 42. ayeti Meryem’in seçilmesi ve arındırılmasından söz eder; 43. ayet bu hitabın devamıdır. Âl-i İmrân suresinin 44. ayeti ise Meryem hakkındaki anlatının vahyedilen gayb haberlerinden olduğunu belirtir."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Ayetin Bağlamı (Siyak-Sibak)",
+        "content": "Âl-i İmrân suresinin 42-44. ayetlerinde önce Meryem’in seçilmesi ve arındırılması bildirilir; incelenen ayette ona ibadet etmesi ve rükû edenlerle birlikte rükû etmesi söylenir. Ardından gelen ayet, Meryem’le ilgili bu anlatının vahyedilen gayb haberlerinden olduğunu ve anlatıcı kişinin olay sırasında orada bulunmadığını belirtir. Böylece ayet, Meryem hakkındaki anlatının içinde ona yöneltilen ibadet talimatını verir."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Ayet, Meryem’e doğrudan seslenerek art arda üç eylem bildirir: Rabbine bağlılık ve ibadet, secde, ardından rükû edenlerle birlikte rükû. Son ifade, eylemi tek başına değil, bir toplulukla birlikte yapma yönünü ekler."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«يا مريم» hitap ifadesidir; sözün Meryem’e yöneltildiğini gösterir. «اقنتي لربك» Rabbine yöneltilen bağlılık ve ibadeti bildirir. «واسجدي» ile «واركعي» önceki talimata bağlanan iki ayrı eylemdir. «مع الراكعين» rükû eylemini rükû edenlerle beraber yapma anlamı katar."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "Hitaptan sonra gelen emir biçimli fiiller Meryem’e yöneliktir; fiillerdeki dişil tekil hitap, muhatabın Meryem olduğunu gösterir. «و» bağlacı secde ve rükû talimatlarını önceki ifadeye ekler. «مع» ile başlayan son bölüm, rükû eylemine katılımı belirtir; ayette olumsuzluk veya soru yapısı yoktur."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Âl-i İmrân suresi, hicretten sonra Medine döneminde inmiş sureler arasında sınıflandırılır. Ayetin kesin iniş zamanı bilinmediğinden, bu sınıflandırma ayetin özel tarihini belirlemez; ayetle belirli bir tarihsel olay arasında doğrulanmış doğrudan bağ kurulamıyor."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "İncelenen klasik esbâb-ı nüzûl kaynaklarında bu ayete bağlanan özel bir nüzul rivayeti tespit edilemedi. Bu nedenle ayetin inişine dair belirli bir olay veya kişi hakkında özel sebep ileri sürülemiyor."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v12",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-07T21:24:25.925Z"
+}
