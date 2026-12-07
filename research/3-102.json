@@ -5,34 +5,40 @@
     "kelime_kelime_anlam": [
       {
         "heading": "Kelime kelime anlam",
-        "content": "يَا — ey\nأَيُّهَا — ey\nالَّذِينَ — o kimseler, onlar\nآمَنُوا — inandılar\nاتَّقُوا — sakının, korunun\nاللَّهَ — Allah\nحَقَّ — gerçek, hak, gereken\nتُقَاتِهِ — O'ndan sakınma, O'na karşı takva\nوَلَا — ve ... değil, ve ... yapmayın\nتَمُوتُنَّ — ölürsünüz, ölmeyin\nإِلَّا — ancak, dışında\nوَأَنْتُمْ — ve siz\nمُسْلِمُونَ — Müslümanlar, teslim olanlar"
+        "content": "يا — ey\nأيها — ey\nالذين — o kimseler ki, onlar\nآمنوا — inandılar, güven duydular\nاتقوا — sakının, korunun\nالله — Allah\nحق — gerçek, hak, gereken\nتقاته — O'ndan sakınma, O'na karşı duyulan saygılı korku\nولا — ve ... değil, ...mayın\nتموتن — ölürsünüz, ölmeyin\nإلا — ancak, dışında\nوأنتم — ve siz\nمسلمون — teslim olanlar, Müslümanlar"
       }
     ],
     "dil_bilimi": [
       {
         "heading": "Dil bilimi ve anlamın açıklanması",
-        "content": "Ayet önce hitap edilen grubu belirtir, ardından bir emir ve olumsuz bir istek bildirir. Son bölüm, ölüm anındaki durumu «وَأَنْتُمْ مُسْلِمُونَ» ifadesiyle tanımlar."
+        "content": "Cümle önce «يا أيها الذين آمنوا» (“Ey inananlar”) ifadesiyle seslenir; ardından «اتقوا الله» (“Allah'a karşı takvalı olun”) emri gelir. Son kısım, ölüm anında bulunulacak durumu «إلا وأنتم مسلمون» (“ancak siz teslim olmuşken”) ifadesiyle belirtir."
       },
       {
         "heading": "Kelime ve ifade incelemesi",
-        "content": "«يَا أَيُّهَا الَّذِينَ آمَنُوا» ifadesi, sözü inananlara yönelten sesleniştir. «حَقَّ تُقَاتِهِ» ifadesi, sakınmanın niteliğini «gerektiği ölçüde» vurgular. «إِلَّا وَأَنْتُمْ مُسْلِمُونَ» bölümündeki «إِلَّا», ölümle ilgili ifadeyi bir koşulla sınırlar."
+        "content": "«حق تقاته» ifadesi, sakınma ve bağlılık niteliğinin hakkıyla yerine getirilmesini anlatan vurgulu bir tamlamadır. «إلا وأنتم مسلمون» yapısı, «ölmeyin» yasağını «teslim olmuş durumda olma» şartıyla sınırlar."
       },
       {
         "heading": "Cümle yapısı ve anlam etkisi",
-        "content": "«اتَّقُوا» çoğul kişilere yöneltilmiş emir fiilidir; «اللَّهَ» bu fiilin nesnesidir. «وَلَا تَمُوتُنَّ» bağlaçla önceki emre eklenir ve güçlü bir olumsuz istek kurar. «أَنْتُمْ» çoğul özneyi açıkça belirtir; «مُسْلِمُونَ» ise bu öznenin durumunu bildirir."
+        "content": "«اتقوا» hitap edilen topluluğa yöneltilmiş emirdir. «لا تموتن» olumsuz emir bildirir; «وأنتم»deki «siz» zamiri de «مسلمون» sözüyle nitelenen kişileri gösterir. Bu yapı, ölümün zamanını belirlemekten çok, ölüm gerçekleştiğinde bulunulması istenen hâli vurgular."
       }
     ],
     "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Anlam ailesi ve kelime yapısı",
+        "content": "آمنوا: “Güvenmek ve inanıp doğrulamak” anlam ailesindendir; seslenilen topluluğu inananlar olarak niteler.\nاتقوا: “Sakınmak ve korunmak” anlam ailesindendir; Allah'a karşı takvalı olma emrini anlatır.\nحق تقاته: “Bir şeyi hakkıyla yerine getirme” ve “sakınma” anlamlarını bir araya getirir; istenen niteliğin vurgusunu kurar.\nتموتن: “Ölmek” anlamındadır; hitap edilen topluluğa yöneltilen olumsuz bildirimi taşır.\nمسلمون: “Teslim olmak” anlam ailesindendir; ölüm anında bulunulması belirtilen topluluk niteliğini anlatır."
+      }
+    ],
     "kisa_ozet": [
       {
         "heading": "Kısa Özet",
-        "content": "Ayet, inananlara Allah'a karşı gerektiği gibi sakınmalarını ve Müslüman olarak ölmelerini bildirir."
+        "content": "Ayet, inananlara Allah'a karşı takvalı olmalarını ve ölüm geldiğinde teslim olmuş durumda bulunmalarını bildirir."
       }
     ]
   },
-  "analysisSchemaVersion": "2026-12-08-v13",
+  "analysisSchemaVersion": "2026-12-08-v14",
   "source": "KFGQPC Hafs Smart v0.8",
   "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
   "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
-  "createdAt": "2026-12-07T22:13:04.230Z"
+  "createdAt": "2026-12-07T22:22:19.364Z"
 }
