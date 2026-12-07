@@ -1,0 +1,57 @@
+{
+  "reference": "2:188",
+  "arabic": "‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "وَلا — ve …-mayın\nتَأْكُلُوا — yiyin, tüketin\nأَمْوَالَكُمْ — mallarınızı, servetlerinizi\nبَيْنَكُمْ — aranızda, birbiriniz arasında\nبِالْبَاطِلِ — haksızlıkla, geçersiz biçimde, asılsız yolla\nوَتُدْلُوا — ve sunun, ulaştırın\nبِهَا — onu, onlarla\nإِلَى — …e, …a\nالْحُكَّامِ — hâkimlere, yöneticilere\nلِتَأْكُلُوا — yemek, tüketmek için\nفَرِيقًا — bir kısmı, bir bölümü\n't"
+      }
+    ],
+    "ayet_konusu_capraz_baglam": [
+      {
+        "heading": "Ayetin konusu",
+        "content": "Ayet, insanların mallarını aralarında haksız yollarla edinmeyi ve başkalarının malını almak amacıyla yargı mercilerine başvurmayı konu edinir. Bunu yapanların gerçeği bildiği de cümlede belirtilir."
+      },
+      {
+        "heading": "Kur'an'da çapraz bağlam",
+        "content": "Nisâ suresinin 29. ayeti, malların karşılıklı rızaya dayalı ticaret dışında haksız yolla yenmesini ele alır. Nisâ suresinin 135. ayeti, hak ve adalet gözetilerek şahitlik edilmesini ister; bu, yargı önünde doğru davranma konusuyla ilişkilidir. Bakara suresinin 279. ayeti, başkasına haksızlık etme ve haksızlığa uğrama meselesini borç ilişkileri bağlamında açıklar."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Ayetin Bağlamı (Siyak-Sibak)",
+        "content": "Bakara suresinin 183-187. ayetlerinde oruç, Ramazan, kolaylıklar ve oruç gecelerindeki hükümler ele alınır. 188. ayet, bu akışın ardından malların haksız yolla edinilmesi ve bu amaçla hâkimlere başvurulması konusuna geçer. Bakara suresinin 189. ayetinde hilâllerin vakit ölçüsü oluşu gündeme gelir; yakın ayetler arasında doğrudan bir açıklama bağı kurulmaz."
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle önce bir davranışı yasaklar, ardından aynı uyarıyı yargı mercilerine mal sunma ve başkalarının mallarından pay alma amacıyla ilişkilendirir. Son bölüm, bu davranışın bilerek yapılmasına dikkat çeker."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«أَمْوَالَكُمْ بَيْنَكُمْ» ifadesi, malları topluluk içindeki kişiler arasında ortak bir mesele olarak sunar. «بِالْبَاطِلِ» yasaklanan edinme yolunun niteliğini belirtir. «لِتَأْكُلُوا فَرِيقًا» ifadesindeki amaç bildiren yapı, hâkimlere sunulan şey ile başkasının malından pay alma hedefini birbirine bağlar. «وَأَنْتُمْ تَعْلَمُونَ» ise bu işin bilerek yapılmasını ifade eder."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«لا» fiilin önüne gelerek olumsuz emir kurar; çoğul fiil biçimi hitabın birden fazla kişiye yöneldiğini gösterir. «أموالكم» ifadesindeki “sizin” eki, muhataplara ait malları belirtirken «أموال الناس» tamlamasındaki “insanların” sözü başkalarına ait malları gösterir. «بها» zamiri, önceki mal ifadesine döner. «وأنتم تعلمون» bölümü, yeni bir emir değil, muhatapların durumunu bildiren bir cümledir."
+      }
+    ],
+    "inis_bilgisi": [
+      {
+        "heading": "Mekki / Medeni",
+        "content": "Bakara suresi Medenî kabul edilir; yani hicretten sonra indirilmiştir. Sure, Medine’de Müslüman topluluğun oluştuğu döneme aittir; bu ayetin kesin iniş tarihi veya belirli bir tarihsel olayla bağlantısı burada belirlenememektedir."
+      },
+      {
+        "heading": "İniş sebebi",
+        "content": "İncelenen klasik esbâb-ı nüzûl kaynaklarında bu ayete doğrudan bağlanan özel bir iniş rivayeti tespit edilemedi. Ayetin genel konusu veya surenin Medine döneminde inmiş olması, tek başına özel bir iniş sebebi sayılmaz."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-06-v12",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-07T13:16:36.829Z"
+}
