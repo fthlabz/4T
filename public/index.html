@@ -382,10 +382,9 @@
     document.getElementById("scrollTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
     const sectionLabels={
       kelime_kelime_anlam:"",
-      ayet_konusu_capraz_baglam:"",
-      siyak_sibak:"",
       dil_bilimi:"",
-      inis_bilgisi:""
+      siyak_sibak:"",
+      kisa_ozet:""
     };
     function makeResearchPanel(){const panel=document.createElement("div");panel.className="research-panel";const status=document.createElement("p");status.className="research-status";panel.append(status);return {panel,status};}
     function cleanResearchText(value){
