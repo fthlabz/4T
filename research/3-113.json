@@ -1,0 +1,49 @@
+{
+  "reference": "3:113",
+  "arabic": "‏‏‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "لَيْسُوا — değiller\nسَوَاء — eşit, denk, aynı\nمِنْ — -den, -dan; arasından\nأَهْلِ — halk, topluluk, aile\nالْكِتَابِ — kitap, yazı\nأُمَّةٌ — topluluk, halk, ümmet\nقَائِمَةٌ — ayakta duran, duran\nيَتْلُونَ — okurlar, ardı sıra giderler\nآيَاتِ — işaretler, ayetler\nاللَّهِ — Allah\nآنَاءِ — vakitler, saatler\nاللَّيْلِ — gece\nوَهُمْ — ve onlar\nيَسْجُدُونَ — secde ederler, yere kapanırlar"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle önce «لَيْسُوا سَوَاء» (aynı değiller) ifadesiyle bir farklılık bildirir. Ardından «مِنْ أَهْلِ الْكِتَابِ أُمَّةٌ قَائِمَةٌ» (Kitap ehlinden bir topluluk) denilerek bu topluluk tanıtılır; sonraki ifadeler onu betimler."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«أُمَّةٌ قَائِمَةٌ» belirli bir topluluğu tanıtır; «قَائِمَةٌ» bu topluluğun niteliğini bildirir. «يَتْلُونَ آيَاتِ اللَّهِ» topluluğun yaptığı işi, «آنَاءَ اللَّيْلِ» ise bu işin gece vakitlerinde gerçekleştiğini belirtir. «وَهُمْ يَسْجُدُونَ» okuma ifadesine, onların secde hâlinde oluşunu ekler."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«لَيْسُوا» içindeki «وا» (onlar) önceki bağlamda anılan kişilere gönderme yapar. «أُمَّةٌ» tekil biçimde, topluluk olarak sunulur; «يَتْلُونَ» ve «يَسْجُدُونَ» ise topluluğun üyelerini çoğul biçimde anlatır. «وَ» (ve) okuma ile secde etme ifadelerini birbirine bağlar."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Ayetin bağlamı — kısa not",
+        "content": "Önceki ayette Kitap ehlinin hepsinin aynı olmadığı belirtilir; bu ayet, onların içindeki bir topluluğu tarif eder."
+      }
+    ],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Anlam ailesi ve kelime yapısı",
+        "content": "سَوَاء: Eşitlik ve benzerlik anlam ailesindendir; cümlede söz konusu kişilerin aynı olmadığını bildirir.\nأُمَّةٌ: İnsan topluluğu anlam ailesindendir; cümlede niteliği açıklanan grubu gösterir.\nقَائِمَةٌ: Ayakta durma anlam ailesindendir; cümlede topluluğun niteliğini belirtir.\nيَتْلُونَ: Okuma ve ardı sıra gitme anlam ailesindendir; cümlede topluluğun yaptığı okumayı anlatır.\nيَسْجُدُونَ: Secde etme ve yere kapanma anlam ailesindendir; cümlede topluluğun secde edişini anlatır."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Ayet, Kitap ehlinin içindeki bir topluluğun gece vakitlerinde Allah’ın ayetlerini okuyup secde ettiğini bildirir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-08-v14",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-07T22:25:08.693Z"
+}
