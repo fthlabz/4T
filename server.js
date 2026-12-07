@@ -14,7 +14,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(6400, Math.max(3200, Number(process.env.AI_MAX_TOKENS || 6000)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-08-v13";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-08-v14";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -224,7 +224,7 @@ async function readArchive(reference) {
   // Yalnızca bu uygulamanın güncel araştırma şeması kabul edilir.
   // Eski sürüm veya başka bir referansa ait kayıt hiçbir koşulda kullanıcıya gösterilmez.
   if (document.analysisSchemaVersion !== ANALYSIS_SCHEMA_VERSION || document.reference !== reference) return null;
-  const allowed = ["kelime_kelime_anlam","siyak_sibak","dil_bilimi","kisa_ozet"];
+  const allowed = ["kelime_kelime_anlam","dil_bilimi","siyak_sibak","anlam_ailesi_kelime_yapisi","kisa_ozet"];
   const sections = {};
   for (const key of allowed) {
     if (!document.sections || !Object.prototype.hasOwnProperty.call(document.sections, key)) return null;
@@ -243,7 +243,7 @@ async function saveArchive(reference, document) {
     try { current = JSON.parse(Buffer.from(file.content || "", "base64").toString("utf8")); }
     catch { current = null; }
     if (current?.analysisSchemaVersion === ANALYSIS_SCHEMA_VERSION && current?.reference === reference) {
-      const error = new Error("Bu ayetin v13 araştırması zaten güncel.");
+      const error = new Error("Bu ayetin v14 araştırması zaten güncel.");
       error.status = 409;
       throw error;
     }
@@ -253,7 +253,7 @@ async function saveArchive(reference, document) {
     throw new Error("Arşivde mevcut kayıt kontrol edilemedi.");
   }
   const body = {
-    message: `Write v13 Quran research ${reference}`,
+    message: `Write v14 Quran research ${reference}`,
     content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
     branch: ARCHIVE_BRANCH
   };
@@ -356,7 +356,7 @@ app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
     if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
-    const prompt = `4T için yalnızca v13 JSON şemasındaki dört bölümden oluşan, ayet merkezli, güvenilir ve anlaşılır bir araştırma hazırla. Türkçe yaz. Gereksiz akademik anlatımdan kaçın. Her bölüm kısa, net ve okuyucunun Arapça bilmediği varsayımıyla hazırlanmalı. Ayetin bütün kelimelerini atlama; kelime listesi gerektiğinde diğer bölümlerden uzun olabilir.
+    const prompt = `4T için yalnızca v14 JSON şemasındaki beş bölümden oluşan, ayet merkezli, güvenilir ve anlaşılır bir araştırma hazırla. Türkçe yaz. Gereksiz akademik anlatımdan kaçın. Her bölüm kısa, net ve okuyucunun Arapça bilmediği varsayımıyla hazırlanmalı. Ayetin bütün kelimelerini atlama; kelime listesi gerektiğinde diğer bölümlerden uzun olabilir.
 
 KESİN SINIR:
 - Tefsir, müfessir görüşü, dinî hüküm, ahlaki öğüt, tasavvufî/işârî/sembolik yorum üretme.
@@ -396,7 +396,19 @@ KESİN SINIR:
   3) "Cümle yapısı ve anlam etkisi": Özne-fiil-nesne ilişkisi, zamirler, bağlaçlar, olumsuzluk, vurgu ve kelime sırasının anlam üzerindeki somut etkisini açıkla.
 - Bu üç başlığı birleştirme, silme, yeniden adlandırma veya başka başlık ekleme. İçerikleri birbirini tekrar etmeyecek şekilde temiz ve ayete özgü tut.
 
-5. KISA ÖZET:
+
+5. ANLAM AİLESİ VE KELİME YAPISI:
+- Bu bölüm, önemli kelimelerin hangi anlam ailesine ait olduğunu ve ayetin cümlesinde hangi işi veya durumu anlattığını sade Türkçeyle gösterir.
+- Yalnızca ayetin anlamını kurmada belirleyici olan kelimeleri seç; her kelimeyi zorunlu olarak tekrar etme.
+- Her kelime için iki noktayı kısa biçimde açıkla: (1) güvenilir sözlük anlamlarına dayanan anlam ailesi, (2) bu cümlede anlattığı eylem, çağrı, uyarı, durum veya kişi/topluluk niteliği.
+- Arapça gramer terimleri, teknik dilbilim terimleri, harf-harf kök gösterimleri veya biçim kodları kullanma. Örneğin "cezr", "vezin", "mâzi", "muzari", "mef'ul", "çoğul emir fiili" ya da "ء-م-ن kökü" yazma.
+- Kelimenin anlam ailesini, aynı kökten türemiş her kelimenin anlamlarını karıştırmadan açıkla. Doğrulanmayan anlam bağı kurma.
+- Ek veya zamir bir anlam katıyorsa bunu teknik terim kullanmadan sade Türkçeyle açıkla.
+- Tefsir, tarih, mezhep yorumu, öğüt veya spekülatif etimoloji ekleme. Dil bilimi bölümündeki açıklamaları tekrar etme.
+- Kısa, doğrudan maddeler kullan. Her madde şu biçimde olsun: "آمَنُوا: \"Güvenmek ve inanıp doğrulamak\" anlam ailesindendir; ayette daha önce gerçekleşmiş inanma eylemini anlatır."
+- Başlık tam olarak "Anlam ailesi ve kelime yapısı" olsun.
+
+6. KISA ÖZET:
 - Kelime ve dil incelemesi tamamlandıktan sonra ayetin söylediğini tek, yalın ve doğrudan bir cümleyle özetle.
 - Yeni tefsir, öğüt, yorum veya önceki bölümlerin uzun tekrarı olmasın.
 - Cümle, ayetin temel mesajını doğru ve sade biçimde ifade etsin.
@@ -417,6 +429,7 @@ YALNIZCA geçerli JSON döndür. Şema:
   "kelime_kelime_anlam":[{"heading":"Kelime kelime anlam","content":"..."}],
   "siyak_sibak":[],
   "dil_bilimi":[{"heading":"Dil bilimi ve anlamın açıklanması","content":"..."},{"heading":"Kelime ve ifade incelemesi","content":"..."},{"heading":"Cümle yapısı ve anlam etkisi","content":"..."}],
+  "anlam_ailesi_kelime_yapisi":[{"heading":"Anlam ailesi ve kelime yapısı","content":"..."}],
   "kisa_ozet":[{"heading":"Kısa Özet","content":"..."}]
  }
 }`;
@@ -456,12 +469,12 @@ YALNIZCA geçerli JSON döndür. Şema:
     if (!document || typeof document !== "object" || !document.sections || typeof document.sections !== "object") {
       throw new Error("AI analiz çıktısının yapısı geçersiz.");
     }
-    const v13Keys = ["kelime_kelime_anlam", "dil_bilimi", "siyak_sibak", "kisa_ozet"];
+    const v14Keys = ["kelime_kelime_anlam", "dil_bilimi", "siyak_sibak", "anlam_ailesi_kelime_yapisi", "kisa_ozet"];
     const cleanSections = {};
-    for (const key of v13Keys) {
+    for (const key of v14Keys) {
       const value = document.sections[key];
       if (key === "siyak_sibak" && value == null) { cleanSections[key] = []; continue; }
-      if (!Array.isArray(value)) throw new Error(`v13 araştırmasında ${key} bölümü eksik veya geçersiz.`);
+      if (!Array.isArray(value)) throw new Error(`v14 araştırmasında ${key} bölümü eksik veya geçersiz.`);
       cleanSections[key] = value;
     }
     document.sections = cleanSections;
