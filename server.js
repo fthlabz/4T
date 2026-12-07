@@ -14,7 +14,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(6400, Math.max(3200, Number(process.env.AI_MAX_TOKENS || 6000)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-06-v12";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-08-v13";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -224,7 +224,7 @@ async function readArchive(reference) {
   // Yalnızca bu uygulamanın güncel araştırma şeması kabul edilir.
   // Eski sürüm veya başka bir referansa ait kayıt hiçbir koşulda kullanıcıya gösterilmez.
   if (document.analysisSchemaVersion !== ANALYSIS_SCHEMA_VERSION || document.reference !== reference) return null;
-  const allowed = ["kelime_kelime_anlam","ayet_konusu_capraz_baglam","siyak_sibak","dil_bilimi","inis_bilgisi"];
+  const allowed = ["kelime_kelime_anlam","siyak_sibak","dil_bilimi","kisa_ozet"];
   const sections = {};
   for (const key of allowed) {
     if (!document.sections || !Object.prototype.hasOwnProperty.call(document.sections, key)) return null;
@@ -376,21 +376,11 @@ KESİN SINIR:
 - Kesin biçim: "Arapça kelime — Türkçe anlam 1, Türkçe anlam 2, Türkçe anlam 3".
 - "Bu ayetteki karşılığı", "bağlamdaki anlamı", "burada şu anlama gelir" gibi ikinci bir açıklama veya etiket kesinlikle yazma. Her kelimenin anlamlarını bir kez ver; aynı anlamı başka ifadeyle tekrar etme.
 - Bu bölümde yalnızca kelime ve Türkçe anlamları bulunsun. Açıklama cümlesi, tefsir, gramer, bağlam yorumu veya başka ayet bağlantısı ekleme.
-2. AYETİN KONUSU VE KUR'AN'DA ÇAPRAZ BAĞLAM:
-- Önce ayetin ana konusunu ve ele aldığı meseleyi bir-iki cümleyle belirle.
-- Ardından bu konunun Kur'an'ın başka sure ve ayetlerinde nerelerde ele alındığını araştır. Çapraz bağlam kelimelerin birebir tekrarını listelemek değildir; ayetin konusu ve düşünce akışı bakımından gerçek ilişkili ayetleri bul.
-- Her bağlantıda sure adı ve ayet numarasını yaz; ilgili ayetin konuyla ilişkisini ve aynı konuyu hangi açıdan ele aldığını kısa, açık Türkçeyle açıkla.
-- İlgisiz ayetleri sırf benzer bir kelime geçtiği için ekleme. Emin olmadığın referansı verme.
-
-3. AYETİN BAĞLAMI (SİYAK-SİBAK):
-- Bu bölüm tek başlık ve tek JSON girdisi olacak. Başlık tam olarak "Ayetin Bağlamı (Siyak-Sibak)" olsun.
-- İncelenen ayeti merkez al; önceki ve sonraki ayetleri yalnızca bu ayetin doğru anlaşılmasına katkı sağladıkları ölçüde kullan.
-- Gerekli yakın ayetlerin hem Arapça metnini hem Elmalılı mealini BAĞLAM VERİSİ'nden oku. Bağlamı tahmin etme; ayetlerin gerçek içeriğine dayan.
-- Kısa ve tek bir bütün hâlinde açıkla: Öncesinde hangi konu/ifade hazırlanıyor, incelenen ayet bu akışta ne söylüyor, sonrasında konu nasıl devam ediyor? Bu üç aşamayı ayrı ayrı başlıklandırma veya üç ayrı özet yazma.
-- Mevcut ayeti tek başına okuyan kişinin yanlış anlamasını önleyecek kadar açıklama yap; ayetin anlamını genişletip başka bir konuya dönüştürme.
-- Yalnızca anlam için gerekli ayet aralığını belirt. Her yakın ayeti tek tek sıralama; örneğin "Bakara suresinin 183-186. ayetlerinde..." biçiminde topluca referans ver.
-- Önceki veya sonraki ayetle anlamlı bir bağ yoksa yapay bağ kurma; bunu kısa ve açık biçimde belirt.
-- Hedef: ayetin öncesi ve sonrasıyla birlikte ne anlattığını okuyucuya tek okumada kavratmak. Kısa, öz ve ayete özgü yaz.
+2. AYETİN BAĞLAMI — KISA NOT:
+- Bu bölüm yalnızca ayetin tek başına okunmasında yanlış anlaşılma ihtimali varsa kullanılsın.
+- Önceki ve sonraki ayetlerden sadece gerekli olanı dikkate al; ayetin ana anlamını bir-iki cümleyle netleştir.
+- Sureler arası çapraz ayet listesi, konu özeti veya uzun siyak-sibak anlatımı üretme.
+- Gerekli değilse bu bölümü boş dizi olarak döndür.
 
 4. DİL BİLİMİ VE ANLAMIN AÇIKLANMASI:
 - Bu bölüm yalnızca ayetin Arapça kuruluşunun anlamı nasıl oluşturduğunu açıklasın. Kelime kelime bölümündeki sözlük anlamlarını yeniden listeleme; meal veya tefsir tekrarı yapma.
@@ -407,18 +397,10 @@ KESİN SINIR:
   3) "Cümle yapısı ve anlam etkisi": Özne-fiil-nesne ilişkisi, zamirler, bağlaçlar, olumsuzluk, vurgu ve kelime sırasının anlam üzerindeki somut etkisini açıkla.
 - Bu üç başlığı birleştirme, silme, yeniden adlandırma veya başka başlık ekleme. İçerikleri birbirini tekrar etmeyecek şekilde temiz ve ayete özgü tut.
 
-5. İNİŞ BİLGİSİ:
-- "Mekki / Medeni" ve "İniş sebebi" alt başlıklarını koru; birbirine karıştırma.
-- MEKKÎ / MEDENÎ: Yalnızca "Mekkî" veya "Medenî" demekle yetinme. Önce hicretten önce/sonra oluşunu belirt; ardından ayetin/surenin bilinen tarihsel dönemini ve güvenilir kaynakların ilişkilendirdiği olay veya şartları bir-iki kısa cümleyle açıkla.
-- Tarihsel çerçeve için varsa savaş, hicret, antlaşma, Müslüman topluluğun oluşumu, müşrik baskısı veya belirli bir olayla ilişkisini belirt. Olayın ayetin inişine doğrudan sebep olduğu kanıtlanmıyorsa "şu olaydan sonra/şu dönemde" gibi kronolojik bağ kur; "bu olay sebebiyle indi" deme.
-- Ayetin kesin iniş tarihi bilinmiyorsa kesin tarih uydurma. Sure genel olarak Mekkî/Medenî kabul ediliyorsa bunu açıkça "sure genel sınıflandırmasına göre" diye belirt; ayetin özel zamanı konusunda kesinlik iddia etme.
-- Dönem veya olay bağlantısı kaynaklarda ihtilaflıysa bunu kısa biçimde belirt. Sırf boşluğu doldurmak için tarihsel arka plan üretme.
-- İNİŞ SEBEBİ: Bu başlıkta önce klasik esbâb-ı nüzûl kaynaklarında ve güvenilir hadis/tefsir rivayetlerinde ayete doğrudan bağlanan anlatımları araştır. Özellikle Vâhidî, Süyûtî, Taberî ve ilgili sahih hadis kaynaklarında aktarılan rivayetleri dikkate al.
-- Bir rivayet varsa olayın özünü, rivayetin kime dayandırıldığını ve kaynağını kısa biçimde yaz. Rivayetin sıhhat durumu veya isnadı hakkında kaynakta değerlendirme varsa bunu belirt; farklı rivayetler varsa aralarındaki farkı karıştırmadan özetle.
-- Ayetin konusuyla ilgili genel tarihsel olayları, doğrudan nüzul sebebi rivayetiymiş gibi sunma. Birden fazla rivayeti tek kesin olay gibi birleştirme.
-- Kaynakta açıkça sebeb-i nüzul rivayeti bulunmadığını doğrulamadan "Bu ayet için doğrulanmış özel bir iniş sebebi bilinmiyor." deme. Kaynaklarda özel bir rivayet bulunamadığında daha ihtiyatlı biçimde "İncelenen kaynaklarda bu ayete bağlanan özel bir nüzul rivayeti tespit edilemedi." yaz.
-- "Her ayetin mutlaka özel bir nüzul sebebi vardır" varsayımını da yapma. Rivayet varsa aktar; yoksa yokluğunu kaynak taramasının sınırını belirterek ifade et.
-- Sure sınıflandırmasını özel iniş sebebi gibi sunma.
+5. KISA ÖZET:
+- Kelime ve dil incelemesi tamamlandıktan sonra ayetin söylediğini tek, yalın ve doğrudan bir cümleyle özetle.
+- Yeni tefsir, öğüt, yorum veya önceki bölümlerin uzun tekrarı olmasın.
+- Cümle, ayetin temel mesajını doğru ve sade biçimde ifade etsin.
 
 BAĞLAM VERİSİ:
 ${JSON.stringify(contextVerses)}
@@ -434,10 +416,9 @@ YALNIZCA geçerli JSON döndür. Şema:
  "arabic":${JSON.stringify(verse.aya_text)},
  "sections":{
   "kelime_kelime_anlam":[{"heading":"Kelime kelime anlam","content":"..."}],
-  "ayet_konusu_capraz_baglam":[{"heading":"Ayetin konusu","content":"..."},{"heading":"Kur'an'da çapraz bağlam","content":"..."}],
-  "siyak_sibak":[{"heading":"Ayetin Bağlamı (Siyak-Sibak)","content":"..."}],
+  "siyak_sibak":[],
   "dil_bilimi":[{"heading":"Dil bilimi ve anlamın açıklanması","content":"..."},{"heading":"Kelime ve ifade incelemesi","content":"..."},{"heading":"Cümle yapısı ve anlam etkisi","content":"..."}],
-  "inis_bilgisi":[{"heading":"Mekki / Medeni","content":"..."},{"heading":"İniş sebebi","content":"..."}]
+  "kisa_ozet":[{"heading":"Kısa Özet","content":"..."}]
  }
 }`;
 
