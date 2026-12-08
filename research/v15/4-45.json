@@ -1,0 +1,44 @@
+{
+  "reference": "4:45",
+  "arabic": "‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "وَاللهُ — ve Allah\nأَعْلَمُ — daha iyi bilen, en iyi bilen\nبِأَعْدَائِكُمْ — düşmanlarınız hakkında, düşmanlarınızı\nوَكَفَى — ve yeterli oldu, ve yetti\nبِاللهِ — Allah ile, Allah sayesinde\nوَلِيًّا — dost, yakın, koruyucu\nوَكَفَى — ve yeterli oldu, ve yetti\nبِاللهِ — Allah ile, Allah sayesinde\nنَصِيرًا — yardımcı, destekçi"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle önce Allah’ın düşmanları bilmesine, ardından Allah’ın dost ve yardımcı olarak yeterli oluşuna işaret eden iki ifadeye ilerler."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "أَعْلَمُ بِأَعْدَائِكُمْ ifadesinde أَعْلَمُ, bilme niteliğini karşılaştırmalı ve güçlü biçimde bildirir; بِأَعْدَائِكُمْ ise bu bilginin konusunu gösterir. كَفَى بِاللهِ yapısı, yeterli olanı Allah olarak öne çıkarır. وَلِيًّا ve نَصِيرًا, bu yeterliliğin iki ayrı yönünü adlandırır."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "İlk bölümde bilen özne Allah’tır; düşmanlar ise بِأَعْدَائِكُمْ ifadesiyle bilmenin konusu olur. وَ bağlacı cümleyi iki kez sürdürür, كَفَى fiilinin tekrarı dostluk ve yardım niteliğini ayrı ayrı vurgular. كَفَى بِاللهِ ifadesini kelimesi kelimesine “Allah ile yetti” diye çevirmek doğal Türkçede “Allah yeter” biçiminde karşılanır."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Anlam ailesi ve kelime yapısı",
+        "content": "الله — Özel ad olarak Allah’ı ifade eder.\nأَعْلَمُ — Bilme anlamı taşıyan aileye bağlıdır; biçimi, bilme niteliğini daha üstün derecede anlatır.\nأَعْدَائِكُمْ — أَعْدَاء, düşman anlamındaki عَدُوّ kelimesinin çoğuludur; sonundaki كُمْ “sizin” anlamını katar.\nكَفَى — Yeterli olma ve ihtiyacı karşılama anlamı taşır.\nالله — Özel ad olarak Allah’ı ifade eder.\nوَلِيًّا — Yakınlık anlam ailesindendir; yakın olan kişiyi dost veya koruyucu olarak adlandırır.\nكَفَى — Yeterli olma ve ihtiyacı karşılama anlamı taşır.\nالله — Özel ad olarak Allah’ı ifade eder.\nنَصِيرًا — Yardım etme anlam ailesindendir; yardım eden kişiyi anlatır."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Allah düşmanları en iyi bilendir ve dost, yardımcı olarak yeterlidir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v15",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-08T23:50:55.991Z"
+}
