@@ -14,7 +14,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(6400, Math.max(3200, Number(process.env.AI_MAX_TOKENS || 6000)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-08-v14";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-09-v15";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -190,7 +190,7 @@ function replaceForbiddenTerm(value) {
 }
 function archivePath(reference) {
   const [surah, ayah] = reference.split(":").map(Number);
-  return `research/${surah}-${ayah}.json`;
+  return `research/v15/${surah}-${ayah}.json`;
 }
 async function githubRequest(url, options = {}) {
   const token = process.env.GITHUB_TOKEN;
@@ -236,28 +236,17 @@ async function saveArchive(reference, document) {
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${archivePath(reference)}`;
   const headers = { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GITHUB_TOKEN}` };
   const existing = await fetch(`${url}?ref=${encodeURIComponent(ARCHIVE_BRANCH)}`, { headers });
-  let existingSha;
   if (existing.ok) {
-    const file = await existing.json();
-    let current;
-    try { current = JSON.parse(Buffer.from(file.content || "", "base64").toString("utf8")); }
-    catch { current = null; }
-    if (current?.analysisSchemaVersion === ANALYSIS_SCHEMA_VERSION && current?.reference === reference) {
-      const error = new Error("Bu ayetin v14 araştırması zaten güncel.");
-      error.status = 409;
-      throw error;
-    }
-    // Eski şemalı dosya, yalnızca kullanıcı yeniden araştırma istediğinde v13 ile değiştirilir.
-    existingSha = file.sha;
-  } else if (existing.status !== 404) {
-    throw new Error("Arşivde mevcut kayıt kontrol edilemedi.");
+    const error = new Error("Bu ayetin v15 araştırma dosyası zaten mevcut; hiçbir kayıt üzerine yazılmadı.");
+    error.status = 409;
+    throw error;
   }
+  if (existing.status !== 404) throw new Error("v15 arşivinde mevcut kayıt kontrol edilemedi.");
   const body = {
-    message: `Write v14 Quran research ${reference}`,
+    message: `Write v15 Quran research ${reference}`,
     content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
     branch: ARCHIVE_BRANCH
   };
-  if (existingSha) body.sha = existingSha;
   await githubRequest(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 }
 
@@ -356,7 +345,7 @@ app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
     if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
-    const prompt = `4T için yalnızca v14 JSON şemasındaki beş bölümden oluşan, ayet merkezli, güvenilir ve anlaşılır bir araştırma hazırla. Türkçe yaz. Gereksiz akademik anlatımdan kaçın. Her bölüm kısa, net ve okuyucunun Arapça bilmediği varsayımıyla hazırlanmalı. Ayetin bütün kelimelerini atlama; kelime listesi gerektiğinde diğer bölümlerden uzun olabilir.
+    const prompt = `4T için yalnızca v15 JSON şemasındaki beş bölümden oluşan, ayet merkezli, güvenilir ve anlaşılır bir araştırma hazırla. Türkçe yaz. Gereksiz akademik anlatımdan kaçın. Her bölüm kısa, net ve okuyucunun Arapça bilmediği varsayımıyla hazırlanmalı. Ayetin bütün kelimelerini atlama; kelime listesi gerektiğinde diğer bölümlerden uzun olabilir.
 
 KESİN SINIR:
 - Tefsir, müfessir görüşü, dinî hüküm, ahlaki öğüt, tasavvufî/işârî/sembolik yorum üretme.
@@ -470,12 +459,12 @@ YALNIZCA geçerli JSON döndür. Şema:
     if (!document || typeof document !== "object" || !document.sections || typeof document.sections !== "object") {
       throw new Error("AI analiz çıktısının yapısı geçersiz.");
     }
-    const v14Keys = ["kelime_kelime_anlam", "dil_bilimi", "siyak_sibak", "anlam_ailesi_kelime_yapisi", "kisa_ozet"];
+    const v15Keys = ["kelime_kelime_anlam", "dil_bilimi", "siyak_sibak", "anlam_ailesi_kelime_yapisi", "kisa_ozet"];
     const cleanSections = {};
-    for (const key of v14Keys) {
+    for (const key of v15Keys) {
       const value = document.sections[key];
       if (key === "siyak_sibak" && value == null) { cleanSections[key] = []; continue; }
-      if (!Array.isArray(value)) throw new Error(`v14 araştırmasında ${key} bölümü eksik veya geçersiz.`);
+      if (!Array.isArray(value)) throw new Error(`v15 araştırmasında ${key} bölümü eksik veya geçersiz.`);
       cleanSections[key] = value;
     }
     document.sections = cleanSections;
