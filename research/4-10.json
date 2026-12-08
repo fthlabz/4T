@@ -1,0 +1,49 @@
+{
+  "reference": "4:10",
+  "arabic": "‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "إِنَّ — şüphesiz, gerçekten\nالَّذِينَ — o kimseler ki, onlar\nيَأْكُلُونَ — yerler, tüketirler\nأَمْوَالَ — mallar, servetler\nالْيَتَامَىٰ — yetimler\nظُلْمًا — haksızlık, zulüm\nإِنَّمَا — ancak, yalnızca\nيَأْكُلُونَ — yerler, tüketirler\nفِي — içinde, -de/-da\nبُطُونِهِمْ — onların karınları, onların içleri\nنَارًا — ateş\nوَ — ve\nسَيَصْلَوْنَ — ateşe girecekler, ateşin sıcaklığını tadacaklar\nسَعِيرًا — alevli ateş, kızgın ateş"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle, yetimlerin mallarını haksız yere yiyenleri tanıtarak başlar; ardından bu eylemi ve onunla ilgili sonucu bildirir. İkinci bölümdeki ateş tasviri, yapılan eylemin ağır sonucunu ifade eder."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«ظُلْمًا» — “haksızlık ederek” ifadesi, malı tüketme eyleminin nasıl yapıldığını belirtir. «فِي بُطُونِهِمْ نَارًا» — kelimesi kelimesine “karınlarında ateş” demektir; Türkçede ateşin içlerinde bulunduğunu anlatan bir tasvir oluşturur. «سَعِيرًا» ifadesi ateşi alevli olarak niteler."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«الَّذِينَ» ile başlayan bölüm, söz konusu kişileri “yetimlerin mallarını haksız yere yiyenler” diye tanımlar. «إِنَّمَا» sonraki “yerler” fiilini sınırlandırarak eylemin sonucunu vurgular. «وَ» ateşin tadılacağına ilişkin son ifadeyi önceki cümleye bağlar; «سَـ» ise bu sonucun gelecekte gerçekleşeceğini bildirir."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Ayetin bağlamı — kısa not",
+        "content": "Önceki ayetlerde yetimlerin mallarının korunması ve kendilerine teslim edilmesi konu edilir. Bu ayet, yetimlerin mallarını haksızca tüketmenin sonucunu bildirir."
+      }
+    ],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Anlam ailesi ve kelime yapısı",
+        "content": "يَأْكُلُونَ: “Yemek ve tüketmek” anlam ailesindendir; ayette yetimlerin mallarını tüketme eylemini anlatır.\nظُلْمًا: “Haksızlık ve zulüm” anlam ailesindendir; malın tüketilme biçimini niteler.\nبُطُونِهِمْ: “Karın ve iç” anlam ailesindendir; ayette kişilerin içini belirten bir ifadede kullanılır.\nنَارًا: “Ateş” anlam ailesindendir; eylemin sonucunu anlatan tasvirde yer alır.\nسَعِيرًا: “Alevli, kızgın ateş” anlam ailesindendir; ateşin niteliğini belirtir."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Ayet, yetimlerin mallarını haksız yere tüketenlerin ateşle ifade edilen ağır bir sonuçla karşılaşacağını bildirir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-08-v14",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-08T23:08:19.783Z"
+}
