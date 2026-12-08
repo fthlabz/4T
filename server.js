@@ -398,14 +398,15 @@ KESİN SINIR:
 
 
 5. ANLAM AİLESİ VE KELİME YAPISI:
-- Bu bölüm, önemli kelimelerin hangi anlam ailesine ait olduğunu ve ayetin cümlesinde hangi işi veya durumu anlattığını sade Türkçeyle gösterir.
-- Yalnızca ayetin anlamını kurmada belirleyici olan kelimeleri seç; her kelimeyi zorunlu olarak tekrar etme.
-- Her kelime için iki noktayı kısa biçimde açıkla: (1) güvenilir sözlük anlamlarına dayanan anlam ailesi, (2) bu cümlede anlattığı eylem, çağrı, uyarı, durum veya kişi/topluluk niteliği.
-- Arapça gramer terimleri, teknik dilbilim terimleri, harf-harf kök gösterimleri veya biçim kodları kullanma. Örneğin "cezr", "vezin", "mâzi", "muzari", "mef'ul", "çoğul emir fiili" ya da "ء-م-ن kökü" yazma.
-- Kelimenin anlam ailesini, aynı kökten türemiş her kelimenin anlamlarını karıştırmadan açıkla. Doğrulanmayan anlam bağı kurma.
-- Ek veya zamir bir anlam katıyorsa bunu teknik terim kullanmadan sade Türkçeyle açıkla.
+- Bu bölümde kelimenin cümlede ne anlattığını veya ayetteki görevini açıklama. Yalnızca kelimenin kökünden gelen temel anlamı, bağlı olduğu anlam ailesini ve bu temel anlamdan kelimenin bugünkü/sözlükteki kullanımına nasıl geçildiğini açıkla.
+- Ayetteki anlam taşıyan kelimeleri ayette geçtikleri sırayla incele. Kelime sayısına sınır koyma; belli sayıda kelimeden sonra durma, sonraki kelimeleri atlama veya bölümü birkaç örnekle geçiştirme. Ayetteki bütün anlamlı kelimeleri kapsa. Tek başına kök anlam taşımayan bağlaç ve benzeri küçük unsurları, kelimenin yapısını açıklamak için gerekli değilse ayrı madde yapma.
+- Her kelimede önce kısa ve açık temel anlamı yaz. Ardından gerekiyorsa bir kısa cümleyle bu temel anlamın kelimenin diğer sözlük kullanımına nasıl dönüştüğünü anlat. Kök anlam ile sonraki kullanım arasındaki bağı anlaşılır Türkçeyle kur; gereksiz tarihçe veya uzun açıklama yapma.
+- Örnek: "الْغَائِطِ — Alçak, çukur ve düzlüğe göre aşağıda kalan yer. İnsanların ihtiyaçlarını gidermek için gittikleri kuytu yerleri ifade etmek üzere kullanılmış, zamanla tuvalet ihtiyacını anlatan bir kelimeye dönüşmüştür."
+- Kelimenin kök anlamını, anlam ailesini ve kelime yapısını güvenilir sözlük bilgisine dayandır. Aynı kökten gelen her türevin anlamını bu kelimeye yükleme; kelimenin kendisiyle ilgili olmayan anlamları ekleme. Doğrulanmayan köken hikâyesi veya anlam bağı kurma.
+- Açıklamaları sade, doğal Türkçeyle yaz. Arapça gramer terimleri, teknik dilbilim terimleri, harf-harf kök gösterimleri veya biçim kodları kullanma. Gerekirse kelimenin yapısını gündelik Türkçeyle anlat.
+- Ayetin cümlesindeki işlevini, ayetteki karşılığını, bağlamdaki anlamını veya neyi anlattığını tekrar etme. "Bu ayette ... anlamına gelir", "burada ... durumunu bildirir" gibi cümleler yazma. Bu bölüm kelimenin anlam kökenini ve anlam gelişimini inceler; tefsir veya meal açıklaması değildir.
 - Tefsir, tarih, mezhep yorumu, öğüt veya spekülatif etimoloji ekleme. Dil bilimi bölümündeki açıklamaları tekrar etme.
-- Kısa, doğrudan maddeler kullan. Her madde şu biçimde olsun: "آمَنُوا: \"Güvenmek ve inanıp doğrulamak\" anlam ailesindendir; ayette daha önce gerçekleşmiş inanma eylemini anlatır."
+- Her kelimeyi ayrı madde olarak "Arapça kelime — temel anlam. Gerekliyse anlam gelişimini açıklayan tek kısa cümle." biçiminde yaz. Gereksiz açıklama ekleme; ancak kelimeyi açıklamak için gereken anlam gelişimini atlama.
 - Başlık tam olarak "Anlam ailesi ve kelime yapısı" olsun.
 
 6. KISA ÖZET:
