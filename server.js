@@ -14,7 +14,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(6400, Math.max(3200, Number(process.env.AI_MAX_TOKENS || 6000)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-09-v15";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-09-v16";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -190,7 +190,7 @@ function replaceForbiddenTerm(value) {
 }
 function archivePath(reference) {
   const [surah, ayah] = reference.split(":").map(Number);
-  return `research/v15/${surah}-${ayah}.json`;
+  return `research/v16/${surah}-${ayah}.json`;
 }
 async function githubRequest(url, options = {}) {
   const token = process.env.GITHUB_TOKEN;
@@ -237,13 +237,13 @@ async function saveArchive(reference, document) {
   const headers = { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GITHUB_TOKEN}` };
   const existing = await fetch(`${url}?ref=${encodeURIComponent(ARCHIVE_BRANCH)}`, { headers });
   if (existing.ok) {
-    const error = new Error("Bu ayetin v15 araştırma dosyası zaten mevcut; hiçbir kayıt üzerine yazılmadı.");
+    const error = new Error("Bu ayetin v16 araştırma dosyası zaten mevcut; hiçbir kayıt üzerine yazılmadı.");
     error.status = 409;
     throw error;
   }
-  if (existing.status !== 404) throw new Error("v15 arşivinde mevcut kayıt kontrol edilemedi.");
+  if (existing.status !== 404) throw new Error("v16 arşivinde mevcut kayıt kontrol edilemedi.");
   const body = {
-    message: `Write v15 Quran research ${reference}`,
+    message: `Write v16 Quran research ${reference}`,
     content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
     branch: ARCHIVE_BRANCH
   };
@@ -345,7 +345,7 @@ app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
     if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
-    const prompt = `4T için yalnızca v15 JSON şemasındaki beş bölümden oluşan, ayet merkezli, güvenilir ve anlaşılır bir araştırma hazırla. Türkçe yaz. Gereksiz akademik anlatımdan kaçın. Her bölüm kısa, net ve okuyucunun Arapça bilmediği varsayımıyla hazırlanmalı. Ayetin bütün kelimelerini atlama; kelime listesi gerektiğinde diğer bölümlerden uzun olabilir.
+    const prompt = `4T için yalnızca v16 JSON şemasındaki beş bölümden oluşan, ayet merkezli, güvenilir ve anlaşılır bir araştırma hazırla. Türkçe yaz. Gereksiz akademik anlatımdan kaçın. Her bölüm kısa, net ve okuyucunun Arapça bilmediği varsayımıyla hazırlanmalı. Ayetin bütün kelimelerini atlama; kelime listesi gerektiğinde diğer bölümlerden uzun olabilir.
 
 KESİN SINIR:
 - Tefsir, müfessir görüşü, dinî hüküm, ahlaki öğüt, tasavvufî/işârî/sembolik yorum üretme.
@@ -386,17 +386,17 @@ KESİN SINIR:
 - Bu üç başlığı birleştirme, silme, yeniden adlandırma veya başka başlık ekleme. İçerikleri birbirini tekrar etmeyecek şekilde temiz ve ayete özgü tut.
 
 
-5. ANLAM AİLESİ VE KELİME YAPISI:
-- Bu bölümde kelimenin cümlede ne anlattığını veya ayetteki görevini açıklama. Yalnızca kelimenin kökünden gelen temel anlamı, bağlı olduğu anlam ailesini ve bu temel anlamdan kelimenin bugünkü/sözlükteki kullanımına nasıl geçildiğini açıkla.
-- Ayetteki anlam taşıyan kelimeleri ayette geçtikleri sırayla incele. Kelime sayısına sınır koyma; belli sayıda kelimeden sonra durma, sonraki kelimeleri atlama veya bölümü birkaç örnekle geçiştirme. Ayetteki bütün anlamlı kelimeleri kapsa. Tek başına kök anlam taşımayan bağlaç ve benzeri küçük unsurları, kelimenin yapısını açıklamak için gerekli değilse ayrı madde yapma.
-- Her kelimede önce kısa ve açık temel anlamı yaz. Ardından gerekiyorsa bir kısa cümleyle bu temel anlamın kelimenin diğer sözlük kullanımına nasıl dönüştüğünü anlat. Kök anlam ile sonraki kullanım arasındaki bağı anlaşılır Türkçeyle kur; gereksiz tarihçe veya uzun açıklama yapma.
-- Örnek: "الْغَائِطِ — Alçak, çukur ve düzlüğe göre aşağıda kalan yer. İnsanların ihtiyaçlarını gidermek için gittikleri kuytu yerleri ifade etmek üzere kullanılmış, zamanla tuvalet ihtiyacını anlatan bir kelimeye dönüşmüştür."
-- Kelimenin kök anlamını, anlam ailesini ve kelime yapısını güvenilir sözlük bilgisine dayandır. Aynı kökten gelen her türevin anlamını bu kelimeye yükleme; kelimenin kendisiyle ilgili olmayan anlamları ekleme. Doğrulanmayan köken hikâyesi veya anlam bağı kurma.
-- Açıklamaları sade, doğal Türkçeyle yaz. Arapça gramer terimleri, teknik dilbilim terimleri, harf-harf kök gösterimleri veya biçim kodları kullanma. Gerekirse kelimenin yapısını gündelik Türkçeyle anlat.
-- Ayetin cümlesindeki işlevini, ayetteki karşılığını, bağlamdaki anlamını veya neyi anlattığını tekrar etme. "Bu ayette ... anlamına gelir", "burada ... durumunu bildirir" gibi cümleler yazma. Bu bölüm kelimenin anlam kökenini ve anlam gelişimini inceler; tefsir veya meal açıklaması değildir.
-- Tefsir, tarih, mezhep yorumu, öğüt veya spekülatif etimoloji ekleme. Dil bilimi bölümündeki açıklamaları tekrar etme.
-- Her kelimeyi ayrı madde olarak "Arapça kelime — temel anlam. Gerekliyse anlam gelişimini açıklayan tek kısa cümle." biçiminde yaz. Gereksiz açıklama ekleme; ancak kelimeyi açıklamak için gereken anlam gelişimini atlama.
-- Başlık tam olarak "Anlam ailesi ve kelime yapısı" olsun.
+5. KELİME KÖKÜ VE ANLAMI:
+- Bu bölüm mealin veya ayetin tefsirinin tekrarı değildir. Kelimenin kökünden gelen, okuyucuya kelimenin gerçek ve tarihî anlamını gösteren kısa bilgiyi ver.
+- Yalnızca kök anlamı ayetin kelimesini daha iyi anlamaya katkı sağlayan, önemli ve açıklanmaya değer kelimeleri seç. Her kelimeyi listeleme; sırf bölüm dolsun diye kelime ekleme.
+- Her maddeyi mümkün olduğunca tek satırda yaz: "Arapça kelime — kök harfleri: kökün temel anlamı; gerekiyorsa kelimenin somut veya tarihî kullanımı."
+- Örnek: "فَتِيلًا — ف ت ل: Bükmek, burmak; hurma çekirdeğinin arasındaki ince lif."
+- Kök harflerini tek başına bırakma; kökün Türkçe temel anlamını mutlaka açıkla.
+- Kelimenin kök anlamı ile kelimenin bilinen kullanımı arasındaki bağ açık ve kısa olsun. Gerekiyorsa tarihî kullanımını belirt; İslam öncesi kullanım iddiasını ancak güvenilir kaynaklarla doğrulanabiliyorsa yaz.
+- Türev listeleri, uzun etimoloji, gramer açıklaması, tefsir, ayetteki anlamı tekrar etme ve genel sözlük dökümü yapma.
+- Her kelimeye mutlaka somut bir ilk anlam uydurma. Kök veya tarihî kullanım güvenilir biçimde doğrulanamıyorsa o kelimeyi bu bölüme alma.
+- Kök ve anlam iddialarını klasik Arapça sözlüklerdeki bilgilere dayandır (özellikle Lisânü’l-Arab, Tâcü’l-Arûs, Müfredât ve temel sözlükler); kaynakta bulunmayan köken hikâyesi üretme.
+- Başlık tam olarak "Kelime Kökü ve Anlamı" olsun.
 
 6. KISA ÖZET:
 - Kelime ve dil incelemesi tamamlandıktan sonra ayetin söylediğini tek, yalın ve doğrudan bir cümleyle özetle.
@@ -459,12 +459,12 @@ YALNIZCA geçerli JSON döndür. Şema:
     if (!document || typeof document !== "object" || !document.sections || typeof document.sections !== "object") {
       throw new Error("AI analiz çıktısının yapısı geçersiz.");
     }
-    const v15Keys = ["kelime_kelime_anlam", "dil_bilimi", "siyak_sibak", "anlam_ailesi_kelime_yapisi", "kisa_ozet"];
+    const v16Keys = ["kelime_kelime_anlam", "dil_bilimi", "siyak_sibak", "anlam_ailesi_kelime_yapisi", "kisa_ozet"];
     const cleanSections = {};
-    for (const key of v15Keys) {
+    for (const key of v16Keys) {
       const value = document.sections[key];
       if (key === "siyak_sibak" && value == null) { cleanSections[key] = []; continue; }
-      if (!Array.isArray(value)) throw new Error(`v15 araştırmasında ${key} bölümü eksik veya geçersiz.`);
+      if (!Array.isArray(value)) throw new Error(`v16 araştırmasında ${key} bölümü eksik veya geçersiz.`);
       cleanSections[key] = value;
     }
     document.sections = cleanSections;
