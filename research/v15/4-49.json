@@ -1,0 +1,44 @@
+{
+  "reference": "4:49",
+  "arabic": "‏‏‏ ‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "أَلَمْ — değil mi, yapmadı mı\nتَرَ — gördü, bakıp gördü\nإِلَى — -e, -a, doğru\nالَّذِينَ — o kimseler ki, onlar ki\nيُزَكُّونَ — arındırırlar, temize çıkarırlar\nأَنْفُسَهُمْ — kendilerini, nefislerini\nبَلْ — bilakis, aksine, hayır\nاللَّهُ — Allah\nيُزَكِّي — arındırır, temize çıkarır\nمَنْ — kim, kimse, kişi\nيَشَاءُ — diler, ister\nوَلَا — ve ... değil, ve ...mez\nيُظْلَمُونَ — zulme uğratılırlar, haksızlığa uğratılırlar\nفَتِيلًا — hurma çekirdeğinin yarığındaki ince lif, küçük ve önemsiz miktar"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Başlangıçtaki soru biçimi bir duruma dikkat çeker. Ardından “بَلِ اللَّهُ يُزَكِّي مَنْ يَشَاءُ” ifadesi, insanların kendileri hakkındaki iddiasından Allah’ın dilediğini arındırmasına geçer. Son kısım, kişilere haksızlık edilmeyeceğini bildirir."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "“أَلَمْ تَرَ إِلَى” kelimesi kelimesine “Görmedin mi ...?” kuruluşudur; Türkçede bu soru, görülen bir duruma dikkat çekme işlevi taşır. “يُزَكُّونَ أَنْفُسَهُمْ” ifadesinde “أَنْفُسَهُمْ” eylemin kendilerine yöneldiğini gösterir. “بَلْ” ise önceki ifadeden karşıt bir yöne geçişi belirginleştirir. “فَتِيلًا” küçük bir şeyi anlatan isimdir ve cümlede haksızlığın miktarını sınırlar."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "“يُزَكُّونَ” ve “يُزَكِّي” fiillerinde eylemi yapanlar, fiil biçimindeki kişi bilgisinden anlaşılır; ilkinde çoğul kişiler, ikincisinde tekil bir özne vardır. “أَنْفُسَهُمْ” ilk fiilin nesnesidir. “مَنْ يَشَاءُ” ifadesinde “مَنْ” dileme eyleminin muhatabını belirtir. “وَلَا يُظْلَمُونَ” bölümündeki “لا” olumsuzluk getirir; fiilin edilgen kuruluşu, haksızlığa uğrayan kişileri öne çıkarır."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Anlam ailesi ve kelime yapısı",
+        "content": "تَرَ — Görmek, gözle algılamak. Görmeye dayalı algı, bir şeyi fark edip bilme anlamında da kullanılır.\nالَّذِينَ — “الذي” biçiminin çoğuludur; birden çok kişiyi tanıtan “kimseler ki” anlamı taşır.\nيُزَكُّونَ — Arındırma ve temizleme temel anlamını taşır. Bir şeyi kusurdan uzaklaştırma düşüncesi, temize çıkarma kullanımına uzanır.\nأَنْفُسَهُمْ — “Nفس” insanın kendisi ve canı anlamındaki kelimedir; çoğul biçimi, iyelik ekiyle “kendileri” anlamını alır.\nاللَّهُ — Allah’ın özel adıdır.\nيُزَكِّي — Arındırma ve temizleme anlamındaki fiil biçimidir; bu anlam, birini kusurdan uzak sayma kullanımına da geçer.\nمَنْ — Kişi veya kimseyi belirtmeye yarayan zamirdir; soruda “kim?” anlamında da kullanılır.\nيَشَاءُ — İsteme ve dileme temel anlamındaki fiildir.\nيُظْلَمُونَ — Haksızlık etme ve bir şeyi eksiltme anlam ailesindendir; edilgen biçimi, haksızlığa uğramayı ifade eder.\nفَتِيلًا — Hurma çekirdeğinin yarığında bulunan ince lifin adıdır; bu somut incelik, çok küçük miktarı anlatan kullanıma temel olur."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "İnsanlar kendilerini temize çıkarırken, Allah dilediğini arındırır ve kimseye zerre kadar haksızlık edilmez."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v15",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-09T18:13:09.519Z"
+}
