@@ -1,0 +1,44 @@
+{
+  "reference": "4:49",
+  "arabic": "‏‏‏ ‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "أَلَمْ — değil mi\nتَرَ — görmek, fark etmek\nإِلَى — -e, -a, doğru\nالَّذِينَ — o kimseler, onlar ki\nيُزَكُّونَ — arındırırlar, temize çıkarırlar\nأَنْفُسَهُمْ — kendilerini, nefislerini\nبَلْ — aksine, bilakis\nاللَّهُ — Allah\nيُزَكِّي — arındırır, temize çıkarır\nمَنْ — kim, kimseyi\nيَشَاءُ — diler\nوَلَا — ve ... değil, ve ...mez\nيُظْلَمُونَ — haksızlığa uğratılırlar, eksik verilirler\nفَتِيلًا — hurma çekirdeğinin yarığındaki ince lif"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle önce bir soruyla bu kişilerin kendilerini temize çıkarmalarına dikkat çeker; ardından «بَلْ» ile sözün yönünü değiştirip temize çıkaranın Allah olduğunu belirtir. Son bölüm, kimsenin en küçük ölçüde bile haksızlığa uğratılmayacağını söyler."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«أَلَمْ تَرَ» soru kalıbı, yalnızca görmeyi değil, konuya dikkat kesilmeyi de ifade eder. «يُزَكُّونَ أَنْفُسَهُمْ» ifadesinde “kendileri” anlamındaki «أَنْفُسَهُمْ», arındırma eyleminin yöneldiği kişileri gösterir. «مَنْ يَشَاءُ» ifadesi, Allah’ın arındırdığı kimselerin seçimini dile getirir. «فَتِيلًا» çok küçük bir miktarı anlatan somut bir ölçüdür."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "İlk cümlede «يُزَكُّونَ» fiilinin yapanı, fiilin sonundaki çoğul ekle belirtilir; «أَنْفُسَهُمْ» ise bu fiilin nesnesidir. «بَلْ» önceki yargıdan sonraki yargıya geçiş sağlar. «لَا يُظْلَمُونَ» edilgen yapıdadır: kişiler haksızlığın yapanı olarak değil, haksızlığa uğratılmayanlar olarak sunulur."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "يُزَكُّونَ / يُزَكِّي — ز ك و: Artmak, gelişmek ve arınmak; kökten gelen kullanım, arındırma ve temize çıkarma anlamlarıyla ilişkilidir.\nأَنْفُسَهُمْ — ن ف س: Nefes almak ve canlılık; «نَفْس» kelimesi kişi ve benlik için kullanılır.\nيُظْلَمُونَ — ظ ل م: Bir şeyi yerinden etmek veya hakkını eksiltmek; haksızlık etme anlamıyla kullanılır.\nفَتِيلًا — ف ت ل: Bükmek, burmak; hurma çekirdeğinin yarığındaki ince lif."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Kişilerin kendilerini temize çıkarması değil, Allah’ın dilediğini arındırması ve kimseye en küçük haksızlığın yapılmaması vurgulanır."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-09T18:33:21.827Z"
+}
