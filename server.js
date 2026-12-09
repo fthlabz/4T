@@ -419,7 +419,7 @@ YALNIZCA geçerli JSON döndür. Şema:
   "kelime_kelime_anlam":[{"heading":"Kelime kelime anlam","content":"..."}],
   "siyak_sibak":[],
   "dil_bilimi":[{"heading":"Dil bilimi ve anlamın açıklanması","content":"..."},{"heading":"Kelime ve ifade incelemesi","content":"..."},{"heading":"Cümle yapısı ve anlam etkisi","content":"..."}],
-  "anlam_ailesi_kelime_yapisi":[{"heading":"Anlam ailesi ve kelime yapısı","content":"..."}],
+  "anlam_ailesi_kelime_yapisi":[{"heading":"Kelime Kökü ve Anlamı","content":"..."}],
   "kisa_ozet":[{"heading":"Kısa Özet","content":"..."}]
  }
 }`;
