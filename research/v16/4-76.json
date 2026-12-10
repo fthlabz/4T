@@ -1,0 +1,44 @@
+{
+  "reference": "4:76",
+  "arabic": "‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "الَّذِينَ — o kimseler, onlar\nآمَنُوا — inandılar, iman ettiler\nيُقَاتِلُونَ — savaşıyorlar, savaşırlar\nفِي — içinde, -de/-da\nسَبِيلِ — yol, yol, yöntem\nاللَّهِ — Allah\nوَالَّذِينَ — ve o kimseler, ve onlar\nكَفَرُوا — inkâr ettiler, nankörlük ettiler\nيُقَاتِلُونَ — savaşıyorlar, savaşırlar\nفِي — içinde, -de/-da\nسَبِيلِ — yol, yöntem\nالطَّاغُوتِ — tâğut, azgınlıkta sınırı aşan\nفَقَاتِلُوا — öyleyse savaşın, savaşınız\nأَوْلِيَاءَ — dostlar, yakınlar, destekçiler\nالشَّيْطَانِ — şeytan\nإِنَّ — şüphesiz, gerçekten\nكَيْدَ — tuzak, hile, düzen\nالشَّيْطَانِ — şeytan\nكَانَ — oldu, idi, bulunuyordu\nضَعِيفًا — zayıf, güçsüz"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Ayet önce iki grubun savaşma yönelimini karşılaştırır; ardından doğrudan bir emir ve bu emre gerekçe veren bir cümle getirir. Bu akış, karşılaştırmadan eylem çağrısına, oradan da gerekçeye ilerler."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«فِي سَبِيلِ اللَّهِ» ve «فِي سَبِيلِ الطَّاغُوتِ» ifadeleri iki tarafın yöneldiği yolu belirtir. «أَوْلِيَاءَ الشَّيْطَانِ» ifadesi emrin yöneldiği kişileri tanımlar. «إِنَّ كَيْدَ الشَّيْطَانِ» ise son cümlede gerekçenin konusunu öne çıkarır."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«الَّذِينَ آمَنُوا» ile «الَّذِينَ كَفَرُوا» yan yana kurularak iki grup karşılaştırılır; her ikisi için de «يُقَاتِلُونَ» fiili kullanılır. «فَـ» bağlacı önceki karşılaştırmadan sonraki emre geçiş sağlar. «فَقَاتِلُوا» çoğul emir biçimindedir; «إِنَّ» ise ardından gelen gerekçeyi pekiştirir."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "سَبِيلِ — س ب ل: Yol açmak ve bir şeyin akıp gitmesiyle ilişkili kök; «sebîl» yol anlamında kullanılır.\nكَيْدَ — ك ي د: Bir işi tasarlamak ve hileyle yürütmek; «keyd» bir düzen veya tuzak kurmayı anlatır.\nضَعِيفًا — ض ع ف: Gücün azalması ve zayıflık; kelimenin kullanımı güçsüz olma niteliğini bildirir."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Ayet, iki grubun farklı amaçlarla savaştığını belirtir, şeytanın taraftarlarına karşı savaşılmasını emreder ve şeytanın hilesinin zayıf olduğunu bildirir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-10T16:20:12.928Z"
+}
