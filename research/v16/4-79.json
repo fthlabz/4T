@@ -1,0 +1,44 @@
+{
+  "reference": "4:79",
+  "arabic": "‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "مَا — ne, her ne\nأَصَابَكَ — sana erişti, başına geldi\nمِنْ — -den, -dan\nحَسَنَةٍ — iyilik, güzel şey\nفَمِنَ — öyleyse -den, o hâlde -den\nاللَّهِ — Allah\nوَمَا — ve ne, ve her ne\nأَصَابَكَ — sana erişti, başına geldi\nمِنْ — -den, -dan\nسَيِّئَةٍ — kötülük, kötü şey\nفَمِنْ — öyleyse -den, o hâlde -den\nنَفْسِكَ — kendinden, nefsinden\nوَأَرْسَلْنَاكَ — ve seni gönderdik\nلِلنَّاسِ — insanlara, insanlar için\nرَسُولًا — elçi, gönderilmiş kimse\nوَكَفَىٰ — ve yetti, yeterli oldu\nبِاللَّهِ — Allah ile, Allah'ın yeterli oluşuyla\nشَهِيدًا — şahit, tanık"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle, «مَا أَصَابَكَ» ve «وَمَا أَصَابَكَ» ifadeleriyle iki durumu paralel biçimde kurar. Ardından «فَمِنَ اللَّهِ» ve «فَمِنْ نَفْسِكَ» ifadeleri bu durumların kaynağını bildirir; son bölümde elçilik ve şahitlik bildiren ayrı bir cümle yer alır."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«حَسَنَةٍ» ve «سَيِّئَةٍ» tekil biçimde, belirsiz olarak kullanılmıştır; bu, belirli tek bir iyilik ya da kötülükten söz edilmediğini gösterir. «لِلنَّاسِ رَسُولًا» ifadesinde elçilik görevi insanlar için belirtilir."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«أَصَابَكَ» fiilindeki «كَ» eki “sana” anlamı verir; her iki cümlede de aynı gönderme korunur. «وَ» bağlacı son cümleyi önceki ifadeye ekler. «كَفَىٰ بِاللَّهِ شَهِيدًا» yapısı, Allah'ı şahit olarak yeterli bildiren bir anlatımdır."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "أَصَابَكَ — ص و ب: Doğru yöne yönelmek ve hedefe isabet etmek; kelime, bir şeyin kişiye erişmesi anlamında kullanılır.\nحَسَنَةٍ — ح س ن: Güzel ve iyi olmak; kökün temel kullanımı güzellik ve iyilik bildirir.\nسَيِّئَةٍ — س و أ: Kötü ve çirkin olmak; kelimenin anlamı kötülük niteliğiyle bağlantılıdır.\nرَسُولًا — ر س ل: Göndermek; «رسول», gönderilmiş elçi anlamıyla kullanılır.\nشَهِيدًا — ش هـ د: Hazır bulunmak ve tanıklık etmek; «şahit» bu tanıklık anlamını taşır."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Ayet, kişiye ulaşan iyilik ve kötülüğün kaynağını, elçilik görevini ve Allah'ın şahitliğinin yeterli oluşunu bildirir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-10T16:25:23.173Z"
+}
