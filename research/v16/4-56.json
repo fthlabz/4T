@@ -1,0 +1,44 @@
+{
+  "reference": "4:56",
+  "arabic": "‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "إِنَّ — şüphesiz, gerçekten\nالَّذِينَ — o kimseler, onlar\nكَفَرُوا — inkâr ettiler, nankörlük ettiler\nبِآيَاتِنَا — ayetlerimize, işaretlerimize\nسَوْفَ — yakında, ileride\nنُصْلِيهِمْ — onları ateşe sokacağız, ateşte yakacağız\nنَارًا — ateş, alev\nكُلَّمَا — her ne zaman, ne zaman ki\nنَضِجَتْ — pişti, olgunlaştı\nجُلُودُهُمْ — onların derileri\nبَدَّلْنَاهُمْ — onları değiştirdik, onların yerine başka şey verdik\nجُلُودًا — deriler\nغَيْرَهَا — ondan başka, onun dışında\nلِيَذُوقُوا — tatsınlar, deneyimlesinler\nالْعَذَابَ — azap, eziyet\nإِنَّ — şüphesiz, gerçekten\nاللَّهَ — Allah\nكَانَ — oldu, idi\nعَزِيزًا — güçlü, üstün, erişilmez\nحَكِيمًا — hikmetli, hükmü yerinde olan"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle önce söz konusu kişileri tanımlıyor; ardından gelecek zaman bildiren yapı ve ateşle ilgili fiiller, onların başına gelecek olanı anlatıyor. Son ifade, Allah’a ait iki niteliği bildirerek cümleyi tamamlıyor."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«إِنَّ الَّذِينَ» ifadesi, ardından gelen yargıyı kesinlik bildiren bir sunuşla başlatır. «كُلَّمَا» deriyle ilgili olayın tekrarlanan bir zamanda gerçekleştiğini belirtir. «لِيَذُوقُوا الْعَذَابَ» ise önceki eylemin amacını, “azabı deneyimlemeleri için” biçiminde açıklar."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«نُصْلِيهِمْ» ve «بَدَّلْنَاهُمْ» fiillerindeki “biz” öznesi, cümledeki eylemleri Allah’a bağlar; «هم» zamiri ise aynı kişilere gönderme yapar. «جُلُودُهُمْ» ilk bölümde derileri özne olarak gösterirken, «بَدَّلْنَاهُمْ جُلُودًا» yapısında yeni deriler fiilin nesnesidir. «إِنَّ» ifadesinin tekrarı son yargıyı da kesinlik vurgusuyla sunar."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "كَفَرُوا — ك ف ر: Örtmek, gizlemek; fiilin “inkâr etmek” anlamı bu kökün sözlükteki örtme anlamıyla bağlantılıdır.\nنَضِجَتْ — ن ض ج: Olgunlaşmak, pişmek; olgunlaşma veya pişme durumuna erişmeyi anlatır.\nجُلُودُهُمْ — ج ل د: Deri; kökün sözlükteki temel kullanımı bedenin dış örtüsünü ifade eder.\nبَدَّلْنَاهُمْ — ب د ل: Bir şeyin yerine başka bir şey koymak, değiştirmek.\nذَاقُوا — ذ و ق: Tatmak; somut tat alma anlamından, bir şeyi deneyimleme kullanımına uzanır.\nالْعَذَابَ — ع ذ ب: Sözlüklerde engelleme ve uzak tutma anlamlarıyla ilişkilendirilir; “azap” bu kökten gelen yerleşik bir kullanımdır."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Ayet, Allah’ın ayetlerini inkâr edenlerin ateşle cezalandırılacağını ve Allah’ın güçlü, hikmet sahibi olduğunu bildirir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-10T16:07:03.766Z"
+}
