@@ -139,14 +139,30 @@ async function getElmaliliArchive() {
 
 async function getElmaliliAyah(surahNumber, ayahNumber) {
   const { byReference } = await getElmaliliArchive();
-  const reference = `${surahNumber}:${ayahNumber}`;
+  const reference = String(surahNumber) + ":" + String(ayahNumber);
   const text = byReference.get(reference);
   if (!text) {
-    const error = new Error(`Elmalılı arşivinde ${reference} ayeti bulunamadı.`);
+    const error = new Error("Elmalılı arşivinde " + reference + " ayeti bulunamadı.");
     error.status = 404;
     throw error;
   }
   return text;
+}
+
+async function getElmaliliRange(surahNumber, ayahNumber) {
+  const { byReference } = await getElmaliliArchive();
+  const reference = String(surahNumber) + ":" + String(ayahNumber);
+  const translation = byReference.get(reference);
+  if (!translation) {
+    const error = new Error("Elmalılı arşivinde " + reference + " ayeti bulunamadı.");
+    error.status = 404;
+    throw error;
+  }
+  let from = ayahNumber;
+  let to = ayahNumber;
+  while (from > 1 && byReference.get(String(surahNumber) + ":" + String(from - 1)) === translation) from--;
+  while (byReference.get(String(surahNumber) + ":" + String(to + 1)) === translation) to++;
+  return { from, to, translation };
 }
 
 async function getElmaliliSurah(surahNumber) {
@@ -157,7 +173,16 @@ async function getElmaliliSurah(surahNumber) {
     if (surah === surahNumber) translations[String(ayah)] = text;
   }
   if (!Object.keys(translations).length) throw new Error("Elmalılı arşivinde bu sureye ait meal bulunamadı.");
-  return translations;
+  const ranges = {};
+  for (const [ayahText, text] of Object.entries(translations)) {
+    const ayah = Number(ayahText);
+    let from = ayah;
+    let to = ayah;
+    while (from > 1 && translations[String(from - 1)] === text) from--;
+    while (translations[String(to + 1)] === text) to++;
+    ranges[ayahText] = { from, to };
+  }
+  return { translations, ranges };
 }
 
 function publicVerse(verse) {
@@ -297,9 +322,9 @@ app.get("/api/translation/surah/:number", async (req, res) => {
 app.get("/api/translation/:reference", async (req, res) => {
   try {
     const verse = await getSourceVerse(req.params.reference);
-    const meal = await getElmaliliAyah(verse.sura_no, verse.aya_no);
+    const range = await getElmaliliRange(verse.sura_no, verse.aya_no);
     res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
-    res.json({ reference: `${verse.sura_no}:${verse.aya_no}`, translation: meal, source: ELMALILI_SOURCE, sourceUrl: "https://github.com/fthlabz/4T/blob/main/data/quran/elmalili_original_tr.json", sourceVersion: ELMALILI_VERSION });
+    res.json({ reference: `${verse.sura_no}:${verse.aya_no}`, translation: range.translation, range: { from: range.from, to: range.to }, source: ELMALILI_SOURCE, sourceUrl: "https://github.com/fthlabz/4T/blob/main/data/quran/elmalili_original_tr.json", sourceVersion: ELMALILI_VERSION });
   } catch (error) { res.status(error.status || (error.name === "AbortError" ? 504 : 502)).json({ error: error.message }); }
 });
 app.get("/api/source/surah/:number", async (req, res) => {
