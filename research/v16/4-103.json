@@ -1,0 +1,49 @@
+{
+  "reference": "4:103",
+  "arabic": "‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "فَإِذَا — artık … olduğunda, ne zaman … olursa\nقَضَيْتُم — tamamladınız, bitirdiniz, hükme bağladınız\nالصَّلَاةَ — namaz, dua\nفَاذْكُرُوا — o hâlde anın, zikredin\nاللَّهَ — Allah\nقِيَامًا — ayakta durma, ayakta\nوَقُعُودًا — oturma, otururken\nوَعَلَى — ve üzerinde, ve … hâlinde\nجُنُوبِكُمْ — yanlarınız, böğürleriniz\nفَإِذَا — artık … olduğunda, ne zaman … olursa\nاطْمَأْنَنْتُمْ — güvene kavuştunuz, sakinleştiniz\nفَأَقِيمُوا — o hâlde yerine getirin, dosdoğru kılın\nالصَّلَاةَ — namaz, dua\nإِنَّ — şüphesiz, gerçekten\nالصَّلَاةَ — namaz, dua\nكَانَتْ — idi, olmuştur\nعَلَى — üzerine, … için\nالْمُؤْمِنِينَ — inananlar, müminler\nكِتَابًا — yazı, yazılmış hüküm, yükümlülük\nمَوْقُوتًا — vakti belirlenmiş, zamanlanmış"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Ayet, namaz tamamlandıktan sonraki anmayı, bunun farklı beden hâllerinde sürmesini ve güvenlik sağlanınca namazın kılınmasını art arda ifade eder. Son bölüm, namazın inananlar için belirlenmiş vakitlere bağlı olduğunu bildirir."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«قِيَامًا وَقُعُودًا وَعَلَىٰ جُنُوبِكُمْ» ifadesi ayakta, otururken ve yanlar üzerinde bulunurken şeklinde üç hâli sıralar. «اطْمَأْنَنْتُمْ» güvenli ve sakin duruma geçişi bildirir; ardından gelen «فَأَقِيمُوا الصَّلَاةَ» bu geçişten sonra namazı kılma talimatını verir. «كِتَابًا مَوْقُوتًا» ifadesi, namazın vakitleri belirlenmiş bir yükümlülük olduğunu anlatır."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«فَإِذَا» ile başlayan iki bölüm, tamamlanma ve güvene kavuşma şartlarını izleyen eylemleri birbirine bağlar. «فَاذْكُرُوا» ve «فَأَقِيمُوا» çoğul emir biçimindedir; hitap edilenler bir topluluktur. «إِنَّ» son cümleyi pekiştirir; «عَلَى الْمُؤْمِنِينَ» ifadesi, belirlenmiş vakitlere bağlı olmanın kime ilişkin olduğunu belirtir."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Ayetin bağlamı — kısa not",
+        "content": "Önceki ayetlerde korku hâlinde namazdan söz edilir. Bu ayet, namaz sonrasında Allah’ı anmayı ve güvenlik sağlandığında namazı tam olarak kılmayı bildirir."
+      }
+    ],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "قَضَيْتُم — kök harfleri: ق ض ي: Tamamlamak, yerine getirmek; bir işi bitirme anlamında kullanılır.\nاذْكُرُوا — kök harfleri: ذ ك ر: Anmak, hatırda tutmak; anma ve hatırlamayla ilgili kullanımları vardır.\nاطْمَأْنَنْتُمْ — kök harfleri: ط م ن: Sakinleşmek, yerleşip karar kılmak; güven ve sükûnet durumunu anlatır.\nكِتَابًا — kök harfleri: ك ت ب: Yazmak; yazılmış ve kayda geçirilmiş şey anlamıyla bağlantılıdır.\nمَوْقُوتًا — kök harfleri: و ق ت: Bir vakit belirlemek; kelimenin kullanımı belirlenmiş zamana işaret eder."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Namazdan sonra her durumda Allah anılmalı, güvenlik sağlandığında namaz kılınmalı ve namazın belirlenmiş vakitleri gözetilmelidir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-11T15:58:17.457Z"
+}
