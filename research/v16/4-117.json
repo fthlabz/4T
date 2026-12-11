@@ -1,0 +1,57 @@
+{
+  "reference": "4:117",
+  "arabic": "‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "إِنْ — değil, ancak (إِلَّا ile birlikte “... dışında değil”, “yalnızca” anlamı verir)\nيَدْعُونَ — çağırırlar, seslenirler, dua ederler\nمِنْ — -den, -dan\nدُونِهِ — ondan başka, onun dışında, ondan aşağı\nإِلَّا — ancak, yalnızca, dışında\nإِنَاثًا — dişiler, kadınlar\nوَإِنْ — ve değil, ve ancak\nيَدْعُونَ — çağırırlar, seslenirler, dua ederler\nإِلَّا — ancak, yalnızca, dışında\nشَيْطَانًا — şeytan, cin\nمَرِيدًا — başkaldıran, azgın, itaatsiz"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Ayetin iki kısmı da إِنْ ... إِلَّا kuruluşunu kullanır. Bu yapı “... dışında değil” anlamı verir; böylece iki fiilin de yöneldiği şeyin kapsamı sınırlandırılır."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "مِنْ دُونِهِ — “Ondan başka” ifadesi, yönelinen varlıkları Allah’ın dışındakiler olarak tanımlar. إِنَاثًا kelimesi cümlede, ilk يَدْعُونَ fiilinin yöneldiği varlıkları belirtir. شَيْطَانًا مَرِيدًا ifadesinde مَرِيدًا, شَيْطَانًا kelimesini niteleyerek şeytanın başkaldıran niteliğini bildirir."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "يَدْعُونَ fiilinin öznesi, Arapçada söylenmeyen “onlar” zamiridir; önceki anlatımdaki kişilere gönderme yapar. وَ bağlacı ikinci kısmı ilkine ekler. İki kez kullanılan إِنْ ... إِلَّا yapısı, hem إِنَاثًا hem de شَيْطَانًا مَرِيدًا ifadelerini sınırlı birer sonuç olarak sunar."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Ayetin bağlamı — kısa not",
+        "content": "Önceki ayet Allah’a ortak koşulmasından söz eder. Bu ayette, Allah dışında yönelinen varlıklar ve bunun şeytana kullukla ilişkilendirilmesi anlatılır."
+      }
+    ],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "يَدْعُونَ — د ع و: Seslenmek, çağırmak; birini çağrı veya dua ile yönelmeye çağırmak."
+      },
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "إِنَاثًا — أ ن ث: Dişi olmak; kelime, dişi varlıkları adlandırır."
+      },
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "مَرِيدًا — م ر د: Başkaldırıp itaatsizlik etmek; kelime, bu niteliği taşıyan kişiyi veya varlığı anlatır."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Ayet, Allah dışında dişilere yönelmenin gerçekte başkaldıran şeytana yönelmek olduğunu bildirir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-11T16:03:37.029Z"
+}
