@@ -1,0 +1,44 @@
+{
+  "reference": "4:101",
+  "arabic": "‏‏‏ ‏‏‏‏‏ ‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "وَإِذَا — ve ne zaman, olduğunda\nضَرَبْتُمْ — yola çıktınız, yolculuk ettiniz\nفِي — içinde, -de/-da\nالْأَرْضِ — yer, yeryüzü, toprak\nفَلَيْسَ — artık yoktur, değildir\nعَلَيْكُمْ — üzerinizde, size\nجُنَاحٌ — günah, sakınca, suç\nأَنْ — -mek/-mak, ki\nتَقْصُرُوا — kısaltmanız, eksiltmeniz\nمِنَ — -den/-dan, içinden\nالصَّلَاةِ — namaz, dua\nإِنْ — eğer\nخِفْتُمْ — korkarsanız, korktuysanız\nأَنْ — -mek/-mak, ki\nيَفْتِنَكُمُ — sizi fitneye düşürmesi, sizi sınaması\nالَّذِينَ — o kimseler ki, kimseler\nكَفَرُوا — inkâr ettiler, nankörlük ettiler\nإِنَّ — şüphesiz, gerçekten\nالْكَافِرِينَ — inkâr edenler, nankörlük edenler\nكَانُوا — oldular, idiler\nلَكُمْ — size, sizin için\nعَدُوًّا — düşman\nمُبِينًا — açık, belirgin"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Ayette önce yolculuk koşulu belirtilir; ardından namazı kısaltmaya ilişkin bir sakınca bulunmadığı söylenir. Sonraki koşul ifadesi korku durumunu, son bölüm ise inkâr edenlerin açık düşman oluşunu bildirir."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«ضَرَبْتُمْ فِي الْأَرْضِ» ifadesi, kelimesi kelimesine “yeryüzünde yürüdünüz” biçiminde kurulmuştur; Arapçada bu kullanım yolculuğa çıkmayı anlatır. «فَلَيْسَ عَلَيْكُمْ جُنَاحٌ» kişilerin üzerinde bir sakınca bulunmadığını bildirir. «مِنَ الصَّلَاةِ» ifadesindeki «مِنْ», kısaltmanın namazla ilgili olduğunu belirtir. «إِنْ خِفْتُمْ» sonraki kısmı korku koşuluna bağlar."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«ضَرَبْتُمْ» ve «خِفْتُمْ» biçimlerindeki “-تم” eki çoğul muhatabı, yani “siz”i gösterir. «أَنْ تَقْصُرُوا» kısaltma eylemini, önceki “sakınca yoktur” yargısına bağlar. Son cümlede «الَّذِينَ كَفَرُوا» korku cümlesindeki «يَفْتِنَكُمُ» fiilinin öznesidir; «كُمْ» ise etkilenen kişileri, yani “sizi” gösterir. «إِنَّ» son bildirimi vurgular; «كَانُوا لَكُمْ عَدُوًّا مُبِينًا» ifadesi düşmanlığın muhataplara yönelik olduğunu belirtir."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "ضَرَبْتُمْ — ض ر ب: Vurmak; «ضَرَبَ فِي الْأَرْضِ» kalıbı yola çıkmak, yolculuk etmek için kullanılır.\nتَقْصُرُوا — ق ص ر: Kısa olmak, sınırlamak; kısaltma anlamı bu temel kullanımla bağlantılıdır.\nيَفْتِنَكُمُ — ف ت ن: Denemek, sınamak; kelime ailesinde sınama ve sıkıntıya düşürme anlamları bulunur.\nمُبِينًا — ب ي ن: Açık olmak, ayırmak; «مُبِين» açıkça seçilebilir olanı anlatır."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Yolculukta, düşman saldırısı korkusu varsa namazı kısaltmada sakınca olmadığı bildirilir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-11T15:55:31.250Z"
+}
