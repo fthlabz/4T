@@ -1,0 +1,44 @@
+{
+  "reference": "4:125",
+  "arabic": "‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "وَ — ve\nمَنْ — kim, kimse\nأَحْسَنُ — daha güzel, daha iyi\nدِينًا — din, itaat, karşılık\nمِمَّنْ — -den kim, -den kimse\nأَسْلَمَ — teslim oldu, boyun eğdi\nوَجْهَهُ — yüzü, yönü\nلِلَّهِ — Allah'a, Allah için\nوَهُوَ — ve o\nمُحْسِنٌ — iyilik yapan, güzel davranan\nوَاتَّبَعَ — ve uydu, izledi\nمِلَّةَ — din, inanç yolu\nإِبْرَاهِيمَ — İbrahim\nحَنِيفًا — dosdoğru, hakka yönelen\nوَاتَّخَذَ — ve edindi, benimsedi\nاللَّهُ — Allah\nإِبْرَاهِيمَ — İbrahim\nخَلِيلًا — yakın dost"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle, “kim daha iyi bir dine sahiptir?” anlamındaki soru kalıbıyla başlar; ardından bu sorunun ölçütünü art arda gelen eylem ve nitelemelerle açıklar. Son bölümde Allah'ın İbrahim'i yakın dost edinmesinden söz edilir."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«أَحْسَنُ دِينًا» ifadesinde “daha iyi” sözü, “din” kelimesiyle birlikte kullanılarak karşılaştırmanın ne hakkında olduğunu belirtir. «أَسْلَمَ وَجْهَهُ لِلَّهِ» sözü, kişinin yüzünü Allah'a yöneltip teslim etmesini anlatan bir ifadedir. «وَهُوَ مُحْسِنٌ» önceki eyleme eşlik eden bir durumu bildirir. «اتَّبَعَ مِلَّةَ إِبْرَاهِيمَ حَنِيفًا» kısmında “dosdoğru” nitelemesi İbrahim'in dinine uymayı açıklar. «اتَّخَذَ ... خَلِيلًا» ise birini yakın dost edinme anlamını kurar."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "Başlangıçtaki «وَمَنْ أَحْسَنُ» soru biçimindedir; doğrudan bir soru sormaktan çok, devamındaki niteliklerin üstünlüğünü öne çıkarır. «مَنْ» ile başlayan kişi, «أَسْلَمَ» ve «اتَّبَعَ» fiillerinin öznesidir; «وَجْهَهُ» teslim edilen şeyi, «مِلَّةَ إِبْرَاهِيمَ» ise uyulan yolu belirtir. «وَهُوَ مُحْسِنٌ» içindeki «هُوَ» aynı kişiye döner. Son kısımda «اللَّهُ» fiilin öznesi, «إِبْرَاهِيمَ» edinilen dosttur."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "دِينًا — د ي ن: Karşılık ve hesap; ayrıca itaat ve bağlılık anlam alanıyla ilişkilidir.\nأَسْلَمَ — س ل م: Esenlik ve sağlamlık; bu kökten gelen biçim teslim olma anlamında kullanılır.\nوَجْهَهُ — و ج ه: Yüz, ön taraf ve yön; yüz kelimesi yönelme anlatımında da kullanılır.\nحَنِيفًا — ح ن ف: Eğilme veya yön değiştirme anlam alanı; حنيف, sözlüklerde doğru yöne yönelen kişi için kullanılır.\nخَلِيلًا — خ ل ل: Aralık ve yakınlık; خليل, yakın ve samimi dost anlamında kullanılır."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Ayet, Allah'a teslim olan, iyilik yapan ve İbrahim'in dinine dosdoğru uyan kişinin durumunu anlatır."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-11T16:08:25.559Z"
+}
