@@ -1,0 +1,44 @@
+{
+  "reference": "4:134",
+  "arabic": "‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "مَنْ — kim, kimse\nكَانَ — idi, oldu, bulundu\nيُرِيدُ — ister, diler, amaçlar\nثَوَابَ — karşılık, mükâfat\nالدُّنْيَا — dünya, yakın olan, aşağı olan\nفَعِنْدَ — artık yanında, öyleyse nezdinde\nاللَّهِ — Allah\nثَوَابَ — karşılık, mükâfat\nالدُّنْيَا — dünya, yakın olan, aşağı olan\nوَالْآخِرَةِ — ve ahiret, ve son olan\nوَكَانَ — ve idi, ve oldu, ve bulundu\nاللَّهُ — Allah\nسَمِيعًا — işiten, duyan\nبَصِيرًا — gören, gözeten"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle, «مَنْ يَرِيدُ» (kim isterse) ifadesiyle bir koşul kurar. «فَعِنْدَ اللَّهِ» (Allah katındadır) bu koşula cevap verir; son bölümde Allah’ın işitme ve görme nitelikleri bildirilir."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«ثَوَابَ الدُّنْيَا وَالْآخِرَةِ» (dünyanın ve ahiretin karşılığı) ifadesinde «ثَوَابَ» iki döneme de bağlanır. «فَعِنْدَ اللَّهِ» ifadesindeki «فَـ» önceki koşul ile cevabını birbirine bağlar."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«مَنْ» ile başlayan koşul cümlesinde isteyen kişi belirtilir; «فَعِنْدَ اللَّهِ» ise cevabı sunar. Ardından gelen «وَكَانَ اللَّهُ» (Allah ise/Allah daima) ayrı bir cümle kurar; «سَمِيعًا» ve «بَصِيرًا» Allah’ı niteleyen kelimelerdir."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "ثَوَاب — ث و ب: Dönmek, geri gelmek; yapılan işin karşılığı anlamı bu kökle ilişkilidir.\nالدُّنْيَا — د ن و: Yakın olmak; «الدنيا» yakın olanı ve dünya hayatını belirtir.\nالْآخِرَة — أ خ ر: Sonra gelmek, geride kalmak; «الآخرة» sonrakini ve ahireti ifade eder.\nسَمِيع — س م ع: İşitmek, duymak.\nبَصِير — ب ص ر: Görmek, fark etmek."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Dünya veya ahiret karşılığını isteyen kimsenin karşılığı Allah katındadır; Allah işitir ve görür."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-11T16:13:06.655Z"
+}
