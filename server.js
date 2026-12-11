@@ -316,7 +316,7 @@ app.get("/api/translation/surah/:number", async (req, res) => {
     if (!Number.isInteger(number) || number < 1 || number > 114) return res.status(400).json({ error: "Geçerli bir sure numarası girin." });
     const translations = await getElmaliliSurah(number);
     res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
-    res.json({ surah: number, source: ELMALILI_SOURCE, sourceUrl: "https://github.com/fthlabz/4T/blob/main/data/quran/elmalili_original_tr.json", sourceVersion: ELMALILI_VERSION, translations });
+    res.json({ surah: number, source: ELMALILI_SOURCE, sourceUrl: "https://github.com/fthlabz/4T/blob/main/data/quran/elmalili_original_tr.json", sourceVersion: ELMALILI_VERSION, translations: translations.translations, ranges: translations.ranges });
   } catch (error) { res.status(error.name === "AbortError" ? 504 : 502).json({ error: error.message }); }
 });
 app.get("/api/translation/:reference", async (req, res) => {
