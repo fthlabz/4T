@@ -1,0 +1,44 @@
+{
+  "reference": "5:9",
+  "arabic": "‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "وَعَدَ — söz verdi, vaat etti\nاللَّهُ — Allah\nالَّذِينَ — onlar, o kimseler\nآمَنُوا — inandılar, iman ettiler\nوَ — ve\nعَمِلُوا — yaptılar, işlediler\nالصَّالِحَاتِ — iyi işler, salih işler\nلَهُمْ — onlara, onlar için\nمَغْفِرَةٌ — bağışlama, mağfiret\nوَ — ve\nأَجْرٌ — karşılık, ödül, ücret\nعَظِيمٌ — büyük, ulu"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle önce Allah’ın söz verme eylemini bildirir; ardından bu vaadin kimlere yönelik olduğunu ve onlar için ne bulunduğunu açıklar."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ» ifadesi, vaadin yöneldiği kişileri iki özellikleriyle tanımlar: inanmış ve iyi işler yapmış olmaları. «لَهُمْ» ise ardından gelen iki unsuru bu kişilerle ilişkilendirir."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«وَعَدَ» cümlenin fiilidir; «اللَّهُ» bu fiili yapanı, ardından gelen «الَّذِينَ» ise vaadin yöneldiği kişileri belirtir. «مَغْفِرَةٌ» ve «أَجْرٌ» iki ayrı isimdir; aralarındaki «وَ» bunları birbirine bağlar. «عَظِيمٌ», ödülün niteliğini bildirir."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "وَعَدَ — و ع د: Söz vermek, vaat etmek.\nآمَنُوا — أ م ن: Güvende olmak, güven duymak; bu kökten gelen iman etmek kullanımı inanmayı ifade eder.\nمَغْفِرَةٌ — غ ف ر: Örtmek; bağışlama kelimesinin kök anlamı örtme düşüncesiyle ilişkilidir.\nأَجْرٌ — أ ج ر: Bir iş veya karşılık için verilen ücret, ödül.\nعَظِيمٌ — ع ظ م: Büyük olmak; büyüklük ve önem bildiren kök."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Allah, inanıp iyi işler yapanlara bağışlanma ve büyük bir ödül vaat eder."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-11T23:38:30.365Z"
+}
