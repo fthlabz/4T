@@ -1,0 +1,44 @@
+{
+  "reference": "6:146",
+  "arabic": "‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏ ‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏ ‏‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "وَعَلَى — ve üzerine, ve … için\nالَّذِينَ — o kimseler ki, … olanlar\nهَادُوا — Yahudi oldular, Yahudiliği benimsediler\nحَرَّمْنَا — haram kıldık, yasakladık\nكُلَّ — her, bütün\nذِي — sahip olan, sahibi\nظُفُرٍ — tırnak, pençe\nوَمِنَ — ve …den\nالْبَقَرِ — sığır, inek\nوَالْغَنَمِ — ve koyun-keçi sürüsü, küçükbaş hayvanlar\nحَرَّمْنَا — haram kıldık, yasakladık\nعَلَيْهِمْ — onlara, üzerlerine\nشُحُومَهُمَا — ikisinin yağları\nإِلَّا — ancak, dışında\nمَا — şey, …dığı şey\nحَمَلَتْ — taşıdı, taşıdıktan\nظُهُورُهُمَا — ikisinin sırtları\nأَوِ — veya, yahut\nالْحَوَايَا — bağırsaklar, iç organlar\nأَوْ — veya, yahut\nمَا — şey, …dığı şey\nاخْتَلَطَ — karıştı, birbirine karıştı\nبِعَظْمٍ — bir kemikle, kemiğe\nذَٰلِكَ — bu, işte bu\nجَزَيْنَاهُمْ — onlara karşılık verdik, onları karşılıklandırdık\nبِبَغْيِهِمْ — haksızlıkları sebebiyle, taşkınlıkları sebebiyle\nوَإِنَّا — ve gerçekten biz\nلَصَادِقُونَ — elbette doğru söyleyenleriz"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle önce bir topluluğa ilişkin yasağı ve ardından sığır ile koyunun yağları hakkındaki sınırlamayı bildirir. Son bölüm, bu uygulamayı bir gerekçeye bağlayıp konuşanın doğruluğunu vurgular."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«كُلَّ ذِي ظُفُرٍ» ifadesi, “tırnak sahibi olan her” biçiminde kurulur; Türkçede doğal söyleyişle “tırnaklı her hayvan” denebilir. «إِلَّا مَا حَمَلَتْ ظُهُورُهُمَا» istisna bildirir; ardından «أَوِ الْحَوَايَا أَوْ مَا اخْتَلَطَ بِعَظْمٍ» ile istisna kapsamındaki unsurlar sıralanır. «ذَٰلِكَ» önceki uygulamaya işaret eder."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«حَرَّمْنَا» fiilinin öznesi “biz”dir; «الَّذِينَ هَادُوا» ve «عَلَيْهِمْ» yasağın yöneldiği topluluğu belirtir. «شُحُومَهُمَا» ikil biçimde, önce anılan iki hayvana ait yağları gösterir. «إِلَّا» istisna kurar; «أَوْ» bu kapsamda seçenekleri birbirine bağlar. Son cümlede «بِبَغْيِهِمْ» gerekçeyi, «إِنَّ» ve başındaki pekiştirme lâmı ise doğruluk vurgusunu taşır."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "ظُفُرٍ — ظ ف ر: Tırnak veya pençe; hayvanın ayağındaki sert tırnak yapısı.\nحَرَّمْنَا — ح ر م: Yasaklamak, dokunulmaz kılmak; fiil biçimi bir şeyi yasaklama anlamı taşır.\nبَغْيِهِمْ — ب غ ي: Sınırı aşmak, haksızlık etmek; kelime haksız taşkınlık anlamıyla kullanılır.\nجَزَيْنَاهُمْ — ج ز ي: Karşılık vermek; yapılan işe karşılık sunmak."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Ayet, Yahudilere yönelik bazı yiyecek kısıtlamalarını ve bunların haksızlıkları sebebiyle verildiğini bildirir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-12T21:56:57.951Z"
+}
