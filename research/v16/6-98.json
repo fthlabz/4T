@@ -1,0 +1,44 @@
+{
+  "reference": "6:98",
+  "arabic": "‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "وَهُوَ — ve O\nالَّذِي — o, ki\nأَنْشَأَكُمْ — sizi meydana getirdi, sizi yarattı\nمِنْ — -den, -dan\nنَفْسٍ — can, kişi, benlik\nوَاحِدَةٍ — bir, tek\nفَ — böylece, sonra\nمُسْتَقَرٌّ — yerleşme yeri, karar kılınan yer\nوَمُسْتَوْدَعٌ — ve emanet edilen yer, bırakılma yeri\nقَدْ — gerçekten, şüphesiz\nفَصَّلْنَا — ayrıntılı biçimde açıkladık, ayırıp belirginleştirdik\nالْآيَاتِ — işaretler, ayetler\nلِقَوْمٍ — bir topluluk için, bir halk için\nيَفْقَهُونَ — anlarlar, kavrarlar"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle önce yaratma bildiren ifadeyi, ardından iki adlandırmayı verir. Sonraki bölümde ayetlerin açıklanması ve bunları kavrayan topluluk anılır; böylece cümlenin akışı yaratılış bildiriminden açıklamaya geçer."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«فَمُسْتَقَرٌّ وَمُسْتَوْدَعٌ» ifadesinde iki isim «فَ» ile birbirine bağlanır. Sözcükler, birinin yerleşip kaldığı yer ile emanet bırakıldığı yeri adlandırır; ifade tek başına bu yerlerin ne olduğunu ayrıntılandırmaz.\n«قَدْ فَصَّلْنَا الْآيَاتِ» bölümünde açıklama eylemi «نَا» ekiyle “biz” öznesine bağlanır. «لِقَوْمٍ يَفْقَهُونَ» ise bu açıklamanın yöneldiği topluluğu belirtir."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«وَهُوَ الَّذِي» önceki ifadeyi “ve O, … olandır” biçiminde sürdürür; «أَنْشَأَكُمْ» fiilindeki «كُمْ» eki, eylemin muhataplarının “siz” olduğunu gösterir. «مِنْ نَفْسٍ وَاحِدَةٍ» yaratılışın başlangıç noktasını bildirir. Son bölümde «فَصَّلْنَا»nın öznesi “biz”, «الْآيَاتِ» ise eylemin nesnesidir. «يَفْقَهُونَ» çoğul biçimiyle topluluğun üyelerinin kavrayışını ifade eder."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "أَنْشَأَ — kök harfleri: ن ش أ: Ortaya çıkmak, yetişip gelişmek; bu kökten gelen fiil meydana getirme anlamında kullanılır.\nنَفْسٍ — kök harfleri: ن ف س: Nefes almak ve soluk; «نفس» sözlüklerde can ve kişinin kendisi için de kullanılır.\nمُسْتَقَرٌّ — kök harfleri: ق ر ر: Yerleşip sabit kalmak; kelimenin kullanımı yerleşilen veya karar kılınan yeri de kapsar.\nمُسْتَوْدَعٌ — kök harfleri: و د ع: Bir şeyi bırakmak veya emanet etmek; kelime emanet bırakılan yeri de ifade eder.\nفَصَّلْنَا — kök harfleri: ف ص ل: Ayırmak, birbirinden seçip belirginleştirmek; buradan bir konuyu ayrıntılarına ayırarak açıklama kullanımı gelişir.\nيَفْقَهُونَ — kök harfleri: ف ق ه: Bir şeyi kavrayıp anlamak."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Ayet, insanların tek bir candan yaratıldığını, kendileri için yerleşme ve emanet bırakılma yerleri bulunduğunu ve ayetlerin kavrayanlar için açıklandığını bildirir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-12T21:39:36.649Z"
+}
