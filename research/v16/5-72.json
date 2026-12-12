@@ -1,0 +1,44 @@
+{
+  "reference": "5:72",
+  "arabic": "‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "لَقَدْ — elbette, gerçekten\nكَفَرَ — inkâr etti, nankörlük etti\nالَّذِينَ — o kimseler, onlar ki\nقَالُوا — söylediler, dediler\nإِنَّ — şüphesiz, gerçekten\nاللَّهَ — Allah\nهُوَ — o\nالْمَسِيحُ — Mesih\nابْنُ — oğul\nمَرْيَمَ — Meryem\nوَقَالَ — ve dedi\nالْمَسِيحُ — Mesih\nيَا — ey\nبَنِي — oğulları\nإِسْرَائِيلَ — İsrail\nاعْبُدُوا — kulluk edin, ibadet edin\nاللَّهَ — Allah\nرَبِّي — Rabbim, benim Rabbim\nوَرَبَّكُمْ — ve Rabbiniz, sizin Rabbiniz\nإِنَّهُ — şüphesiz o\nمَنْ — kim, kimse\nيُشْرِكْ — ortak koşar, ortak kılar\nبِاللَّهِ — Allah'a\nفَقَدْ — artık gerçekten, böylece\nحَرَّمَ — haram kıldı, yasakladı\nاللَّهُ — Allah\nعَلَيْهِ — ona, onun üzerine\nالْجَنَّةَ — cennet, bahçe\nوَمَأْوَاهُ — ve onun barınağı, sığınağı\nالنَّارُ — ateş, cehennem ateşi\nوَمَا — ve yoktur\nلِلظَّالِمِينَ — zalimler için, haksızlık edenler için\nمِنْ — hiçbir, herhangi bir\nأَنْصَارٍ — yardımcılar, destekçiler"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle önce bir sözü söyleyenleri tanımlar; ardından Mesih'in İsrailoğullarına yönelttiği hitabı aktarır. Son kısımda ortak koşma durumuna ilişkin sonuç ve zalimlere yardımcı bulunmadığı bildirilir."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«إِنَّ اللَّهَ هُوَ الْمَسِيحُ» ifadesinde «إِنَّ» yargıyı pekiştirir; «هُوَ» ise Allah ile Mesih arasında kurulan özdeşlik iddiasını belirtir. «رَبِّي وَرَبَّكُمْ» ifadesi, «benim Rabbim ve sizin Rabbiniz» diyerek iki tarafı aynı sözün kapsamına alır. «مَأْوَاهُ النَّارُ» ifadesi, kişinin varacağı yeri bildiren bir adlandırmadır."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«قَالُوا» ve «وَقَالَ» iki ayrı söyleme eylemini aktarır; ikinci fiilin öznesi «الْمَسِيحُ»dur. «مَنْ يُشْرِكْ بِاللَّهِ» genel bir koşul kurar; ardından gelen «فَقَدْ حَرَّمَ» bu koşulun sonucunu bildirir. «وَمَا لِلظَّالِمِينَ مِنْ أَنْصَارٍ» bölümündeki olumsuz «مَا» ve «مِنْ», zalimler için yardımcı bulunmadığını güçlü biçimde ifade eder."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "الْمَسِيحُ — م س ح: Silmek, sıvazlamak; «Mesih» sözcüğü bu kökle ilişkilidir.\nيُشْرِكْ — ش ر ك: Ortak olmak veya ortak kılmak; kelime bu kökün ortaklık bildiren kullanımındandır.\nحَرَّمَ — ح ر م: Yasaklamak, dokunulmaz kılmak; fiil bir şeyi yasaklı hâle getirmeyi bildirir.\nمَأْوَاهُ — أ و ي: Sığınmak, barınmak; «مأوى» barınılan veya sığınılan yeri anlatır.\nأَنْصَارٍ — ن ص ر: Yardım etmek, desteklemek; «أنصار» yardım edenleri ve destekçileri belirtir."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Ayet, Allah ile Mesih'i özdeşleştiren sözü aktarır; Mesih'in Allah'a kulluk çağrısını ve Allah'a ortak koşmanın sonucunu bildirir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-12T14:47:38.261Z"
+}
