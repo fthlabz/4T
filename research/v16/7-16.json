@@ -1,0 +1,49 @@
+{
+  "reference": "7:16",
+  "arabic": "‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "قالَ — dedi, söyledi\nفَبِمَا — öyleyse, bundan dolayı\nأَغْوَيْتَنِي — beni saptırdın, beni yoldan çıkardın\nلَأَقْعُدَنَّ — mutlaka oturacağım, mutlaka bekleyeceğim\nلَهُمْ — onlar için, onlara\nصِرَاطَكَ — senin yolunu\nالْمُسْتَقِيمَ — doğru, dosdoğru"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle, «قال» (dedi) fiiliyle İblis’in sözünü aktarır; ardından gerekçe bildiren «فبما» ile başlayan ifade, onun ilan ettiği eyleme bağlanır. Böylece söz, gerekçe iddiasından kesinlik vurgusu taşıyan bir niyete doğru ilerler."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«أغويتني» (beni saptırdın) hitap edilen kişiyi doğrudan gösterir; «ني» eki “beni” anlamı verir. «صراطك المستقيم» (senin dosdoğru yolun) tek bir yol ifadesidir; «المستقيم» bu yolu niteler."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«لأقعدن» içindeki «لَـ» ve fiilin sonundaki vurgu, “mutlaka” anlamını güçlendirir. «لهم» (onlara) fiilin hedefini, «صراطك» ise üzerinde bekleyeceğini söylediği yeri belirtir."
+      }
+    ],
+    "siyak_sibak": [
+      {
+        "heading": "Ayetin bağlamı — kısa not",
+        "content": "Bu söz, önceki ayette İblis’in kendisine süre verilmesini istemesinin ardından gelir. Sonraki ayette, bu yol üzerinde insanlara farklı yönlerden yaklaşacağını söyler."
+      }
+    ],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "أَغْوَيْتَنِي — غ و ي: Doğru yoldan sapmak veya saptırmak; fiilin bu biçimi, saptırma eylemini hitap edilen kişiye yükler.\nصِرَاطَكَ — ص ر ط: Yol; Arapça sözlüklerde açık ve belirgin yol anlamıyla kaydedilir.\nالْمُسْتَقِيمَ — ق و م: Doğrulmak, dik durmak; «مستقيم» bu kökten “doğru, eğrilmeyen” anlamını taşır."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "İblis, insanları Allah’ın dosdoğru yolundan uzaklaştırmaya çalışacağını söyler."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-12T22:09:39.048Z"
+}
