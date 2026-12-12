@@ -1,0 +1,44 @@
+{
+  "reference": "5:38",
+  "arabic": "‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "وَالسَّارِقُ — ve hırsız, çalan erkek\nوَالسَّارِقَةُ — ve hırsız kadın, çalan kadın\nفَاقْطَعُوا — öyleyse kesin, ayırın\nأَيْدِيَهُمَا — ikisinin elleri, ikisinin güçleri\nجَزَاءً — karşılık, ceza, ödül\nبِمَا — yaptıklarına karşılık, şey sebebiyle\nكَسَبَا — ikisi kazandı, ikisi elde etti, ikisi yaptı\nنَكَالًا — ibret verici ceza, caydırıcı ceza\nمِنَ — -den, -dan\nاللَّهِ — Allah\nوَاللَّهُ — ve Allah\nعَزِيزٌ — güçlü, üstün, yenilmez\nحَكِيمٌ — hikmet sahibi, hüküm ve kararında sağlam"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle, iki isimle konu edilen kişileri belirtir; ardından gelen emir, onlara yönelik eylemi bildirir. Sonraki ifadeler bu eylemin karşılığını ve niteliğini, son cümle ise Allah’a ait iki özelliği belirtir."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "“وَالسَّارِقُ وَالسَّارِقَةُ” ifadesinde erkek ve kadın biçimleri ayrı ayrı anılır. “فَاقْطَعُوا” önceki isimleri izleyen bir emir fiilidir. “أَيْدِيَهُمَا” içindeki “هما” eki iki kişiye birlikte gönderme yapar. “جَزَاءً بِمَا كَسَبَا” yapılan eylem ile karşılık arasındaki ilişkiyi kurar; “نَكَالًا” da bu karşılığın niteliğini belirtir."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "İsimler cümlenin başında yer alır; emir fiilinin çoğul biçimi ise hitabı birden fazla kişiye yöneltir. “هما” ikili zamiri, ellerin iki kişiye ait olduğunu gösterir. “وَاللَّهُ عَزِيزٌ حَكِيمٌ” cümlesindeki “وَ” yeni bir cümleyi bağlar; “اللَّهُ” özne, “عَزِيزٌ حَكِيمٌ” ise onu niteleyen iki sıfattır."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "السَّارِقُ، السَّارِقَةُ — س ر ق: Gizlice almak, çalmak; kök, gizlice alma eylemiyle ilişkilidir.\nفَاقْطَعُوا — ق ط ع: Kesmek, ayırmak; fiziksel olarak bir şeyi parçalara ayırma veya ondan koparma anlamı taşır.\nنَكَالًا — ن ك ل: Geri durmak, kaçınmak; kelime, caydırma ve ibret verme anlamındaki kullanımla bağlantılıdır.\nعَزِيزٌ — ع ز ز: Güçlü ve üstün olmak; kökün temel anlam alanında güç ve üstünlük bulunur.\nحَكِيمٌ — ح ك م: Engellemek, sağlamlaştırmak, hüküm vermek; kök, sağlam karar ve hüküm verme anlamlarını da içerir."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Ayet, hırsızlık eden erkek ve kadın hakkında bir karşılık bildirir ve Allah’ı güçlü ve hikmet sahibi olarak niteler."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-12T14:32:37.108Z"
+}
