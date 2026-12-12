@@ -1,0 +1,44 @@
+{
+  "reference": "7:42",
+  "arabic": "‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏ ‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "وَالَّذِينَ — ve o kimseler, ve onlar\nآمَنُوا — inandılar, iman ettiler\nوَعَمِلُوا — ve yaptılar, işlediler\nالصَّالِحَاتِ — iyi işler, yararlı işler, düzgün işler\nلَا — değil, yok\nنُكَلِّفُ — yükümlü tutarız, yükleriz\nنَفْسًا — can, kişi, benlik\nإِلَّا — ancak, dışında\nوُسْعَهَا — gücü, kapasitesi, genişliği\nأُولَٰئِكَ — işte onlar, şunlar\nأَصْحَابُ — sahipler, arkadaşlar, halk\nالْجَنَّةِ — bahçe, cennet\nهُمْ — onlar, kendileri\nفِيهَا — onun içinde, orada\nخَالِدُونَ — kalıcı olanlar, sürekli kalanlar"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Ayet, “وَالَّذِينَ” (ve o kimseler) ifadesiyle insanlardan bir grubu tanıtır; ardından onların yaptıklarını ve cennetle ilişkilerini bildirir. “لَا نُكَلِّفُ نَفْسًا إِلَّا وُسْعَهَا” cümlesi, kişiye gücünün ötesinde bir yük yüklenmediğini belirtir."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "“آمَنُوا وَعَمِلُوا الصَّالِحَاتِ” (inandılar ve iyi işler yaptılar) iki eylemi “وَ” (ve) ile bir araya getirir. “إِلَّا وُسْعَهَا” (ancak gücü ölçüsünde) ifadesi, yükümlülüğün sınırını açıklar. “أَصْحَابُ الْجَنَّةِ” (cennet halkı) bir topluluğu tanıtır; “هُمْ فِيهَا خَالِدُونَ” (onlar orada kalıcıdır) ifadesi onların oradaki durumunu bildirir."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "“نُكَلِّفُ” (yükümlü tutarız) fiilinin öznesi “biz”dir; “نَفْسًا” (bir kişi) yükümlü tutulanı belirtir. “لَا” olumsuzluk getirirken “إِلَّا” sınırlandırır; birlikte, yükümlülüğün kişinin gücünü aşmadığını ifade eder. “هُمْ” (onlar) cennet halkına döner; “فِيهَا” (orada) cenneti gösterir."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "آمَنُوا — أ م ن: Güvende olmak, güven duymak; bu kökten gelen kullanım inanmayı ve güvenmeyi ifade eder.\nالصَّالِحَاتِ — ص ل ح: Düzgün, sağlam ve uygun olmak; kelimenin kökü, iyilik ve elverişlilik anlam alanıyla bağlantılıdır.\nنُكَلِّفُ — ك ل ف: Bir işi yüklemek, kişiyi bir şeyle sorumlu tutmak.\nوُسْعَهَا — و س ع: Geniş olmak, kapasitesi yetmek; “vus‘” bir şeyin elverdiği genişlik veya kapasiteyi anlatır.\nخَالِدُونَ — خ ل د: Kalmak, sürmek; uzun süreli veya devamlı kalış için kullanılır."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "İman edip iyi işler yapanlar, güçlerinin ötesinde bir yükle sorumlu tutulmadan cennette kalıcı olacaklardır."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-12T22:19:30.472Z"
+}
