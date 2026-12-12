@@ -1,0 +1,44 @@
+{
+  "reference": "7:34",
+  "arabic": "‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏ ‏‏‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "وَ — ve\nلِكُلِّ — her biri için, her\nأُمَّةٍ — topluluk, ümmet\nأَجَلٌ — belirlenmiş süre, vade\nفَإِذَا — artık ne zaman, o zaman\nجَاءَ — geldi, ulaştı\nأَجَلُهُمْ — onların belirlenmiş süresi, onların vadesi\nلَا — değil, -mez\nيَسْتَأْخِرُونَ — geciktirirler, geri kalırlar\nسَاعَةً — saat, kısa bir süre\nوَ — ve\nلَا — değil, -mez\nيَسْتَقْدِمُونَ — öne alırlar, öne geçerler"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Cümle önce her topluluk için belirlenmiş bir süre bulunduğunu bildirir. Ardından bu süre geldiğinde onu ne geciktirme ne de öne alma imkânını anlatır."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "«لِكُلِّ أُمَّةٍ أَجَلٌ» ifadesi, süreyi her toplulukla ilişkilendirir. «جَاءَ أَجَلُهُمْ» yapısında “geldi” fiili, belirlenmiş sürenin gerçekleşmesini anlatır. «سَاعَةً» bu iki olumsuz fiilin kapsamındaki zaman ölçüsüdür."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "«أَجَلُهُمْ» ifadesindeki «هُمْ» zamiri önce anılan topluluklara döner. «لَا» iki fiili de olumsuz yapar; «وَلَا» ikinci olumsuzluğu ilkine bağlar. Böylece süreyi geciktirme ve öne alma seçeneklerinin ikisi de birlikte dışlanır."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "أَجَلٌ — أ ج ل: Belirlenmiş zaman ve süre; bir şey için tayin edilmiş son vakit.\nيَسْتَأْخِرُونَ — أ خ ر: Geri olmak, sonraya bırakmak; kelime biçimi geciktirme veya geri kalma anlamı taşır.\nيَسْتَقْدِمُونَ — ق د م: Öne geçmek, önce gelmek; kelime biçimi öne alma veya öne geçme anlamı taşır."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Her topluluğun belirlenmiş süresi geldiğinde bu süre ne geciktirilebilir ne de öne alınabilir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-12T22:15:58.803Z"
+}
