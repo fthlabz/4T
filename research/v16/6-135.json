@@ -1,0 +1,44 @@
+{
+  "reference": "6:135",
+  "arabic": "‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏ ‏‏‏‏ ‏‏‏‏‏‏‏ ‏",
+  "sections": {
+    "kelime_kelime_anlam": [
+      {
+        "heading": "Kelime kelime anlam",
+        "content": "قُلْ — söyle\nيَا — ey\nقَوْمِ — kavmim, halkım\nاعْمَلُوا — yapın, çalışın\nعَلَى — üzerine, göre\nمَكَانَتِكُمْ — konumunuz, durumunuz, gücünüz\nإِنِّي — şüphesiz ben\nعَامِلٌ — yapan, çalışan\nفَسَوْفَ — artık yakında, öyleyse ileride\nتَعْلَمُونَ — bilirsiniz, öğreneceksiniz\nمَنْ — kim, kimse\nتَكُونُ — olur, bulunur\nلَهُ — onun için, ona ait\nعَاقِبَةُ — son, sonuç\nالدَّارِ — ev, yurt\nإِنَّهُ — şüphesiz o\nلَا — değil, yok\nيُفْلِحُ — başarıya ulaşır, kurtuluşa erer\nالظَّالِمُونَ — zulmedenler, haksızlık edenler"
+      }
+    ],
+    "dil_bilimi": [
+      {
+        "heading": "Dil bilimi ve anlamın açıklanması",
+        "content": "Ayet, önce kavme yöneltilen bir hitabı, ardından onların yapacaklarıyla konuşanın yapacağını karşılaştıran ifadeleri içerir. Sonunda gelecekte kimin daha iyi bir sonuca ulaşacağının bilineceği belirtilir."
+      },
+      {
+        "heading": "Kelime ve ifade incelemesi",
+        "content": "“اعْمَلُوا عَلَىٰ مَكَانَتِكُمْ” ifadesi, “bulunduğunuz konuma göre davranın” anlamı veren bir birlikteliktir. “إِنِّي عَامِلٌ” bunun ardından konuşanın da kendi eylemini sürdüreceğini bildirir. “عَاقِبَةُ الدَّارِ” ifadesi, yurdun sonunu veya nihai sonucunu anlatır."
+      },
+      {
+        "heading": "Cümle yapısı ve anlam etkisi",
+        "content": "“اعْمَلُوا” çoğul bir emir, “تَعْلَمُونَ” ise hitap edilen çoğul kişilere yöneltilmiş fiildir. “فَسَوْفَ” sonraki bilgiyi geleceğe taşır. “مَنْ تَكُونُ لَهُ عَاقِبَةُ الدَّارِ” sorusu sonucun kime ait olacağını sorar; “لَا” son cümlede başarıya ulaşmayı olumsuzlar."
+      }
+    ],
+    "siyak_sibak": [],
+    "anlam_ailesi_kelime_yapisi": [
+      {
+        "heading": "Kelime Kökü ve Anlamı",
+        "content": "اعْمَلُوا — ع م ل: İş yapmak, bir işi gerçekleştirmek.\nمَكَانَتِكُمْ — م ك ن: Yerleşmek, sağlamlaşmak; “مكانة” birinin bulunduğu yer veya konum için kullanılır.\nعَاقِبَةُ — ع ق ب: Bir şeyin ardından gelmek; “عاقبة” sonraki sonuç veya sondur.\nيُفْلِحُ — ف ل ح: Yararı elde etmek ve başarıya ulaşmak; “فلح” başarı ve kurtuluş anlamında kullanılır.\nالظَّالِمُونَ — ظ ل م: Bir şeyi ait olduğu yerden başka yere koymak; haksızlık etmek."
+      }
+    ],
+    "kisa_ozet": [
+      {
+        "heading": "Kısa Özet",
+        "content": "Ayet, muhataplarına kendi yaptıklarını sürdürmelerini söyler ve sonunda kimin iyi sonuca ulaşacağının bilineceğini bildirir."
+      }
+    ]
+  },
+  "analysisSchemaVersion": "2026-12-09-v16",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceVerification": "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-12T21:50:28.874Z"
+}
