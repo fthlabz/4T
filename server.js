@@ -14,7 +14,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(6400, Math.max(3200, Number(process.env.AI_MAX_TOKENS || 6000)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-09-v16";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-14-v17";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -53,12 +53,12 @@ function analyzeRateLimit(req, res, next) {
   if (now - minute.start > 60000) { minute.start = now; minute.count = 0; }
   minute.count += 1;
   analyzeMinuteCounts.set(ip, minute);
-  if (minute.count > 3) return res.status(429).json({ error: "Bir dakikada en fazla 3 yeni analiz isteği gönderilebilir." });
+  if (minute.count > 3) return res.status(429).json({ error: "Bir dakikada en fazla 3 yeni akademik çeviri isteği gönderilebilir." });
   const day = new Date().toISOString().slice(0, 10);
   if (analyzeDaily.day !== day) analyzeDaily = { day, total: 0, byIp: new Map() };
   const ipCount = analyzeDaily.byIp.get(ip) || 0;
-  if (analyzeDaily.total >= ANALYZE_DAILY_LIMIT) return res.status(429).json({ error: "Günlük toplam yeni analiz sınırına ulaşıldı. Arşiv kayıtları okunmaya devam eder." });
-  if (ipCount >= 5) return res.status(429).json({ error: "Bu bağlantı için günlük yeni analiz sınırına ulaşıldı." });
+  if (analyzeDaily.total >= ANALYZE_DAILY_LIMIT) return res.status(429).json({ error: "Günlük toplam yeni çeviri sınırına ulaşıldı. Arşiv kayıtları okunmaya devam eder." });
+  if (ipCount >= 5) return res.status(429).json({ error: "Bu bağlantı için günlük yeni çeviri sınırına ulaşıldı." });
   analyzeDaily.total += 1;
   analyzeDaily.byIp.set(ip, ipCount + 1);
   next();
@@ -215,7 +215,7 @@ function replaceForbiddenTerm(value) {
 }
 function archivePath(reference) {
   const [surah, ayah] = reference.split(":").map(Number);
-  return `research/v16/${surah}-${ayah}.json`;
+  return `research/v17/${surah}-${ayah}.json`;
 }
 async function githubRequest(url, options = {}) {
   const token = process.env.GITHUB_TOKEN;
@@ -243,38 +243,30 @@ async function readArchive(reference) {
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const response = await fetch(url, { headers });
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`Arşiv okunamadı (GitHub ${response.status}).`);
+  if (!response.ok) throw new Error(`v17 çeviri arşivi okunamadı (GitHub ${response.status}).`);
   const file = await response.json();
   const document = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
-  // Yalnızca bu uygulamanın güncel araştırma şeması kabul edilir.
-  // Eski sürüm veya başka bir referansa ait kayıt hiçbir koşulda kullanıcıya gösterilmez.
   if (document.analysisSchemaVersion !== ANALYSIS_SCHEMA_VERSION || document.reference !== reference) return null;
-  const allowed = ["kelime_kelime_anlam","dil_bilimi","siyak_sibak","anlam_ailesi_kelime_yapisi","kisa_ozet"];
-  const sections = {};
-  for (const key of allowed) {
-    if (!document.sections || !Object.prototype.hasOwnProperty.call(document.sections, key)) return null;
-    sections[key] = document.sections[key];
-  }
-  return { ...document, sections };
+  if (typeof document.translation !== "string" || !document.translation.trim()) return null;
+  return document;
 }
 async function saveArchive(reference, document) {
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${archivePath(reference)}`;
   const headers = { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GITHUB_TOKEN}` };
   const existing = await fetch(`${url}?ref=${encodeURIComponent(ARCHIVE_BRANCH)}`, { headers });
   if (existing.ok) {
-    const error = new Error("Bu ayetin v16 araştırma dosyası zaten mevcut; hiçbir kayıt üzerine yazılmadı.");
+    const error = new Error("Bu ayetin v17 akademik çevirisi zaten mevcut; hiçbir kayıt üzerine yazılmadı.");
     error.status = 409;
     throw error;
   }
-  if (existing.status !== 404) throw new Error("v16 arşivinde mevcut kayıt kontrol edilemedi.");
+  if (existing.status !== 404) throw new Error("v17 arşivinde mevcut kayıt kontrol edilemedi.");
   const body = {
-    message: `Write v16 Quran research ${reference}`,
+    message: `Write v17 academic Quran translation ${reference}`,
     content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
     branch: ARCHIVE_BRANCH
   };
   await githubRequest(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 }
-
 
 async function saveRevision(reference, revision) {
   const [surah, ayah] = reference.split(":").map(Number);
@@ -370,85 +362,46 @@ app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
     if (AI_MODEL_BLOCKED) return res.status(403).json({ error: "Astra modeli 4T projesinde devre dışıdır." });
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
-    const prompt = `4T için yalnızca v16 JSON şemasındaki beş bölümden oluşan, ayet merkezli, güvenilir ve anlaşılır bir araştırma hazırla. Türkçe yaz. Gereksiz akademik anlatımdan kaçın. Her bölüm kısa, net ve okuyucunun Arapça bilmediği varsayımıyla hazırlanmalı. Ayetin bütün kelimelerini atlama; kelime listesi gerektiğinde diğer bölümlerden uzun olabilir.
+    const elmaliliCurrent = await getElmaliliAyah(verse.sura_no, verse.aya_no).catch(() => "");
+    const prompt = `4T v17 için verilen tek ayetin akademik temelli, doğal ve doğru Türkçe çevirisini üret.
+ÇIKTI yalnızca çeviri olsun. Analiz, başlık, madde, kaynakça, açıklama veya tefsir yazma.
 
-KESİN SINIR:
-- Tefsir, müfessir görüşü, dinî hüküm, ahlaki öğüt, tasavvufî/işârî/sembolik yorum üretme.
-- Eski araştırma şablonunu kullanma. Sarf, nahiv, belâgat, Câhiliye şiiri, kök ağı, hukuki/ahlaki çıkarım veya derin sembolik okuma başlıkları oluşturma.
-- Üstte gösterilen Arapça ayeti veya Elmalılı mealini tekrar etme.
-- Sure ve ayet referanslarını "2:3" biçiminde değil, "Bakara suresinin 3. ayeti" şeklinde yaz.
-- Kaynak, rivayet, ayet bağlantısı veya dil bilgisi iddiası uydurma.
+ÇEVİRİDEN ÖNCE ARKA PLANDA DEĞERLENDİR:
+- Ayetin Arapça lafzı, kelime biçimleri, kökleri ve kalıpları.
+- İslam öncesi/Câhiliye Arapçasında güvenilir biçimde bilinen söz varlığı ve anlam alanları.
+- Kur'an'ın kendi içindeki kullanım ve bağlam; aynı konuya ışık tutan ayetler.
+- Siyak-sibak: önceki ve sonraki ayetlerin konuşma akışı.
+- Sarf ve nahiv: fiil yapısı, zaman/kip, özne-nesne, zamirler, zamir geçişleri, tekil-çoğul, belirlilik, vurgu ve cümle dizilişi.
+- Belâgat: ifade kuvveti, takdim-tehir, tekrar, teşbih, mecaz, kinaye ve vurgu; yalnızca metinde gerçekten varsa.
 
-1. KELİME KELİME ANLAM:
-- Ayetteki bütün Arapça kelimeleri, ayetteki sıralarıyla tek tek yaz; hiçbir kelimeyi atlama.
-- Her kelimenin karşısına yalnızca o kelimenin biçimi için güvenilir klasik Arapça sözlüklerde (özellikle Lisânü’l-Arab, Tâcü’l-Arûs, Müfredât ve temel sözlükler) doğrulanabilen gerçek Türkçe anlamlarını yaz.
-- Bir kelimenin birden fazla gerçek sözlük anlamı varsa bunları aynı satırda virgülle ayırarak göster. Anlamları kökün bütün türevleriyle karıştırma; aynı kökten gelen fakat incelenen kelime biçimine ait olmayan anlamları ekleme.
-- Tahmin, serbest çağrışım, tefsir yorumu veya sırf listeyi uzatmak için anlam üretme. Sözlük dayanağı bulunmayan karşılığı yazma.
-- "Tanrı" kelimesini hiçbir bölümde kullanma. الله ve Allah için yalnızca "Allah" yaz. بالله gibi çekimli biçimleri "Allah'a", "Allah ile" gibi doğru Türkçe karşılıklarla ver.
-- الصلاة ve الزكاة gibi kelimelerde doğrulanmış sözlük anlamlarının gerçek çeşitliliğini göster; örnekleri otomatik kalıp olarak uygulama. Her kelimeyi kendi biçimine ve sözlük kayıtlarına göre değerlendir.
-- Kesin biçim: "Arapça kelime — Türkçe anlam 1, Türkçe anlam 2, Türkçe anlam 3".
-- "Bu ayetteki karşılığı", "bağlamdaki anlamı", "burada şu anlama gelir" gibi ikinci bir açıklama veya etiket kesinlikle yazma. Her kelimenin anlamlarını bir kez ver; aynı anlamı başka ifadeyle tekrar etme.
-- Bu bölümde yalnızca kelime ve Türkçe anlamları bulunsun. Açıklama cümlesi, tefsir, gramer, bağlam yorumu veya başka ayet bağlantısı ekleme.
-2. AYETİN BAĞLAMI — KISA NOT:
-- Bu bölüm yalnızca ayetin tek başına okunmasında yanlış anlaşılma ihtimali varsa kullanılsın.
-- Önceki ve sonraki ayetlerden sadece gerekli olanı dikkate al; ayetin ana anlamını bir-iki cümleyle netleştir.
-- Sureler arası çapraz ayet listesi, konu özeti veya uzun siyak-sibak anlatımı üretme.
-- Gerekli değilse bu bölümü boş dizi olarak döndür.
+ÇEVİRİ İLKELERİ:
+- Öncelik Arapça ayetin kendisidir. Elmalılı metni yalnızca karşılaştırma için verilmiştir; onu kopyalama ve onunla sınırlı kalma.
+- Bir kelimenin anlamını seçerken önce ayetin cümlesini ve Kur'an'daki kullanımını esas al. Câhiliye söz varlığı yardımcı delildir; Kur'an içi kullanımla çelişirse tek başına belirleyici olamaz.
+- Türkçede akıcı, anlaşılır, anlamı eksiltmeyen ve gereksiz kelime eklemeyen bir çeviri kur.
+- Bir kelimenin bağlamda gerçekten güçlü birden fazla karşılığı varsa ana karşılığı seç; yalnızca anlamı aydınlatacak önemli alternatifleri kısa parantez içinde belirt. Her ihtimali sıralama.
+- Arapça dil yapısının Türkçede birebir karşılığı yoksa anlamı koruyan doğal Türkçe kullan; vurgu ve özne değişimini mümkün olduğunca çeviride hissettir.
+- Ayette olmayan özne, nesne, sebep, hüküm, duygu veya açıklama ekleme.
+- Tefsir, mezhep yorumu, rivayet, nüzul hikâyesi veya tarihî olay uydurma.
+- Kaynakta doğrulanamayan etimoloji ve dil bilgisi iddiasını kullanma. Emin olunmayan bir çıkarımı çeviriye sokma.
+- Allah lafzını "Allah" olarak yaz; "Tanrı" kelimesini kullanma.
+- Sadece çeviriyi döndür; giriş veya sonuç cümlesi ekleme.
 
-4. DİL BİLİMİ VE ANLAMIN AÇIKLANMASI:
-- Bu bölüm yalnızca ayetin Arapça kuruluşunun anlamı nasıl oluşturduğunu açıklasın. Kelime kelime bölümündeki sözlük anlamlarını yeniden listeleme; meal veya tefsir tekrarı yapma.
-- Açıklamaları ayetteki somut Arapça kelime ve ifadelere dayandır. Her tespitte ilgili Arapça ifadeyi göster, Türkçe temel karşılığını ver ve cümledeki işlevinin anlamı nasıl etkilediğini açıkla.
-- Fiil, özne, nesne, zamir göndergesi, tekil-çoğul, belirli-belirsiz kullanım, olumsuzluk, bağlaç, vurgu ve kelime sırası gibi özellikleri yalnızca ayette gerçekten varsa ve anlamı açıklıyorsa ele al.
-- Kelimenin sözlükteki geniş anlamı ile bu cümlede kazandığı anlamı ayır. Kelimenin sözlük anlamları zaten ilk bölümde verildiğinden burada yalnızca bağlam ve cümle içindeki kullanımını açıkla.
-- Kelimesi kelimesine Türkçe aktarım ile doğal Türkçe ifade arasında anlam farkı varsa, farkı kısa örnekle göster.
-- Arapça bilmeyen bir okuyucunun anlayacağı sade Türkçe kullan. Teknik terim kullanman gerekirse hemen Türkçesini açıkla; gramer dersi, terim yığını veya soyut akademik anlatım yazma.
-- Aynı açıklamayı farklı başlıklarda tekrarlama. Her alt başlık farklı bir noktayı açıklasın; ayette açıklanmaya değer bir özellik yoksa o alt başlığı doldurmak için yapay yorum üretme.
-- Doğrulanmamış etimoloji, kök iddiası, dilbilgisi kuralı veya metinde bulunmayan unsur ekleme. Emin olmadığın tespiti yazma.
-- Üç alt başlığı ve sırasını aynen koru:
-  1) "Dil bilimi ve anlamın açıklanması": Ayetin cümle kuruluşunun genel anlam akışını sade biçimde açıkla.
-  2) "Kelime ve ifade incelemesi": Anlamı belirleyen önemli kelime/ifadelerin cümledeki kullanımını ayrı ayrı açıkla; sözlük listesini tekrar etme.
-  3) "Cümle yapısı ve anlam etkisi": Özne-fiil-nesne ilişkisi, zamirler, bağlaçlar, olumsuzluk, vurgu ve kelime sırasının anlam üzerindeki somut etkisini açıkla.
-- Bu üç başlığı birleştirme, silme, yeniden adlandırma veya başka başlık ekleme. İçerikleri birbirini tekrar etmeyecek şekilde temiz ve ayete özgü tut.
-
-
-5. KELİME KÖKÜ VE ANLAMI:
-- Bu bölüm mealin veya ayetin tefsirinin tekrarı değildir. Kelimenin kökünden gelen, okuyucuya kelimenin gerçek ve tarihî anlamını gösteren kısa bilgiyi ver.
-- Yalnızca kök anlamı ayetin kelimesini daha iyi anlamaya katkı sağlayan, önemli ve açıklanmaya değer kelimeleri seç. Her kelimeyi listeleme; sırf bölüm dolsun diye kelime ekleme.
-- Her maddeyi mümkün olduğunca tek satırda yaz: "Arapça kelime — kök harfleri: kökün temel anlamı; gerekiyorsa kelimenin somut veya tarihî kullanımı."
-- Örnek: "فَتِيلًا — ف ت ل: Bükmek, burmak; hurma çekirdeğinin arasındaki ince lif."
-- Kök harflerini tek başına bırakma; kökün Türkçe temel anlamını mutlaka açıkla.
-- Kelimenin kök anlamı ile kelimenin bilinen kullanımı arasındaki bağ açık ve kısa olsun. Gerekiyorsa tarihî kullanımını belirt; İslam öncesi kullanım iddiasını ancak güvenilir kaynaklarla doğrulanabiliyorsa yaz.
-- Türev listeleri, uzun etimoloji, gramer açıklaması, tefsir, ayetteki anlamı tekrar etme ve genel sözlük dökümü yapma.
-- Her kelimeye mutlaka somut bir ilk anlam uydurma. Kök veya tarihî kullanım güvenilir biçimde doğrulanamıyorsa o kelimeyi bu bölüme alma.
-- Kök ve anlam iddialarını klasik Arapça sözlüklerdeki bilgilere dayandır (özellikle Lisânü’l-Arab, Tâcü’l-Arûs, Müfredât ve temel sözlükler); kaynakta bulunmayan köken hikâyesi üretme.
-- Başlık tam olarak "Kelime Kökü ve Anlamı" olsun.
-
-6. KISA ÖZET:
-- Kelime ve dil incelemesi tamamlandıktan sonra ayetin söylediğini tek, yalın ve doğrudan bir cümleyle özetle.
-- Yeni tefsir, öğüt, yorum veya önceki bölümlerin uzun tekrarı olmasın.
-- Cümle, ayetin temel mesajını doğru ve sade biçimde ifade etsin.
-
-BAĞLAM VERİSİ:
+BAĞLAM (aynı surenin yakın ayetleri; yalnızca anlamı doğru kurmak için):
 ${JSON.stringify(contextVerses)}
 
-İNCELEME:
-Sure adı: ${verse.sura_name_tr || verse.sura_name || "Sure adı kaynakta belirtilmemiş"}
-Sure ve ayet: ${reference}
+MEVCUT ELMALILI MEALİ (yalnızca karşılaştırma; kopyalama):
+${elmaliliCurrent}
+
+AYET:
+Sure: ${verse.sura_name_tr || verse.sura_name || "Sure adı kaynakta belirtilmemiş"}
+Referans: ${reference}
 Arapça: ${verse.aya_text}
 
-YALNIZCA geçerli JSON döndür. Şema:
+YALNIZCA geçerli JSON döndür:
 {
  "reference":"${reference}",
- "arabic":${JSON.stringify(verse.aya_text)},
- "sections":{
-  "kelime_kelime_anlam":[{"heading":"Kelime kelime anlam","content":"..."}],
-  "siyak_sibak":[],
-  "dil_bilimi":[{"heading":"Dil bilimi ve anlamın açıklanması","content":"..."},{"heading":"Kelime ve ifade incelemesi","content":"..."},{"heading":"Cümle yapısı ve anlam etkisi","content":"..."}],
-  "anlam_ailesi_kelime_yapisi":[{"heading":"Kelime Kökü ve Anlamı","content":"..."}],
-  "kisa_ozet":[{"heading":"Kısa Özet","content":"..."}]
- }
+ "translation":"Yalnızca tamamlanmış Türkçe çeviri"
 }`;
-
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 90000);
     let response;
@@ -481,24 +434,15 @@ YALNIZCA geçerli JSON döndür. Şema:
     if (typeof raw !== "string" || !raw.trim()) { const finish = payload.choices?.[0]?.finish_reason || "bilinmiyor"; const usage = payload.usage?.completion_tokens; throw new Error(`AI yanıtı boş döndü (finish_reason: ${finish}${usage != null ? `, completion_tokens: ${usage}` : ""}).`); }
     const cleaned = raw.replace(/^\`\`\`(?:json)?\s*/i, "").replace(/\`\`\`\s*$/, "");
     const document = replaceForbiddenTerm(JSON.parse(cleaned));
-    if (!document || typeof document !== "object" || !document.sections || typeof document.sections !== "object") {
-      throw new Error("AI analiz çıktısının yapısı geçersiz.");
+    if (!document || typeof document !== "object" ||
+        typeof document.translation !== "string" || !document.translation.trim()) {
+      throw new Error("AI akademik çeviri çıktısı boş veya geçersiz.");
     }
-    const v16Keys = ["kelime_kelime_anlam", "dil_bilimi", "siyak_sibak", "anlam_ailesi_kelime_yapisi", "kisa_ozet"];
-    const cleanSections = {};
-    for (const key of v16Keys) {
-      const value = document.sections[key];
-      if (key === "siyak_sibak" && value == null) { cleanSections[key] = []; continue; }
-      if (!Array.isArray(value)) throw new Error(`v16 araştırmasında ${key} bölümü eksik veya geçersiz.`);
-      cleanSections[key] = value;
-    }
-    document.sections = cleanSections;
-    delete document.translation;
+    document.translation = document.translation.trim();
     document.analysisSchemaVersion = ANALYSIS_SCHEMA_VERSION;
     document.reference = reference;
     document.arabic = verse.aya_text;
     document.source = "KFGQPC Hafs Smart v0.8";
-    document.sourceVerification = "AI tarafından üretilmiştir; bağımsız kaynak doğrulaması yapılmamıştır.";
     document.sourceCommit = KFGQPC_COMMIT;
     document.createdAt = new Date().toISOString();
     await saveArchive(reference, document);
