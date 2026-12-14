@@ -404,7 +404,7 @@
       panel.append(share);
     }
     async function showAcademicTranslation(reference,button,panel,status){
-      button.disabled=true;button.textContent="Akademik çeviri hazırlanıyor…";panel.classList.add("open");status.textContent="Önce v17 çeviri arşivi kontrol ediliyor…";
+      button.disabled=true;button.textContent="Akademik çeviri hazırlanıyor…";panel.classList.add("open");status.textContent="Önce v18 çeviri arşivi kontrol ediliyor…";
       try{
         let doc;
         try{doc=await requestJSON("/api/ayah/"+encodeURIComponent(reference));}
@@ -417,7 +417,7 @@
           doc=payload.document;
         }
         appendAcademicTranslation(doc,panel);
-        status.textContent="v17 akademik çeviri arşivlendi. Sonraki açılışlarda kayıtlı çeviri gösterilecek.";
+        status.textContent="v18 akademik çeviri arşivlendi. Sonraki açılışlarda kayıtlı çeviri gösterilecek.";
         button.textContent="Çeviriyi Gizle";button.disabled=false;
       }catch(error){status.textContent=error.message;button.textContent="Yeniden Dene";button.disabled=false;}
     }
