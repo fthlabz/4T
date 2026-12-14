@@ -7,7 +7,7 @@
 - Türkçe meal: Elmalılı Muhammed Hamdi Yazır'ın özgün Türkçe metni, 6.236 ayetlik yerel JSON arşivi: `data/quran/elmalili_original_tr.json`.
 - Arapça metin ve meal AI ile üretilmez veya yeniden yazılmaz.
 - AI yalnızca kullanıcı bir ayette “Detaylı” seçeneğine bastığında, arşivde kayıt yoksa araştırma üretir.
-- Araştırma ilk üretimden sonra GitHub `research-archive` dalına ayet başına JSON olarak yazılır. Mevcut kayıtlar create-only mantığıyla korunur; analiz kayıtları uygulamanın `main` dalına yazılmaz.
+- Araştırma ilk üretimden sonra GitHub `research-archive` dalına `research/v21/` altında ayet başına JSON olarak yazılır. v20 kayıtları korunur ve v21 tarafından üzerine yazılmaz. Mevcut kayıtlar create-only mantığıyla korunur; analiz kayıtları uygulamanın `main` dalına yazılmaz.
 - Aynı ayet için eşzamanlı isteklerde ikinci istek arşiv kaydını bekler ve oluşan kaydı döndürür.
 - Kaynak künyeleri model tarafından doğrulanmış kabul edilmez. Emin olunmayan sayfa/cilt/madde bilgisi üretilmemesi istenir.
 - Manuel düzeltmeler, asıl analiz JSON'unu değiştirmeden `revisions/` altında ayrı JSON dosyaları olarak saklanır.
@@ -24,10 +24,10 @@
 ## Güvenlik ve maliyet sınırları
 - Express, Render proxy arkasında istemci IP'sini doğru kullanmak için `trust proxy=1` ayarıyla çalışır.
 - API genel sınırı IP başına dakikada 60 istektir; eski sayaç girdileri temizlenir.
-- Yeni AI analizleri: IP başına dakikada 3, IP başına günde 5, tüm servis için günde varsayılan 25.
+- Yeni AI analizleri: IP başına dakikada 3; IP ve servis toplam günlük sınırı `ANALYZE_DAILY_LIMIT` ile ayarlanır (varsayılan 25, üst sınır 50).
 - Günlük sayaçlar tek Render sürecinin belleğinde tutulur; süreç yeniden başladığında sıfırlanır. Kalıcı veya çoklu instance kotası değildir.
 - Yeni analiz ve revizyon uçları `ANALYZE_ACCESS_TOKEN` ister. Anahtar frontend koduna gömülmez; ilk yeni analizde kullanıcıdan istenir ve yalnızca o oturumun sessionStorage alanında tutulur.
-- İstek gövdesi 80 KB, AI tamamlanma çıktısı en fazla 3.500 token ile sınırlandırılır.
+- İstek gövdesi 80 KB, AI tamamlanma çıktısı varsayılan 3.500 token (2.500–5.000 aralığında yapılandırılabilir) ile sınırlandırılır.
 - Astra modeli sunucu tarafında engellenmiştir.
 
 ## Render yapılandırması
