@@ -13,7 +13,7 @@ assert.match(server, /alternativeMeanings/);
 assert.match(server, /ana meal cümlesinde ilgili kelimenin hemen yanında kısa parantez içinde de göster/);
 assert.match(server, /üç kur’ \(adet dönemi \/ temizlik dönemi\)/);
 assert.match(server, /ma’rûf \(örfe uygun \/ makul olan biçim\)/);
-assert.doesNotMatch(server, /2026-12-14-v22|research\\/v22/);
+assert.doesNotMatch(server, /2026-12-14-v22|research\/v22/);
 assert.match(html, /className="lexical-table"/);
 assert.match(html, /textContent=meanings\.join\(" \/ "\)/);
 assert.doesNotMatch(html, /getAnalysisAccessToken|4t-analysis-token|contextualChoice|transliteration/);
