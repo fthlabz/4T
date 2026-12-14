@@ -23,11 +23,18 @@ KFGQPC `aya_text` alanı Hafs Smart yazı tipiyle birlikte gösterilir. Font-öz
 - Kamu malı değerlendirmesi özgün metin içindir; sonraki sadeleştirmeler, editör ekleri ve yayınevi açıklamaları bu kapsama otomatik olarak girmez.
 
 ## Araştırma arşivi ve revizyonlar
-- AI araştırmaları ayet başına `archives/{sure}/{ayet}.json` dosyasında tutulur.
-- Araştırma arşivi `research-archive` dalına yazılır; uygulama kodunun `main` dalından ayrıdır.
+- AI araştırmaları ayet başına `research/v21/{sure}-{ayet}.json` dosyasında tutulur.
+- Araştırma arşivi `research-archive` dalında `research/v21/{sure}-{ayet}.json` yoluna yazılır; uygulama kodunun `main` dalından ayrıdır. Önceki v20 kayıtları korunur.
 - Mevcut analizler otomatik güncellenmez veya üzerine yazılmaz.
 - Kaynak künyeleri model tarafından üretilmiş araştırma metnidir; harici katalog/edisyon doğrulaması yapılmış olduğu anlamına gelmez. Belirsiz sayfa ve cilt bilgileri kesin bilgi olarak sunulmamalıdır.
 - Manuel düzeltme ve değerlendirmeler, asıl analiz kaydını değiştirmeden `revisions/{sure}/{ayet}/{zaman}.json` altında saklanır.
+
+
+## Aday dilbilim kaynağı — henüz uygulamaya bağlanmadı
+- Quranic Arabic Corpus (QAC), kelime düzeyinde morfoloji, sözdizimi ve anlamsal ontoloji sunan bir araştırma kaynağıdır: https://corpus.quran.com/documentation/
+- QAC indirme sayfası veriyi GNU lisansı altında sunar; SSS sayfası araştırma verisinin ticari olmayan kullanım için olduğunu ve açıklamaların gözden geçirilmeye devam ettiğini belirtir: https://corpus.quran.com/download/default.jsp · https://corpus.quran.com/faq.jsp
+- Bu nedenle QAC verisi henüz 4T deposuna kopyalanmamış veya üretim promptuna kaynakmış gibi eklenmemiştir. Önce kullanım biçimi ve lisans uyumu netleştirilmeli; ardından kaynak sürümü, ayet/kelime kimliği, morfoloji/sözdizimi kanıtı ve atıf birlikte arşivlenmelidir.
+- Bu kaynağın varlığı, tek başına sözlük anlamlarını veya klasik tefsir ihtilaflarını doğrulamaz. Sözlük ve tefsir katmanları ayrı, lisansı kontrol edilmiş kaynaklar gerektirir.
 
 ## Veri bütünlüğü ilkeleri
 - Sure ve ayet numarası KFGQPC kaynağından alınır.
