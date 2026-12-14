@@ -1,0 +1,86 @@
+{
+  "reference": "7:92",
+  "translation": "Şuayb’ı yalanlayanlar sanki orada hiç yaşamamış gibiydiler. Şuayb’ı yalanlayanlar, hüsrana uğrayanların ta kendileriydi.",
+  "wordAnalysis": [
+    {
+      "arabic": "الَّذِينَ",
+      "literalMeaning": "…olanlar; kimseler ki",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "كَذَّبُوا",
+      "literalMeaning": "yalanladılar",
+      "alternativeMeanings": [
+        "yalan saydılar"
+      ]
+    },
+    {
+      "arabic": "شُعَيْبًا",
+      "literalMeaning": "Şuayb’ı",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "كَأَنْ",
+      "literalMeaning": "sanki",
+      "alternativeMeanings": [
+        "…miş gibi"
+      ]
+    },
+    {
+      "arabic": "لَمْ",
+      "literalMeaning": "…madılar / …memişler",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "يَغْنَوْا",
+      "literalMeaning": "yaşadılar",
+      "alternativeMeanings": [
+        "barındılar"
+      ]
+    },
+    {
+      "arabic": "فِيهَا",
+      "literalMeaning": "orada; onun içinde",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "الَّذِينَ",
+      "literalMeaning": "…olanlar; kimseler ki",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "كَذَّبُوا",
+      "literalMeaning": "yalanladılar",
+      "alternativeMeanings": [
+        "yalan saydılar"
+      ]
+    },
+    {
+      "arabic": "شُعَيْبًا",
+      "literalMeaning": "Şuayb’ı",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "كَانُوا",
+      "literalMeaning": "oldular; idiler",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "هُمُ",
+      "literalMeaning": "onlar; kendileri",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "الْخَاسِرِينَ",
+      "literalMeaning": "hüsrana uğrayanlar",
+      "alternativeMeanings": [
+        "kaybedenler"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-14-v23",
+  "arabic": "‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-14T20:14:18.693Z"
+}
