@@ -1,0 +1,86 @@
+{
+  "reference": "2:228",
+  "translation": "Boşanmış kadınlar kendi başlarına üç kur’ (adet dönemi / temizlik dönemi) beklerler. Allah’ın rahimlerinde yarattığını gizlemeleri, Allah’a ve ahiret gününe inanıyorlarsa, kendilerine helâl değildir. Kocaları, barışmayı istedikleri takdirde bu süre içinde onları geri almaya daha çok hak sahibidir. Kadınların da örfe uygun olarak yükümlülükleri ölçüsünde hakları vardır; erkeklerin ise onlar üzerinde bir derece hakkı bulunur. Allah mutlak güç sahibidir, hikmet sahibidir.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَالْمُطَلَّقَاتُ",
+      "literalMeaning": "Boşanmış kadınlar",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "يَتَرَبَّصْنَ بِأَنْفُسِهِنَّ",
+      "literalMeaning": "Kendi başlarına beklerler",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "ثَلَاثَةَ قُرُوءٍ",
+      "literalMeaning": "Üç kur’",
+      "alternativeMeanings": [
+        "Üç adet dönemi",
+        "Üç temizlik dönemi"
+      ]
+    },
+    {
+      "arabic": "وَلَا يَحِلُّ لَهُنَّ",
+      "literalMeaning": "Onlara helâl değildir",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "أَنْ يَكْتُمْنَ",
+      "literalMeaning": "Gizlemeleri",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "مَا خَلَقَ اللَّهُ فِي أَرْحَامِهِنَّ",
+      "literalMeaning": "Allah’ın rahimlerinde yarattığını",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "إِنْ كُنَّ يُؤْمِنَّ بِاللَّهِ وَالْيَوْمِ الْآخِرِ",
+      "literalMeaning": "Allah’a ve ahiret gününe inanıyorlarsa",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَبُعُولَتُهُنَّ",
+      "literalMeaning": "Kocaları",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "أَحَقُّ بِرَدِّهِنَّ",
+      "literalMeaning": "Onları geri almaya daha çok hak sahibidir",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فِي ذَٰلِكَ",
+      "literalMeaning": "Bu süre içinde",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "إِنْ أَرَادُوا إِصْلَاحًا",
+      "literalMeaning": "Barışmayı istiyorlarsa",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَلَهُنَّ مِثْلُ الَّذِي عَلَيْهِنَّ بِالْمَعْرُوفِ",
+      "literalMeaning": "Örfe uygun olarak, yükümlülükleri ölçüsünde hakları vardır",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَلِلرِّجَالِ عَلَيْهِنَّ دَرَجَةٌ",
+      "literalMeaning": "Erkeklerin onlar üzerinde bir derecesi vardır",
+      "alternativeMeanings": [
+        "Erkeklerin onlar üzerinde bir üstünlüğü vardır"
+      ]
+    },
+    {
+      "arabic": "وَاللَّهُ عَزِيزٌ حَكِيمٌ",
+      "literalMeaning": "Allah mutlak güç sahibidir, hikmet sahibidir",
+      "alternativeMeanings": []
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-14-v22",
+  "arabic": "‏‏‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏ ‏‏ ‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏ ‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-14T19:42:21.042Z"
+}
