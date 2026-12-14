@@ -372,7 +372,7 @@ app.post("/api/analyze", requireAnalysisAccess, analyzeRateLimit, async (req, re
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
     const elmaliliCurrent = await getElmaliliAyah(verse.sura_no, verse.aya_no).catch(() => "");
-    const prompt = `4T v20 için verilen tek ayetin akademik temelli, doğal ve doğru Türkçe çevirisini üret.
+    const prompt = `4T v21 için verilen tek ayetin akademik temelli, doğal ve doğru Türkçe çevirisini üret.
 Görevin: Hafs rivayetine göre verilen Arapça ayeti, aşağıdaki dilbilimsel ve bağlamsal denetimlerden geçirerek Türkçeye çevir.
 Kullanıcıya iki veri üret: (1) yalnızca nihai Türkçe akademik meal, (2) ayetteki anlamlı Arapça kelime/ifade birimleri ve karşılarında kısa Türkçe lafzî anlamları. Lafzî bölüm iki sütunlu tablo olarak gösterilecektir. Okunuş aktarımı, transliterasyon, bağlam tercihi açıklaması, tefsir, kaynakça veya uzun analiz üretme.
 
