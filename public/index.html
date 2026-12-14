@@ -60,6 +60,12 @@
     .research-item:last-child{border-bottom:0}
     .research-item h3{font-size:15px;letter-spacing:.01em;color:var(--gold);font-weight:650;margin:0 0 11px;padding-left:10px;border-left:2px solid var(--gold)}
     .research-item p{font-size:15px;line-height:1.95;color:#e0d9cd;margin:0;white-space:pre-wrap}
+    .lexical-note{color:var(--muted)!important;font-size:13px!important;margin-bottom:10px!important}
+    .lexical-row{padding:12px 0;border-top:1px solid rgba(198,169,107,.10)}
+    .lexical-arabic{font-size:23px;line-height:1.8;color:#f0e6d4;text-align:right}
+    .lexical-translit{font-size:13px!important;color:var(--muted)!important;margin:2px 0 5px!important}
+    .lexical-alternatives{color:#d6bd8b!important}
+    .lexical-choice{color:var(--muted)!important;font-size:14px!important}
     .research-sources{font-size:12px;line-height:1.85;color:var(--muted);margin-top:18px;white-space:pre-wrap}
     .research-status{font-size:12px;line-height:1.6;color:var(--muted);margin:10px 0 0}
     .research-share{display:block;margin:22px auto 8px;min-width:150px}
@@ -395,16 +401,37 @@
       const item=document.createElement("section");item.className="research-item academic-translation";
       const title=document.createElement("h3");title.textContent="AI Akademik Çeviri";item.append(title);
       const p=document.createElement("p");p.textContent=String(doc.translation||"").trim();item.append(p);panel.append(item);
+      if(Array.isArray(doc.wordAnalysis)&&doc.wordAnalysis.length){
+        const lexical=document.createElement("section");lexical.className="research-item lexical-analysis";
+        const lexicalTitle=document.createElement("h3");lexicalTitle.textContent="Lafzî karşılıklar";lexical.append(lexicalTitle);
+        const note=document.createElement("p");note.className="lexical-note";note.textContent="Birden fazla güçlü anlamı bulunan kelimelerde alternatifler ayrıca gösterilir.";lexical.append(note);
+        doc.wordAnalysis.forEach(entry=>{
+          if(!entry||typeof entry!=="object"||!entry.arabic) return;
+          const row=document.createElement("div");row.className="lexical-row";
+          const word=document.createElement("div");word.className="lexical-arabic";word.dir="rtl";word.lang="ar";word.textContent=String(entry.arabic);row.append(word);
+          const translit=document.createElement("p");translit.className="lexical-translit";translit.textContent=String(entry.transliteration||"");row.append(translit);
+          const meaning=document.createElement("p");meaning.textContent="Lafzî karşılık: "+String(entry.literalMeaning||"");row.append(meaning);
+          if(Array.isArray(entry.alternativeMeanings)&&entry.alternativeMeanings.length){
+            const alternatives=document.createElement("p");alternatives.className="lexical-alternatives";alternatives.textContent="Diğer güçlü anlam: "+entry.alternativeMeanings.map(String).join(" · ");row.append(alternatives);
+          }
+          if(entry.contextualChoice){const choice=document.createElement("p");choice.className="lexical-choice";choice.textContent="Bağlamdaki tercih: "+String(entry.contextualChoice);row.append(choice);}
+          lexical.append(row);
+        });
+        panel.append(lexical);
+      }else{
+        const missing=document.createElement("p");missing.className="research-status";missing.textContent="Bu kayıt v20 lafzî karşılık verisini içermiyor.";panel.append(missing);
+      }
       const share=document.createElement("button");share.type="button";share.className="detail-button research-share";share.textContent="Paylaş";
       share.addEventListener("click",async()=>{
-        const shareText=["4T · AI AKADEMİK ÇEVİRİ",doc.reference||"",doc.arabic||"",p.textContent].filter(Boolean).join("\\n\\n");
+        const lexicalText=Array.isArray(doc.wordAnalysis)?doc.wordAnalysis.map(x=>[x.arabic,x.literalMeaning,(x.alternativeMeanings||[]).join(" / ")].filter(Boolean).join(" — ")).join("\\n"):"";
+        const shareText=["4T · AI AKADEMİK MEAL",doc.reference||"",doc.arabic||"",p.textContent,lexicalText].filter(Boolean).join("\\n\\n");
         try{if(navigator.share)await navigator.share({title:"4T · AI Akademik Çeviri",text:shareText});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);share.textContent="Kopyalandı";}else{const area=document.createElement("textarea");area.value=shareText;document.body.append(area);area.select();document.execCommand("copy");area.remove();share.textContent="Kopyalandı";}}
         catch(error){if(error.name!=="AbortError")share.textContent="Paylaşım başarısız";}
       });
       panel.append(share);
     }
     async function showAcademicTranslation(reference,button,panel,status){
-      button.disabled=true;button.textContent="Akademik çeviri hazırlanıyor…";panel.classList.add("open");status.textContent="Önce v19 çeviri arşivi kontrol ediliyor…";
+      button.disabled=true;button.textContent="Akademik çeviri hazırlanıyor…";panel.classList.add("open");status.textContent="Önce v20 çeviri arşivi kontrol ediliyor…";
       try{
         let doc;
         try{doc=await requestJSON("/api/ayah/"+encodeURIComponent(reference));}
@@ -417,7 +444,7 @@
           doc=payload.document;
         }
         appendAcademicTranslation(doc,panel);
-        status.textContent=doc.analysisSchemaVersion==="2026-12-14-v19"?"v19 akademik çeviri arşivlendi. Sonraki açılışlarda kayıtlı çeviri gösterilecek.":"Kayıtlı akademik çeviri yüklendi.";
+        status.textContent=doc.analysisSchemaVersion==="2026-12-14-v20"?"v20 akademik meal ve lafzî karşılıklar arşivlendi. Sonraki açılışlarda kayıtlı çeviri gösterilecek.":"Kayıtlı akademik çeviri yüklendi.";
         button.textContent="Çeviriyi Gizle";button.disabled=false;
       }catch(error){status.textContent=error.message;button.textContent="Yeniden Dene";button.disabled=false;}
     }
