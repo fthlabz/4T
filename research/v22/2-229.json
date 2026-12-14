@@ -1,0 +1,97 @@
+{
+  "reference": "2:229",
+  "translation": "Boşama iki defadır; bundan sonra ya uygun biçimde tutmak ya da güzellikle salıvermektir. Onlara verdiklerinizden herhangi bir şeyi geri almanız size helâl değildir; ancak ikisinin Allah’ın sınırlarını koruyamamaktan korkmaları başka. Eğer onların Allah’ın sınırlarını koruyamayacaklarından korkarsanız, kadının ayrılmak için verdiği şeyde ikisine de günah yoktur. Bunlar Allah’ın sınırlarıdır; onları aşmayın. Kim Allah’ın sınırlarını aşarsa, işte zalimler onlardır.",
+  "wordAnalysis": [
+    {
+      "arabic": "الطَّلَاقُ",
+      "literalMeaning": "Boşama",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "مَرَّتَانِ",
+      "literalMeaning": "İki defa",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فَإِمْسَاكٌ بِمَعْرُوفٍ",
+      "literalMeaning": "Uygun biçimde tutmak",
+      "alternativeMeanings": [
+        "Örfe uygun biçimde tutmak"
+      ]
+    },
+    {
+      "arabic": "أَوْ تَسْرِيحٌ بِإِحْسَانٍ",
+      "literalMeaning": "Ya da güzellikle salıvermek",
+      "alternativeMeanings": [
+        "İyilikle serbest bırakmak"
+      ]
+    },
+    {
+      "arabic": "وَلَا يَحِلُّ لَكُمْ",
+      "literalMeaning": "Size helâl değildir",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "أَنْ تَأْخُذُوا",
+      "literalMeaning": "Almanız",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "مِمَّا آتَيْتُمُوهُنَّ شَيْئًا",
+      "literalMeaning": "Onlara verdiklerinizden herhangi bir şeyi",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "إِلَّا أَنْ يَخَافَا",
+      "literalMeaning": "Ancak ikisinin korkması başka",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "أَلَّا يُقِيمَا حُدُودَ اللَّهِ",
+      "literalMeaning": "Allah’ın sınırlarını koruyamayacakları",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فَإِنْ خِفْتُمْ",
+      "literalMeaning": "Eğer siz korkarsanız",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فَلَا جُنَاحَ عَلَيْهِمَا",
+      "literalMeaning": "İkisine de günah yoktur",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فِيمَا افْتَدَتْ بِهِ",
+      "literalMeaning": "Kadının ayrılmak için verdiği şeyde",
+      "alternativeMeanings": [
+        "Kadının kendisini kurtarmak için verdiği şeyde"
+      ]
+    },
+    {
+      "arabic": "تِلْكَ حُدُودُ اللَّهِ",
+      "literalMeaning": "Bunlar Allah’ın sınırlarıdır",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فَلَا تَعْتَدُوهَا",
+      "literalMeaning": "Onları aşmayın",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَمَنْ يَتَعَدَّ حُدُودَ اللَّهِ",
+      "literalMeaning": "Kim Allah’ın sınırlarını aşarsa",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فَأُولَئِكَ هُمُ الظَّالِمُونَ",
+      "literalMeaning": "İşte zalimler onlardır",
+      "alternativeMeanings": []
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-14-v22",
+  "arabic": "‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏‏‏‏ ‏‏‏ ‏‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-14T19:49:03.086Z"
+}
