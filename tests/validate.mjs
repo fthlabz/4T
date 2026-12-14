@@ -14,7 +14,7 @@ assert.match(html, /className="lexical-table"/);
 assert.match(html, /textContent=meanings\.join\(" \/ "\)/);
 assert.doesNotMatch(html, /getAnalysisAccessToken|4t-analysis-token|contextualChoice|transliteration/);
 
-const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)];
+const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
 assert.ok(scripts.length > 0, "index.html must contain its application script");
 for (const [index, match] of scripts.entries()) {
   new vm.Script(match[1], { filename: `index-inline-${index}.js` });
