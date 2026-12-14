@@ -61,11 +61,12 @@
     .research-item h3{font-size:15px;letter-spacing:.01em;color:var(--gold);font-weight:650;margin:0 0 11px;padding-left:10px;border-left:2px solid var(--gold)}
     .research-item p{font-size:15px;line-height:1.95;color:#e0d9cd;margin:0;white-space:pre-wrap}
     .lexical-note{color:var(--muted)!important;font-size:13px!important;margin-bottom:10px!important}
-    .lexical-row{padding:12px 0;border-top:1px solid rgba(198,169,107,.10)}
-    .lexical-arabic{font-size:23px;line-height:1.8;color:#f0e6d4;text-align:right}
-    .lexical-translit{font-size:13px!important;color:var(--muted)!important;margin:2px 0 5px!important}
-    .lexical-alternatives{color:#d6bd8b!important}
-    .lexical-choice{color:var(--muted)!important;font-size:14px!important}
+    .lexical-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:8px}
+    .lexical-table th,.lexical-table td{padding:11px 9px;border-bottom:1px solid rgba(198,169,107,.14);vertical-align:middle;text-align:left;overflow-wrap:anywhere}
+    .lexical-table th{font-size:12px;color:#c8a35f;font-weight:600}
+    .lexical-table td{font-size:15px!important;line-height:1.7!important;color:#e0d9cd}
+    .lexical-table .lexical-arabic{width:38%;font-size:22px!important;line-height:1.8!important;color:#f0e6d4;text-align:right;direction:rtl}
+    .lexical-table .lexical-meaning{width:62%}
     .research-sources{font-size:12px;line-height:1.85;color:var(--muted);margin-top:18px;white-space:pre-wrap}
     .research-status{font-size:12px;line-height:1.6;color:var(--muted);margin:10px 0 0}
     .research-share{display:block;margin:22px auto 8px;min-width:150px}
@@ -404,26 +405,28 @@
       if(Array.isArray(doc.wordAnalysis)&&doc.wordAnalysis.length){
         const lexical=document.createElement("section");lexical.className="research-item lexical-analysis";
         const lexicalTitle=document.createElement("h3");lexicalTitle.textContent="Lafzî karşılıklar";lexical.append(lexicalTitle);
-        const note=document.createElement("p");note.className="lexical-note";note.textContent="Birden fazla güçlü anlamı bulunan kelimelerde alternatifler ayrıca gösterilir.";lexical.append(note);
+        const table=document.createElement("table");table.className="lexical-table";
+        const head=document.createElement("thead");const headRow=document.createElement("tr");
+        const arabicHead=document.createElement("th");arabicHead.textContent="Arapça";arabicHead.scope="col";
+        const meaningHead=document.createElement("th");meaningHead.textContent="Türkçe anlamları";meaningHead.scope="col";
+        headRow.append(arabicHead,meaningHead);head.append(headRow);table.append(head);
+        const body=document.createElement("tbody");
         doc.wordAnalysis.forEach(entry=>{
           if(!entry||typeof entry!=="object"||!entry.arabic) return;
-          const row=document.createElement("div");row.className="lexical-row";
-          const word=document.createElement("div");word.className="lexical-arabic";word.dir="rtl";word.lang="ar";word.textContent=String(entry.arabic);row.append(word);
-          const translit=document.createElement("p");translit.className="lexical-translit";translit.textContent=String(entry.transliteration||"");row.append(translit);
-          const meaning=document.createElement("p");meaning.textContent="Lafzî karşılık: "+String(entry.literalMeaning||"");row.append(meaning);
-          if(Array.isArray(entry.alternativeMeanings)&&entry.alternativeMeanings.length){
-            const alternatives=document.createElement("p");alternatives.className="lexical-alternatives";alternatives.textContent="Diğer güçlü anlam: "+entry.alternativeMeanings.map(String).join(" · ");row.append(alternatives);
-          }
-          if(entry.contextualChoice){const choice=document.createElement("p");choice.className="lexical-choice";choice.textContent="Bağlamdaki tercih: "+String(entry.contextualChoice);row.append(choice);}
-          lexical.append(row);
+          const row=document.createElement("tr");
+          const word=document.createElement("td");word.className="lexical-arabic";word.dir="rtl";word.lang="ar";word.textContent=String(entry.arabic);
+          const meaning=document.createElement("td");meaning.className="lexical-meaning";
+          const meanings=[String(entry.literalMeaning||"").trim(),...(Array.isArray(entry.alternativeMeanings)?entry.alternativeMeanings.map(String):[])].filter(Boolean);
+          meaning.textContent=meanings.join(" / ");
+          row.append(word,meaning);body.append(row);
         });
-        panel.append(lexical);
+        table.append(body);lexical.append(table);panel.append(lexical);
       }else{
-        const missing=document.createElement("p");missing.className="research-status";missing.textContent="Bu kayıt v20 lafzî karşılık verisini içermiyor.";panel.append(missing);
+        const missing=document.createElement("p");missing.className="research-status";missing.textContent="Bu kayıtta lafzî karşılık verisi bulunmuyor.";panel.append(missing);
       }
       const share=document.createElement("button");share.type="button";share.className="detail-button research-share";share.textContent="Paylaş";
       share.addEventListener("click",async()=>{
-        const lexicalText=Array.isArray(doc.wordAnalysis)?doc.wordAnalysis.map(x=>[x.arabic,x.literalMeaning,(x.alternativeMeanings||[]).join(" / ")].filter(Boolean).join(" — ")).join("\\n"):"";
+        const lexicalText=Array.isArray(doc.wordAnalysis)?doc.wordAnalysis.map(x=>[x.arabic,[x.literalMeaning,...(x.alternativeMeanings||[])].filter(Boolean).join(" / ")].filter(Boolean).join(" — ")).join("\\n"):"";
         const shareText=["4T · AI AKADEMİK MEAL",doc.reference||"",doc.arabic||"",p.textContent,lexicalText].filter(Boolean).join("\\n\\n");
         try{if(navigator.share)await navigator.share({title:"4T · AI Akademik Çeviri",text:shareText});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);share.textContent="Kopyalandı";}else{const area=document.createElement("textarea");area.value=shareText;document.body.append(area);area.select();document.execCommand("copy");area.remove();share.textContent="Kopyalandı";}}
         catch(error){if(error.name!=="AbortError")share.textContent="Paylaşım başarısız";}
@@ -444,7 +447,7 @@
           doc=payload.document;
         }
         appendAcademicTranslation(doc,panel);
-        status.textContent=doc.analysisSchemaVersion==="2026-12-14-v20"?"v20 akademik meal ve lafzî karşılıklar arşivlendi. Sonraki açılışlarda kayıtlı çeviri gösterilecek.":"Kayıtlı akademik çeviri yüklendi.";
+        status.textContent=doc.analysisSchemaVersion==="2026-12-14-v21"?"v21 akademik meal ve iki sütunlu lafzî karşılıklar arşivlendi. Sonraki açılışlarda kayıtlı çeviri gösterilecek.":"Kayıtlı akademik çeviri yüklendi.";
         button.textContent="Çeviriyi Gizle";button.disabled=false;
       }catch(error){status.textContent=error.message;button.textContent="Yeniden Dene";button.disabled=false;}
     }
