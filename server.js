@@ -13,7 +13,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(5000, Math.max(2500, Number(process.env.AI_MAX_TOKENS || 3500)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-14-v22";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-14-v23";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -214,7 +214,7 @@ function replaceForbiddenTerm(value) {
 }
 function archivePath(reference) {
   const [surah, ayah] = reference.split(":").map(Number);
-  return `research/v22/${surah}-${ayah}.json`;
+  return `research/v23/${surah}-${ayah}.json`;
 }
 async function githubRequest(url, options = {}) {
   const token = process.env.GITHUB_TOKEN;
@@ -363,9 +363,9 @@ app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
     const elmaliliCurrent = await getElmaliliAyah(verse.sura_no, verse.aya_no).catch(() => "");
-    const prompt = `4T v22 için verilen tek ayetin akademik temelli, doğal ve doğru Türkçe çevirisini üret.
+    const prompt = `4T v23 için verilen tek ayetin akademik temelli, doğal, eksiksiz ve Arapça metne sadık Türkçe çevirisini üret.
 Görevin: Hafs rivayetine göre verilen Arapça ayeti, aşağıdaki dilbilimsel ve bağlamsal denetimlerden geçirerek Türkçeye çevir.
-Kullanıcıya iki veri üret: (1) yalnızca nihai Türkçe akademik meal, (2) ayetteki anlamlı Arapça kelime/ifade birimleri ve karşılarında kısa Türkçe lafzî anlamları. Lafzî bölüm iki sütunlu tablo olarak gösterilecektir. Okunuş aktarımı, transliterasyon, bağlam tercihi açıklaması, tefsir, kaynakça veya uzun analiz üretme.
+Yalnızca iki veri üret: (1) nihai Türkçe akademik meal, (2) ayetteki anlamlı Arapça kelime/ifade birimleri ve kısa lafzî karşılıkları. Lafzî bölüm iki sütunlu tabloda gösterilir. Meal içinde, anlamı gerçekten etkileyen güçlü alternatifleri ilgili ifadenin hemen yanında kısa parantezle belirt. Parantez kullanımı serbesttir; gerektiğinde zorunludur. Parantezsiz çıktı şartı yoktur. Okunuş aktarımı, transliterasyon, açıklama metni, tefsir, kaynakça veya uzun analiz üretme.
 
 METODOLOJİ — ÇEVİRİDEN ÖNCE ARKA PLANDA UYGULA:
 
@@ -381,7 +381,7 @@ METODOLOJİ — ÇEVİRİDEN ÖNCE ARKA PLANDA UYGULA:
 - Tarihî kullanım ile Kur'an dönemindeki kullanımın aynı olduğunu varsayma; anlam sürekliliği veya değişimi için kanıt yoksa çıkarım yapma.
 
 3. KUR'AN İÇİ ANLAM VE ÇAPRAZ BAĞLAM
-- Kelimenin ve ifadenin Kur'an'ın diğer yerlerindeki kullanımını incele; yalnızca aynı kökü taşıyan ayetleri değil, aynı konuyu ve düşünce akışını açıklayan ilgili ayetleri de dikkate al.
+- Kelimenin ve ifadenin Kur'an'ın diğer yerlerindeki kullanımını, modelin güvenilir dilsel bilgisini kullanarak karşılaştır; yalnızca aynı kökü taşıyan ayetleri değil, aynı konuyu ve düşünce akışını açıklayan ilgili ayetleri de dikkate al. Sana ayrıca verilen yakın ayetleri doğrudan kullan. Erişmediğin bir veri tabanını taradığını veya bütün Kur'an ayetlerini teknik olarak sorguladığını iddia etme. Hatırlanan ayet referansından emin değilsen numara verme.
 - Aynı kelimenin farklı bağlamlarda farklı anlam kazanabileceğini gözet. Bir ayetteki anlamı başka ayete otomatik olarak kopyalama.
 - Kelime anlamı, cümle anlamı ve pasajın ana konusu arasında tutarlılık kur.
 
@@ -444,7 +444,7 @@ KANIT VE KAYNAK DİSİPLİNİ:
 - Arapçada belirsiz bırakılan bir hususu Türkçede kesinleştirmek zorunda değilsen belirsizliği koru.
 - Allah lafzını "Allah" olarak yaz; "Tanrı" kelimesini kullanma.
 - Meal kısa, akıcı ve Arapça metne sadık olsun; uzun tefsir açıklaması ekleme.
-- Çok anlamlı veya geniş kapsamlı kelime/ifadelerin güçlü ve bağlamda mümkün alternatif karşılıklarını yalnızca alt tabloda bırakma; ana meal cümlesinde ilgili kelimenin hemen yanında kısa parantez içinde de göster.
+- Çok anlamlı veya geniş kapsamlı kelime/ifadelerin güçlü ve bağlamda mümkün alternatif karşılıklarını, yalnızca çeviri kararını aydınlatıyorsa ana meal cümlesinde ilgili kelimenin hemen yanında kısa parantez içinde göster.
 - Parantez içleri kısa ve net olsun; örnek: “üç kur’ (adet dönemi / temizlik dönemi)”, “ma’rûf (örfe uygun / makul olan biçim)”.
 - Alternatifleri yalnızca dilsel ve bağlamsal dayanağı varsa ekle; zayıf ihtimalleri sıralama.
 - Lafzî karşılıklarda her anlamlı kelime/ifade birimini Arapça biçimiyle ve karşısında kısa Türkçe anlamıyla göster. Yalnızca Arapça, Türkçe temel anlam ve gerçekten güçlü alternatif anlam alanlarını üret.
@@ -467,7 +467,7 @@ ${verse.aya_text}
 YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
 {
  "reference":"${reference}",
- "translation":"Yalnızca tamamlanmış Türkçe akademik meal; parantez içi açıklama yok",
+ "translation":"Tamamlanmış Türkçe akademik meal; gerekli güçlü alternatif anlamlar ilgili ifadenin yanında kısa parantez içinde gösterilebilir",
  "wordAnalysis":[
    {
      "arabic":"Ayet içindeki Arapça kelime veya kısa ifade",
@@ -487,10 +487,10 @@ YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
         body: JSON.stringify({
           model: AI_MODEL,
           messages: [
-            { role: "system", content: "Yanıtın yalnızca geçerli JSON olsun." },
+            { role: "system", content: "Sen 4T için çalışan kıdemli bir Kur’an Arapçası, dilbilim ve çeviri uzmanısın. Verilen Hafs ayetini dikkatle çözümle ve belirtilen JSON şemasında nihai meal ile lafzî karşılıkları üret. Öncelik sırası: Arapça metne sadakat, dilbilgisel doğruluk, bağlam, doğal Türkçe. Talimatlar arasında çelişki olursa bu öncelik sırasını ve açık JSON şemasını uygula. Yalnızca geçerli JSON döndür." },
             { role: "user", content: prompt }
           ],
-          reasoning_effort: "low",
+          reasoning_effort: "medium",
           max_completion_tokens: MAX_TOKENS,
           response_format: { type: "json_object" }
         })
