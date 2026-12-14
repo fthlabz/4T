@@ -434,7 +434,7 @@
       panel.append(share);
     }
     async function showAcademicTranslation(reference,button,panel,status){
-      button.disabled=true;button.textContent="Akademik çeviri hazırlanıyor…";panel.classList.add("open");status.textContent="Önce v22 çeviri arşivi kontrol ediliyor…";
+      button.disabled=true;button.textContent="Akademik çeviri hazırlanıyor…";panel.classList.add("open");status.textContent="Önce v23 çeviri arşivi kontrol ediliyor…";
       try{
         let doc;
         try{doc=await requestJSON("/api/ayah/"+encodeURIComponent(reference));}
@@ -447,7 +447,7 @@
           doc=payload.document;
         }
         appendAcademicTranslation(doc,panel);
-        status.textContent=doc.analysisSchemaVersion==="2026-12-14-v22"?"v22 akademik meal ve iki sütunlu lafzî karşılıklar arşivlendi. Sonraki açılışlarda kayıtlı çeviri gösterilecek.":"Kayıtlı akademik çeviri yüklendi.";
+        status.textContent=doc.analysisSchemaVersion==="2026-12-14-v23"?"v23 akademik meal ve iki sütunlu lafzî karşılıklar arşivlendi. Sonraki açılışlarda kayıtlı çeviri gösterilecek.":"Kayıtlı akademik çeviri yüklendi.";
         button.textContent="Çeviriyi Gizle";button.disabled=false;
       }catch(error){status.textContent=error.message;button.textContent="Yeniden Dene";button.disabled=false;}
     }
