@@ -389,75 +389,36 @@
     document.getElementById("fontDown").addEventListener("click",()=>changeReaderFont(-2));
     document.getElementById("fontUp").addEventListener("click",()=>changeReaderFont(2));
     document.getElementById("nextSurah").addEventListener("click",()=>{if(!currentSurahNumber)return;const next=surahs.find(item=>item.number===currentSurahNumber+1);if(next)openSurah(next);else{const label=document.querySelector("#nextSurah span:last-child");label.textContent="Son Sure";setTimeout(()=>label.textContent="Sonraki Sure",1400);}});
-    const sectionLabels={
-      kelime_kelime_anlam:"",
-      dil_bilimi:"",
-      siyak_sibak:"",
-      anlam_ailesi_kelime_yapisi:"",
-      kisa_ozet:""
-    };
     function makeResearchPanel(){const panel=document.createElement("div");panel.className="research-panel";const status=document.createElement("p");status.className="research-status";panel.append(status);return {panel,status};}
-    function cleanResearchText(value){
-      return String(value??"").split(/\r?\n/).map(line=>line.trim().replace(/^[-•*]\s*/,"").replace(/^\d+[.)]\s*/,"")).filter(line=>line&&!/(elmalılı|yerel arşiv|uygulamanın arşivinden|meal uygulamanın)/i.test(line));
-    }
-    function appendResearch(doc,panel,baseMeal=""){
+    function appendAcademicTranslation(doc,panel){
       const status=panel.querySelector(".research-status");panel.replaceChildren();if(status)panel.append(status);
-      const sections=doc.sections||{};
-      Object.keys(sectionLabels).forEach(key=>{
-        const value=sections[key];if(value==null||value==="")return;
-        const entries=Array.isArray(value)?value:[value];
-        entries.forEach(entry=>{
-          let heading="",content="";
-          if(entry&&typeof entry==="object"){
-            heading=String(entry.heading||entry.title||"").trim();
-            content=entry.content??entry.text??"";
-            if(!content){content=Object.entries(entry).filter(([k])=>!["heading","title"].includes(k)).map(([,v])=>typeof v==="string"?v:"").join("\n");}
-          }else{content=entry;}
-          const lines=cleanResearchText(content);
-          if(!heading&&!lines.length)return;
-          const item=document.createElement("section");item.className="research-item";
-          if(heading){const title=document.createElement("h3");title.textContent=heading;item.append(title);}
-          if(lines.length){const p=document.createElement("p");p.textContent=lines.join("\n");item.append(p);}
-          panel.append(item);
-        });
-      });
+      const item=document.createElement("section");item.className="research-item academic-translation";
+      const title=document.createElement("h3");title.textContent="AI Akademik Çeviri";item.append(title);
+      const p=document.createElement("p");p.textContent=String(doc.translation||"").trim();item.append(p);panel.append(item);
       const share=document.createElement("button");share.type="button";share.className="detail-button research-share";share.textContent="Paylaş";
       share.addEventListener("click",async()=>{
-        let shareArabic=doc.arabic||"";
-        try{
-          const sourceVerse=await requestJSON("/api/source/"+encodeURIComponent(doc.reference||reference));
-          shareArabic=sourceVerse.arabicEmlaey||shareArabic;
-        }catch{}
-        const lines=["4T · AYET ARAŞTIRMASI",doc.reference||"",shareArabic,baseMeal?"ELMALILI MEALİ\n"+baseMeal:""];
-        Object.keys(sectionLabels).forEach(key=>{
-          const entries=Array.isArray(doc.sections?.[key])?doc.sections[key]:[doc.sections?.[key]];
-          entries.forEach(entry=>{
-            if(entry&&typeof entry==="object"){if(entry.heading)lines.push(entry.heading);const content=entry.content??entry.text??"";lines.push(...cleanResearchText(content));}
-            else lines.push(...cleanResearchText(entry));
-          });
-        });
-        const shareText=lines.filter(Boolean).join("\n\n");
-        try{if(navigator.share)await navigator.share({title:"4T · "+(doc.reference||"Ayet araştırması"),text:shareText});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);share.textContent="Kopyalandı";}else{const area=document.createElement("textarea");area.value=shareText;document.body.append(area);area.select();document.execCommand("copy");area.remove();share.textContent="Kopyalandı";}}
+        const shareText=["4T · AI AKADEMİK ÇEVİRİ",doc.reference||"",doc.arabic||"",p.textContent].filter(Boolean).join("\\n\\n");
+        try{if(navigator.share)await navigator.share({title:"4T · AI Akademik Çeviri",text:shareText});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);share.textContent="Kopyalandı";}else{const area=document.createElement("textarea");area.value=shareText;document.body.append(area);area.select();document.execCommand("copy");area.remove();share.textContent="Kopyalandı";}}
         catch(error){if(error.name!=="AbortError")share.textContent="Paylaşım başarısız";}
       });
       panel.append(share);
     }
-    async function showResearch(reference,button,panel,status,baseMeal=""){
-      button.disabled=true;button.textContent="Dil bilimi hazırlanıyor…";panel.classList.add("open");status.textContent="Önce GitHub arşivi kontrol ediliyor…";
+    async function showAcademicTranslation(reference,button,panel,status){
+      button.disabled=true;button.textContent="Akademik çeviri hazırlanıyor…";panel.classList.add("open");status.textContent="Önce v17 çeviri arşivi kontrol ediliyor…";
       try{
         let doc;
         try{doc=await requestJSON("/api/ayah/"+encodeURIComponent(reference));}
         catch(error){if(!/arşivde yok/i.test(error.message))throw error;}
         if(!doc){
-          status.textContent="Bu ayetin yeni araştırması hazırlanıyor…";
+          status.textContent="Ayetin akademik çevirisi hazırlanıyor…";
           const response=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference})});
           const payload=await response.json();
-          if(!response.ok)throw new Error(payload.error||"Araştırma oluşturulamadı.");
+          if(!response.ok)throw new Error(payload.error||"Akademik çeviri oluşturulamadı.");
           doc=payload.document;
         }
-        appendResearch(doc,panel,baseMeal);
-        status.textContent="Araştırma GitHub arşivinden yüklendi. Sonraki açılışlarda yeniden AI çalışmayacak.";
-        button.textContent="Araştırmayı Gizle";button.disabled=false;
+        appendAcademicTranslation(doc,panel);
+        status.textContent="v17 akademik çeviri arşivlendi. Sonraki açılışlarda kayıtlı çeviri gösterilecek.";
+        button.textContent="Çeviriyi Gizle";button.disabled=false;
       }catch(error){status.textContent=error.message;button.textContent="Yeniden Dene";button.disabled=false;}
     }
     function createVerseCard(verse,meal,reference,mealError="",rangeNote=""){
@@ -468,14 +429,14 @@
       const mealText=document.createElement("p");mealText.className="meal-text";mealText.textContent=(meal|| (mealError?"Meal alınamadı: "+mealError:"Bu ayetin Elmalılı özgün meali şu anda yerel arşivden alınamadı.")).replace(/\\[\\d+\\]/g,"").trim();card.append(mealText);
       const actions=document.createElement("div");actions.className="verse-actions";
       const speakButton=document.createElement("button");speakButton.className="voice-button";speakButton.type="button";speakButton.textContent="▶ Ayeti Seslendir";speakButton.addEventListener("click",()=>speakVerse(verse.arabic,meal,speakButton));actions.append(speakButton);
-      const button=document.createElement("button");button.className="detail-button";button.type="button";button.textContent="Dil Bilimi";actions.append(button);card.append(actions);
+      const button=document.createElement("button");button.className="detail-button";button.type="button";button.textContent="AI Akademik Çeviri";actions.append(button);card.append(actions);
       const {panel,status}=makeResearchPanel();card.append(panel);
-      button.addEventListener("click",()=>{if(panel.classList.contains("open")&&button.textContent==="Araştırmayı Gizle"){panel.classList.remove("open");button.textContent="Dil Bilimi";return;}showResearch(reference,button,panel,status,meal||"");});
+      button.addEventListener("click",()=>{if(panel.classList.contains("open")&&button.textContent==="Çeviriyi Gizle"){panel.classList.remove("open");button.textContent="AI Akademik Çeviri";return;}showAcademicTranslation(reference,button,panel,status);});
       return card;
     }
     function renderAyah(data,archived,meal,mealError="",rangeNote=""){
       heading.textContent=data.reference;content.replaceChildren();const card=createVerseCard(data,meal,data.reference,mealError,rangeNote);content.append(card);
-      if(archived){const button=card.querySelector(".detail-button"),panel=card.querySelector(".research-panel"),status=card.querySelector(".research-status");appendResearch(archived,panel,meal||"");panel.classList.add("open");status.textContent="Araştırma GitHub JSON arşivinden yüklendi.";button.textContent="Araştırmayı Gizle";}
+      
       result.style.display="block";readerTitle.textContent=data.reference;showReader();
     }
     async function openAyah(ref){
