@@ -1,0 +1,82 @@
+{
+  "reference": "4:2",
+  "translation": "Yetimlere mallarını verin; kötüyü iyiyle değiştirmeyin ve onların mallarını kendi mallarınıza katarak yemeyin. Bu, gerçekten büyük bir günahtır.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَآتُوا",
+      "literalMeaning": "ve verin",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "الْيَتَامَىٰ",
+      "literalMeaning": "yetimler",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "أَمْوَالَهُمْ",
+      "literalMeaning": "onların mallarını",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَلَا تَتَبَدَّلُوا",
+      "literalMeaning": "ve değiştirmeyin",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "الْخَبِيثَ",
+      "literalMeaning": "kötüyü",
+      "alternativeMeanings": [
+        "değersiz olanı"
+      ]
+    },
+    {
+      "arabic": "بِالطَّيِّبِ",
+      "literalMeaning": "iyiyle",
+      "alternativeMeanings": [
+        "değerli olanla"
+      ]
+    },
+    {
+      "arabic": "وَلَا تَأْكُلُوا",
+      "literalMeaning": "ve yemeyin",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "أَمْوَالَهُمْ",
+      "literalMeaning": "onların mallarını",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "إِلَىٰ أَمْوَالِكُمْ",
+      "literalMeaning": "kendi mallarınıza katarak",
+      "alternativeMeanings": [
+        "kendi mallarınızla birlikte"
+      ]
+    },
+    {
+      "arabic": "إِنَّهُ",
+      "literalMeaning": "şüphesiz bu",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "كَانَ",
+      "literalMeaning": "olmuştur",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "حُوبًا",
+      "literalMeaning": "günah",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "كَبِيرًا",
+      "literalMeaning": "büyük",
+      "alternativeMeanings": []
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-14-v21",
+  "arabic": "‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-14T19:41:09.600Z"
+}
