@@ -1,0 +1,60 @@
+{
+  "reference": "7:90",
+  "translation": "Kavminden inkâr eden ileri gelenler, “Şuayb’a uyarsanız, o takdirde mutlaka hüsrana uğrarsınız” dediler.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَقَالَ",
+      "literalMeaning": "ve dedi(ler)",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "الْمَلَأُ",
+      "literalMeaning": "ileri gelenler",
+      "alternativeMeanings": [
+        "seçkinler"
+      ]
+    },
+    {
+      "arabic": "الَّذِينَ كَفَرُوا",
+      "literalMeaning": "inkâr edenler",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "مِنْ قَوْمِهِ",
+      "literalMeaning": "kavminden",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "لَئِنِ اتَّبَعْتُمْ",
+      "literalMeaning": "eğer uyarsanız",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "شُعَيْبًا",
+      "literalMeaning": "Şuayb’a",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "إِنَّكُمْ",
+      "literalMeaning": "şüphesiz siz",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "إِذًا",
+      "literalMeaning": "o takdirde",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "لَخَاسِرُونَ",
+      "literalMeaning": "mutlaka hüsrana uğrayanlarsınız",
+      "alternativeMeanings": [
+        "kesinlikle kaybedenlersiniz"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-14-v23",
+  "arabic": "‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏‏ ‏",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-14T20:12:33.190Z"
+}
