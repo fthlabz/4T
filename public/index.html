@@ -445,7 +445,7 @@
       return token;
     }
     async function showAcademicTranslation(reference,button,panel,status){
-      button.disabled=true;button.textContent="Akademik çeviri hazırlanıyor…";panel.classList.add("open");status.textContent="Önce v20 çeviri arşivi kontrol ediliyor…";
+      button.disabled=true;button.textContent="Akademik çeviri hazırlanıyor…";panel.classList.add("open");status.textContent="Önce v21 çeviri arşivi kontrol ediliyor…";
       try{
         let doc;
         try{doc=await requestJSON("/api/ayah/"+encodeURIComponent(reference));}
