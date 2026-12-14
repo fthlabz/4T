@@ -9,7 +9,6 @@ const OWNER = process.env.GITHUB_OWNER || "fthlabz";
 const REPO = process.env.GITHUB_REPO || "4T";
 const ARCHIVE_BRANCH = process.env.ARCHIVE_BRANCH || "research-archive";
 const ANALYZE_DAILY_LIMIT = Math.min(50, Math.max(1, Number(process.env.ANALYZE_DAILY_LIMIT || 25)));
-const ANALYZE_ACCESS_TOKEN = process.env.ANALYZE_ACCESS_TOKEN || "";
 const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
@@ -44,13 +43,6 @@ app.use("/api", (req, res, next) => {
   if (entry.count > 60) return res.status(429).json({ error: "Çok sık istek gönderildi. Bir dakika sonra tekrar dene." });
   next();
 });
-
-function requireAnalysisAccess(req, res, next) {
-  if (!ANALYZE_ACCESS_TOKEN) return res.status(503).json({ error: "Analiz erişim anahtarı sunucuda tanımlı değil; yeni analiz başlatılamıyor." });
-  const supplied = String(req.get("authorization") || "").replace(/^Bearer\s+/i, "");
-  if (supplied !== ANALYZE_ACCESS_TOKEN) return res.status(401).json({ error: "Yeni akademik çeviri için geçerli erişim anahtarı gerekli." });
-  next();
-}
 
 function analyzeRateLimit(req, res, next) {
   const ip = req.ip || "unknown";
@@ -300,7 +292,6 @@ app.get("/api/health", (_req, res) => {
     source: "Local KFGQPC Hafs Smart archive",
     archiveConfigured: Boolean(process.env.GITHUB_TOKEN),
     analysisConfigured: Boolean(AI_BASE_URL && AI_MODEL && !AI_MODEL_BLOCKED && process.env.AI_API_KEY),
-    analysisAccessConfigured: Boolean(ANALYZE_ACCESS_TOKEN),
     archiveBranch: ARCHIVE_BRANCH
   });
 });
@@ -349,7 +340,7 @@ app.get("/api/ayah/:reference", async (req, res) => {
     res.json(document);
   } catch (error) { res.status(error.status || 502).json({ error: error.message }); }
 });
-app.post("/api/analyze", requireAnalysisAccess, analyzeRateLimit, async (req, res) => {
+app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
   const reference = req.body?.reference;
   let activeLock = null;
   let releaseLock = null;
@@ -560,7 +551,7 @@ YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
 });
 
 
-app.post("/api/revisions/:reference", requireAnalysisAccess, async (req, res) => {
+app.post("/api/revisions/:reference", async (req, res) => {
   try {
     await getSourceVerse(req.params.reference);
     const note = typeof req.body?.note === "string" ? req.body.note.trim() : "";
