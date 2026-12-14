@@ -1,0 +1,128 @@
+{
+  "reference": "2:228",
+  "translation": "Boşanmış kadınlar kendi başlarına üç kur’ dönemi beklerler. Allah’ın rahimlerinde yarattığını gizlemeleri, Allah’a ve ahiret gününe inanıyorlarsa kendilerine helâl değildir. Kocaları, barışmayı istedikleri takdirde, bu süre içinde onları geri almaya daha çok hak sahibidir. Kadınların da, örfe uygun biçimde, yükümlülüklerine denk hakları vardır; erkeklerin ise onlar üzerinde bir dereceleri bulunur. Allah mutlak güç sahibidir, hüküm ve hikmet sahibidir.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَالْمُطَلَّقَاتُ",
+      "transliteration": "ve’l-mutallakāt",
+      "literalMeaning": "boşanmış kadınlar",
+      "alternativeMeanings": [],
+      "contextualChoice": "Boşanmış kadınlar; cümlenin öznesi."
+    },
+    {
+      "arabic": "يَتَرَبَّصْنَ",
+      "transliteration": "yeterabbasne",
+      "literalMeaning": "beklerler",
+      "alternativeMeanings": [],
+      "contextualChoice": "İddet süresince beklemeyi ifade eder."
+    },
+    {
+      "arabic": "بِأَنْفُسِهِنَّ",
+      "transliteration": "bi-enfusihinne",
+      "literalMeaning": "kendi başlarına",
+      "alternativeMeanings": [],
+      "contextualChoice": "Bekleme fiiline bağlıdır."
+    },
+    {
+      "arabic": "ثَلَاثَةَ قُرُوءٍ",
+      "transliteration": "selāsete qurū’",
+      "literalMeaning": "üç kur’",
+      "alternativeMeanings": [
+        "üç hayız dönemi",
+        "üç temizlik dönemi"
+      ],
+      "contextualChoice": "Kur’ kelimesi bu bağlamda hayız veya temizlik dönemini ifade edebilir; ayetin lafzı bunlardan birini kesinleştirmez."
+    },
+    {
+      "arabic": "وَلَا يَحِلُّ لَهُنَّ",
+      "transliteration": "ve-lā yeḥillu lehunne",
+      "literalMeaning": "onlara helâl değildir",
+      "alternativeMeanings": [],
+      "contextualChoice": "Yasak bildiren olumsuz yapıdır."
+    },
+    {
+      "arabic": "أَنْ يَكْتُمْنَ",
+      "transliteration": "en yektुमne",
+      "literalMeaning": "gizlemeleri",
+      "alternativeMeanings": [],
+      "contextualChoice": "“Allah’ın yarattığını” gizlemeye bağlanır."
+    },
+    {
+      "arabic": "مَا خَلَقَ اللَّهُ فِي أَرْحَامِهِنَّ",
+      "transliteration": "mā ḫalaqa’llāhu fī erḥāmihinne",
+      "literalMeaning": "Allah’ın rahimlerinde yarattığını",
+      "alternativeMeanings": [],
+      "contextualChoice": "Gizlenen şeyin ne olduğu ayrıca belirtilmez."
+    },
+    {
+      "arabic": "إِنْ كُنَّ يُؤْمِنَّ بِاللَّهِ وَالْيَوْمِ الْآخِرِ",
+      "transliteration": "in kunne yu’minne bi’llāhi ve’l-yevmi’l-āḫir",
+      "literalMeaning": "Allah’a ve ahiret gününe inanıyorlarsa",
+      "alternativeMeanings": [],
+      "contextualChoice": "Şart cümlesi."
+    },
+    {
+      "arabic": "وَبُعُولَتُهُنَّ",
+      "transliteration": "ve-bu‘ūletuhunne",
+      "literalMeaning": "kocaları",
+      "alternativeMeanings": [],
+      "contextualChoice": "Boşanmış kadınların kocaları."
+    },
+    {
+      "arabic": "أَحَقُّ بِرَدِّهِنَّ",
+      "transliteration": "aḥaqqu bi-raddihinne",
+      "literalMeaning": "onları geri almaya daha çok hak sahibidir",
+      "alternativeMeanings": [],
+      "contextualChoice": "“Geri alma” ifadesi, devamındaki barışma şartıyla birlikte kullanılmıştır."
+    },
+    {
+      "arabic": "فِي ذَٰلِكَ",
+      "transliteration": "fī żālike",
+      "literalMeaning": "bu süre içinde",
+      "alternativeMeanings": [],
+      "contextualChoice": "Önceki bekleme süresine gönderme yapar."
+    },
+    {
+      "arabic": "إِنْ أَرَادُوا إِصْلَاحًا",
+      "transliteration": "in erādū iṣlāḥan",
+      "literalMeaning": "barışmayı isterlerse",
+      "alternativeMeanings": [],
+      "contextualChoice": "Geri alma hakkının barışma isteme şartına bağlı olduğunu belirtir."
+    },
+    {
+      "arabic": "وَلَهُنَّ مِثْلُ الَّذِي عَلَيْهِنَّ",
+      "transliteration": "ve-lehunne miṯlu’l-leżī ‘aleyhinne",
+      "literalMeaning": "onların da üzerlerindeki yükümlülüklere denk hakları vardır",
+      "alternativeMeanings": [],
+      "contextualChoice": "Hak ve yükümlülükler arasında denklik bildirir."
+    },
+    {
+      "arabic": "بِالْمَعْرُوفِ",
+      "transliteration": "bi’l-ma‘rūf",
+      "literalMeaning": "örfe uygun biçimde",
+      "alternativeMeanings": [
+        "makul ve uygun biçimde"
+      ],
+      "contextualChoice": "Toplumsal olarak kabul gören, uygun olan biçimi anlatır."
+    },
+    {
+      "arabic": "وَلِلرِّجَالِ عَلَيْهِنَّ دَرَجَةٌ",
+      "transliteration": "ve-li’r-ricāli ‘aleyhinne derece",
+      "literalMeaning": "erkeklerin onlar üzerinde bir derecesi vardır",
+      "alternativeMeanings": [],
+      "contextualChoice": "Lafız, erkekler lehine bir derece bildirir; bunun kapsamını ayrıca açıklamaz."
+    },
+    {
+      "arabic": "وَاللَّهُ عَزِيزٌ حَكِيمٌ",
+      "transliteration": "ve’llāhu ‘azīzun ḥakīm",
+      "literalMeaning": "Allah mutlak güç sahibidir, hüküm ve hikmet sahibidir",
+      "alternativeMeanings": [],
+      "contextualChoice": "Allah’ın güçlü ve hikmetle hükmeden oluşunu bildirir."
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-14-v20",
+  "arabic": "‏‏‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏ ‏‏ ‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏ ‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-14T18:57:39.595Z"
+}
