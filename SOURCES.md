@@ -23,8 +23,8 @@ KFGQPC `aya_text` alanı Hafs Smart yazı tipiyle birlikte gösterilir. Font-öz
 - Kamu malı değerlendirmesi özgün metin içindir; sonraki sadeleştirmeler, editör ekleri ve yayınevi açıklamaları bu kapsama otomatik olarak girmez.
 
 ## Araştırma arşivi ve revizyonlar
-- AI araştırmaları ayet başına `archives/{sure}/{ayet}.json` dosyasında tutulur.
-- Araştırma arşivi `research-archive` dalına yazılır; uygulama kodunun `main` dalından ayrıdır.
+- AI araştırmaları ayet başına `research/v21/{sure}-{ayet}.json` dosyasında tutulur.
+- Araştırma arşivi `research-archive` dalında `research/v21/{sure}-{ayet}.json` yoluna yazılır; uygulama kodunun `main` dalından ayrıdır. Önceki v20 kayıtları korunur.
 - Mevcut analizler otomatik güncellenmez veya üzerine yazılmaz.
 - Kaynak künyeleri model tarafından üretilmiş araştırma metnidir; harici katalog/edisyon doğrulaması yapılmış olduğu anlamına gelmez. Belirsiz sayfa ve cilt bilgileri kesin bilgi olarak sunulmamalıdır.
 - Manuel düzeltme ve değerlendirmeler, asıl analiz kaydını değiştirmeden `revisions/{sure}/{ayet}/{zaman}.json` altında saklanır.
