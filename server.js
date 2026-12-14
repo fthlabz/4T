@@ -13,7 +13,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(6400, Math.max(3200, Number(process.env.AI_MAX_TOKENS || 6000)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-14-v19";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-14-v20";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -214,7 +214,7 @@ function replaceForbiddenTerm(value) {
 }
 function archivePath(reference) {
   const [surah, ayah] = reference.split(":").map(Number);
-  return `research/v19/${surah}-${ayah}.json`;
+  return `research/v20/${surah}-${ayah}.json`;
 }
 async function githubRequest(url, options = {}) {
   const token = process.env.GITHUB_TOKEN;
@@ -242,7 +242,7 @@ async function readArchive(reference) {
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const response = await fetch(url, { headers });
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`v18 çeviri arşivi okunamadı (GitHub ${response.status}).`);
+  if (!response.ok) throw new Error(`v20 çeviri arşivi okunamadı (GitHub ${response.status}).`);
   const file = await response.json();
   const document = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
   if (document.analysisSchemaVersion !== ANALYSIS_SCHEMA_VERSION || document.reference !== reference) return null;
@@ -254,13 +254,13 @@ async function saveArchive(reference, document) {
   const headers = { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GITHUB_TOKEN}` };
   const existing = await fetch(`${url}?ref=${encodeURIComponent(ARCHIVE_BRANCH)}`, { headers });
   if (existing.ok) {
-    const error = new Error("Bu ayetin v18 akademik çevirisi zaten mevcut; hiçbir kayıt üzerine yazılmadı.");
+    const error = new Error("Bu ayetin v20 akademik çevirisi zaten mevcut; hiçbir kayıt üzerine yazılmadı.");
     error.status = 409;
     throw error;
   }
-  if (existing.status !== 404) throw new Error("v18 arşivinde mevcut kayıt kontrol edilemedi.");
+  if (existing.status !== 404) throw new Error("v20 arşivinde mevcut kayıt kontrol edilemedi.");
   const body = {
-    message: `Write v18 academic Quran translation ${reference}`,
+    message: `Write v20 academic Quran translation ${reference}`,
     content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
     branch: ARCHIVE_BRANCH
   };
@@ -362,9 +362,9 @@ app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
     const elmaliliCurrent = await getElmaliliAyah(verse.sura_no, verse.aya_no).catch(() => "");
-    const prompt = `4T v19 için verilen tek ayetin akademik temelli, doğal ve doğru Türkçe çevirisini üret.
+    const prompt = `4T v20 için verilen tek ayetin akademik temelli, doğal ve doğru Türkçe çevirisini üret.
 Görevin: Hafs rivayetine göre verilen Arapça ayeti, aşağıdaki dilbilimsel ve bağlamsal denetimlerden geçirerek Türkçeye çevir.
-Kullanıcıya yalnızca nihai Türkçe çeviriyi göster. Arka plan değerlendirmelerini, analiz başlıklarını, kaynakçayı veya tefsiri çıktıya yazma.
+Kullanıcıya iki ayrı bölüm verisi üret: (1) yalnızca nihai Türkçe akademik meal, (2) ayetteki anlamlı kelime/ifade birimlerinin lafzî karşılıkları ve gerçekten güçlü alternatif anlamları. Açıklama, tefsir, kaynakça veya uzun analiz yazma.
 
 METODOLOJİ — ÇEVİRİDEN ÖNCE ARKA PLANDA UYGULA:
 
@@ -442,7 +442,11 @@ KANIT VE KAYNAK DİSİPLİNİ:
 - Türkçede anlamı eksiltmeyen, gereksiz açıklama eklemeyen, açık ve doğal bir çeviri kur.
 - Arapçada belirsiz bırakılan bir hususu Türkçede kesinleştirmek zorunda değilsen belirsizliği koru.
 - Allah lafzını "Allah" olarak yaz; "Tanrı" kelimesini kullanma.
-- Çıktıda yalnızca nihai çeviri yer alsın.
+- Meal kısa, akıcı ve Arapça metne sadık olsun. Parantez içi tefsir veya açıklama ekleme.
+- Lafzî karşılıklar bölümünde her anlamlı kelime/ifade birimini Arapça biçimiyle ve kısa Türkçe karşılığıyla göster.
+- Bir kelimenin bağlamda makul biçimde birden fazla anlamı varsa, alternatifleri ayrıca belirt. Yalnızca sözlükte teorik olarak bulunan değil, bu ayette dilsel veya bağlamsal dayanağı olan güçlü alternatifleri yaz.
+- Alternatif yoksa boş dizi kullan. Yapay biçimde her kelimeye ikinci anlam üretme. Birden fazla anlamın hangisinin bağlama daha uygun olduğunu kısa biçimde belirt; belirsizlik gerçekse bunu saklama.
+- Lafzî karşılıklar mealin yerine geçmez; mealdeki seçimi denetlemeye yarar.
 
 BAĞLAM (aynı surenin yakın ayetleri; yalnızca anlamı doğru kurmak için):
 ${JSON.stringify(contextVerses)}
@@ -456,10 +460,19 @@ Referans: ${reference}
 Arapça (KFGQPC Hafs):
 ${verse.aya_text}
 
-YALNIZCA geçerli JSON döndür:
+YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
 {
  "reference":"${reference}",
- "translation":"Yalnızca tamamlanmış Türkçe çeviri"
+ "translation":"Yalnızca tamamlanmış Türkçe akademik meal; parantez içi açıklama yok",
+ "wordAnalysis":[
+   {
+     "arabic":"Ayet içindeki Arapça kelime veya kısa ifade",
+     "transliteration":"Türkçe okunuşa yakın aktarım",
+     "literalMeaning":"Lafzî temel karşılık",
+     "alternativeMeanings":["Bu ayette dilsel/bağlamsal dayanağı bulunan güçlü ikinci anlam"],
+     "contextualChoice":"Bağlamda tercih edilen karşılık veya kısa belirsizlik notu"
+   }
+ ]
 }`;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 90000);
