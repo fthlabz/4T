@@ -29,6 +29,13 @@ KFGQPC `aya_text` alanı Hafs Smart yazı tipiyle birlikte gösterilir. Font-öz
 - Kaynak künyeleri model tarafından üretilmiş araştırma metnidir; harici katalog/edisyon doğrulaması yapılmış olduğu anlamına gelmez. Belirsiz sayfa ve cilt bilgileri kesin bilgi olarak sunulmamalıdır.
 - Manuel düzeltme ve değerlendirmeler, asıl analiz kaydını değiştirmeden `revisions/{sure}/{ayet}/{zaman}.json` altında saklanır.
 
+
+## Aday dilbilim kaynağı — henüz uygulamaya bağlanmadı
+- Quranic Arabic Corpus (QAC), kelime düzeyinde morfoloji, sözdizimi ve anlamsal ontoloji sunan bir araştırma kaynağıdır: https://corpus.quran.com/documentation/
+- QAC indirme sayfası veriyi GNU lisansı altında sunar; SSS sayfası araştırma verisinin ticari olmayan kullanım için olduğunu ve açıklamaların gözden geçirilmeye devam ettiğini belirtir: https://corpus.quran.com/download/default.jsp · https://corpus.quran.com/faq.jsp
+- Bu nedenle QAC verisi henüz 4T deposuna kopyalanmamış veya üretim promptuna kaynakmış gibi eklenmemiştir. Önce kullanım biçimi ve lisans uyumu netleştirilmeli; ardından kaynak sürümü, ayet/kelime kimliği, morfoloji/sözdizimi kanıtı ve atıf birlikte arşivlenmelidir.
+- Bu kaynağın varlığı, tek başına sözlük anlamlarını veya klasik tefsir ihtilaflarını doğrulamaz. Sözlük ve tefsir katmanları ayrı, lisansı kontrol edilmiş kaynaklar gerektirir.
+
 ## Veri bütünlüğü ilkeleri
 - Sure ve ayet numarası KFGQPC kaynağından alınır.
 - Yapay zekâdan Arapça ayet yazması, düzeltmesi veya yeniden harekelemesi istenmez.
