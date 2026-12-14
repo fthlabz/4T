@@ -12,6 +12,12 @@
 - Kaynak künyeleri model tarafından doğrulanmış kabul edilmez. Emin olunmayan sayfa/cilt/madde bilgisi üretilmemesi istenir.
 - Manuel düzeltmeler, asıl analiz JSON'unu değiştirmeden `revisions/` altında ayrı JSON dosyaları olarak saklanır.
 
+## Akademik kaynak kapsamı — mevcut sınır
+- Mevcut üretim isteğine hedef ayet, aynı surenin yakın beşer ayeti ve Elmalılı karşılaştırma metni verilir.
+- Uygulama şu anda sözlükleri, Câhiliye şiir arşivlerini, sarf-nahiv kaynaklarını, klasik tefsirleri veya akademik corpusları otomatik olarak sorgulamaz.
+- Bu nedenle mevcut çıktı, dış kaynaklardan doğrulanmış kapsamlı akademik araştırma olarak tanımlanamaz. Prompt da sağlanmayan kaynakların tarandığını iddia etmeyi yasaklar.
+- Kaynak temelli akademik üretim için sonraki aşamada lisans ve erişim koşulları kontrol edilmiş kaynakların gerçek retrieval katmanı, ayet/kelime bazlı kanıt eşlemesi ve kaynak izleri eklenmelidir.
+
 ## API
 - `GET /api/health` — servis ve yapılandırma durumu.
 - `GET /api/source/2:255` — KFGQPC yerel Arapça metni.
