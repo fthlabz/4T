@@ -443,7 +443,10 @@ KANIT VE KAYNAK DİSİPLİNİ:
 - Türkçede anlamı eksiltmeyen, gereksiz açıklama eklemeyen, açık ve doğal bir çeviri kur.
 - Arapçada belirsiz bırakılan bir hususu Türkçede kesinleştirmek zorunda değilsen belirsizliği koru.
 - Allah lafzını "Allah" olarak yaz; "Tanrı" kelimesini kullanma.
-- Meal kısa, akıcı ve Arapça metne sadık olsun. Parantez içi tefsir veya açıklama ekleme.
+- Meal kısa, akıcı ve Arapça metne sadık olsun; uzun tefsir açıklaması ekleme.
+- Çok anlamlı veya geniş kapsamlı kelime/ifadelerin güçlü ve bağlamda mümkün alternatif karşılıklarını yalnızca alt tabloda bırakma; ana meal cümlesinde ilgili kelimenin hemen yanında kısa parantez içinde de göster.
+- Parantez içleri kısa ve net olsun; örnek: “üç kur’ (adet dönemi / temizlik dönemi)”, “ma’rûf (örfe uygun / makul olan biçim)”.
+- Alternatifleri yalnızca dilsel ve bağlamsal dayanağı varsa ekle; zayıf ihtimalleri sıralama.
 - Lafzî karşılıklarda her anlamlı kelime/ifade birimini Arapça biçimiyle ve karşısında kısa Türkçe anlamıyla göster. Yalnızca Arapça, Türkçe temel anlam ve gerçekten güçlü alternatif anlam alanlarını üret.
 - Bir kelimenin bu ayette gerçekten güçlü birden fazla Türkçe karşılığı varsa, alternatifleri aynı Türkçe anlam hücresinde kısa biçimde göster. Yapay alternatif üretme.
 - Alternatif yoksa boş dizi kullan. Yapay biçimde her kelimeye ikinci anlam üretme. Ayrı bir bağlam tercihi veya açıklaması yazma.
