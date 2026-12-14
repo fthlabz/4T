@@ -1,0 +1,95 @@
+{
+  "reference": "7:89",
+  "translation": "Dedi ki: “İstemediğimiz hâlde mi (bizi dininize döndüreceksiniz)? Allah bizi ondan kurtardıktan sonra sizin dininize dönersek Allah’a karşı kesinlikle yalan uydurmuş oluruz. Rabbimiz Allah dilemedikçe ona dönmemiz söz konusu olamaz. Rabbimizin bilgisi her şeyi kuşatmıştır. Allah’a dayandık. Rabbimiz! Bizimle kavmimiz arasında hak üzere hükmet; hüküm verenlerin en hayırlısı sensin.”",
+  "wordAnalysis": [
+    {
+      "arabic": "قَالَ",
+      "literalMeaning": "Dedi",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "أَوَلَوْ كُنَّا كَارِهِينَ",
+      "literalMeaning": "İstemiyor olsak bile mi?",
+      "alternativeMeanings": [
+        "İstemediğimiz hâlde mi?"
+      ]
+    },
+    {
+      "arabic": "قَدِ افْتَرَيْنَا",
+      "literalMeaning": "Kesinlikle uydurmuş oluruz",
+      "alternativeMeanings": [
+        "Kesinlikle iftira etmiş oluruz"
+      ]
+    },
+    {
+      "arabic": "عَلَى اللَّهِ كَذِبًا",
+      "literalMeaning": "Allah’a karşı bir yalan",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "إِنْ عُدْنَا فِي مِلَّتِكُمْ",
+      "literalMeaning": "Sizin dininize dönersek",
+      "alternativeMeanings": [
+        "Sizin inanç düzeninize dönersek"
+      ]
+    },
+    {
+      "arabic": "بَعْدَ إِذْ نَجَّانَا اللَّهُ مِنْهَا",
+      "literalMeaning": "Allah bizi ondan kurtardıktan sonra",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَمَا يَكُونُ لَنَا",
+      "literalMeaning": "Bizim için söz konusu olmaz",
+      "alternativeMeanings": [
+        "Bize düşmez"
+      ]
+    },
+    {
+      "arabic": "أَنْ نَعُودَ فِيهَا",
+      "literalMeaning": "Ona dönmek",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "إِلَّا أَنْ يَشَاءَ اللَّهُ رَبُّنَا",
+      "literalMeaning": "Rabbimiz Allah dilemedikçe",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَسِعَ رَبُّنَا كُلَّ شَيْءٍ عِلْمًا",
+      "literalMeaning": "Rabbimizin bilgisi her şeyi kuşatmıştır",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "عَلَى اللَّهِ تَوَكَّلْنَا",
+      "literalMeaning": "Allah’a dayandık",
+      "alternativeMeanings": [
+        "Allah’a güvendik"
+      ]
+    },
+    {
+      "arabic": "رَبَّنَا",
+      "literalMeaning": "Rabbimiz",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ",
+      "literalMeaning": "Bizimle kavmimiz arasında hak üzere hükmet",
+      "alternativeMeanings": [
+        "Bizimle kavmimiz arasında hak ile hüküm ver"
+      ]
+    },
+    {
+      "arabic": "وَأَنْتَ خَيْرُ الْفَاتِحِينَ",
+      "literalMeaning": "Hüküm verenlerin en hayırlısı sensin",
+      "alternativeMeanings": [
+        "Karar verenlerin en hayırlısı sensin"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-14-v23",
+  "arabic": "‏‏ ‏‏‏‏‏‏‏ ‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏ ‏ ‏‏‏‏‏ ‏‏‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏ ‏‏ ‏‏‏‏‏ ‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-14T20:10:45.972Z"
+}
