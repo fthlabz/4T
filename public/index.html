@@ -433,17 +433,6 @@
       });
       panel.append(share);
     }
-    async function getAnalysisAccessToken(){
-      let token="";
-      try{token=sessionStorage.getItem("4t-analysis-token")||"";}catch{}
-      if(!token){
-        token=window.prompt("Yeni akademik çeviri üretmek için erişim anahtarını girin.")||"";
-        token=token.trim();
-        if(!token)throw new Error("Yeni analiz için erişim anahtarı girilmedi.");
-        try{sessionStorage.setItem("4t-analysis-token",token);}catch{}
-      }
-      return token;
-    }
     async function showAcademicTranslation(reference,button,panel,status){
       button.disabled=true;button.textContent="Akademik çeviri hazırlanıyor…";panel.classList.add("open");status.textContent="Önce v21 çeviri arşivi kontrol ediliyor…";
       try{
@@ -452,10 +441,8 @@
         catch(error){if(!/arşivde yok/i.test(error.message))throw error;}
         if(!doc){
           status.textContent="Ayetin akademik çevirisi hazırlanıyor…";
-          const accessToken=await getAnalysisAccessToken();
-          const response=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+accessToken},body:JSON.stringify({reference})});
+          const response=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference})});
           const payload=await response.json();
-          if(response.status===401){try{sessionStorage.removeItem("4t-analysis-token");}catch{}}
           if(!response.ok)throw new Error(payload.error||"Akademik çeviri oluşturulamadı.");
           doc=payload.document;
         }
