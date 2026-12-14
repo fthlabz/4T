@@ -14,7 +14,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(6400, Math.max(3200, Number(process.env.AI_MAX_TOKENS || 6000)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-14-v17";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-14-v18";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -215,7 +215,7 @@ function replaceForbiddenTerm(value) {
 }
 function archivePath(reference) {
   const [surah, ayah] = reference.split(":").map(Number);
-  return `research/v17/${surah}-${ayah}.json`;
+  return `research/v18/${surah}-${ayah}.json`;
 }
 async function githubRequest(url, options = {}) {
   const token = process.env.GITHUB_TOKEN;
@@ -243,7 +243,7 @@ async function readArchive(reference) {
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const response = await fetch(url, { headers });
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`v17 çeviri arşivi okunamadı (GitHub ${response.status}).`);
+  if (!response.ok) throw new Error(`v18 çeviri arşivi okunamadı (GitHub ${response.status}).`);
   const file = await response.json();
   const document = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
   if (document.analysisSchemaVersion !== ANALYSIS_SCHEMA_VERSION || document.reference !== reference) return null;
@@ -255,13 +255,13 @@ async function saveArchive(reference, document) {
   const headers = { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GITHUB_TOKEN}` };
   const existing = await fetch(`${url}?ref=${encodeURIComponent(ARCHIVE_BRANCH)}`, { headers });
   if (existing.ok) {
-    const error = new Error("Bu ayetin v17 akademik çevirisi zaten mevcut; hiçbir kayıt üzerine yazılmadı.");
+    const error = new Error("Bu ayetin v18 akademik çevirisi zaten mevcut; hiçbir kayıt üzerine yazılmadı.");
     error.status = 409;
     throw error;
   }
-  if (existing.status !== 404) throw new Error("v17 arşivinde mevcut kayıt kontrol edilemedi.");
+  if (existing.status !== 404) throw new Error("v18 arşivinde mevcut kayıt kontrol edilemedi.");
   const body = {
-    message: `Write v17 academic Quran translation ${reference}`,
+    message: `Write v18 academic Quran translation ${reference}`,
     content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
     branch: ARCHIVE_BRANCH
   };
@@ -363,28 +363,73 @@ app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
     const elmaliliCurrent = await getElmaliliAyah(verse.sura_no, verse.aya_no).catch(() => "");
-    const prompt = `4T v17 için verilen tek ayetin akademik temelli, doğal ve doğru Türkçe çevirisini üret.
-ÇIKTI yalnızca çeviri olsun. Analiz, başlık, madde, kaynakça, açıklama veya tefsir yazma.
+    const prompt = `4T v18 için verilen tek ayetin akademik temelli, doğal ve doğru Türkçe çevirisini üret.
+Görevin: Hafs rivayetine göre verilen Arapça ayeti, aşağıdaki dilbilimsel ve bağlamsal denetimlerden geçirerek Türkçeye çevir.
+Kullanıcıya yalnızca nihai Türkçe çeviriyi göster. Arka plan değerlendirmelerini, analiz başlıklarını, kaynakçayı veya tefsiri çıktıya yazma.
 
-ÇEVİRİDEN ÖNCE ARKA PLANDA DEĞERLENDİR:
-- Ayetin Arapça lafzı, kelime biçimleri, kökleri ve kalıpları.
-- İslam öncesi/Câhiliye Arapçasında güvenilir biçimde bilinen söz varlığı ve anlam alanları.
-- Kur'an'ın kendi içindeki kullanım ve bağlam; aynı konuya ışık tutan ayetler.
-- Siyak-sibak: önceki ve sonraki ayetlerin konuşma akışı.
-- Sarf ve nahiv: fiil yapısı, zaman/kip, özne-nesne, zamirler, zamir geçişleri, tekil-çoğul, belirlilik, vurgu ve cümle dizilişi.
-- Belâgat: ifade kuvveti, takdim-tehir, tekrar, teşbih, mecaz, kinaye ve vurgu; yalnızca metinde gerçekten varsa.
+METODOLOJİ — ÇEVİRİDEN ÖNCE ARKA PLANDA UYGULA:
+
+1. LEXİKOLOJİ VE KELİME BİÇİMİ
+- Her anlam taşıyan kelimenin kökünü, türemiş biçimini, veznini/kalıbını ve cümledeki görevini değerlendir.
+- Kökün sözlükteki genel anlamını, türemiş kelimenin kullanımını ve bu ayetteki bağlamsal anlamı birbirinden ayır. Kök anlamını doğrudan ayete yükleme.
+- Bir kelimenin anlam alanını belirle; bağlamın desteklemediği sözlük anlamlarını çeviriye taşıma.
+- İsim, fiil, masdar, ism-i fail/meful ve diğer türemiş biçimlerin anlam farklarını gözet.
+
+2. TARİHÎ DİL VE CÂHİLİYE ARAPÇASI
+- İslam öncesi Arapçadaki kullanımı ancak güvenilir biçimde belgelenmiş şiir, sözlük veya dil malzemesiyle destekleniyorsa dikkate al.
+- Sonraki dönem sözlük açıklamasını otomatik olarak Câhiliye dönemine ait kanıt gibi sunma.
+- Tarihî kullanım ile Kur'an dönemindeki kullanımın aynı olduğunu varsayma; anlam sürekliliği veya değişimi için kanıt yoksa çıkarım yapma.
+
+3. KUR'AN İÇİ ANLAM VE ÇAPRAZ BAĞLAM
+- Kelimenin ve ifadenin Kur'an'ın diğer yerlerindeki kullanımını incele; yalnızca aynı kökü taşıyan ayetleri değil, aynı konuyu ve düşünce akışını açıklayan ilgili ayetleri de dikkate al.
+- Aynı kelimenin farklı bağlamlarda farklı anlam kazanabileceğini gözet. Bir ayetteki anlamı başka ayete otomatik olarak kopyalama.
+- Kelime anlamı, cümle anlamı ve pasajın ana konusu arasında tutarlılık kur.
+
+4. SARF VE NAHİV
+- Fiilin zamanını, kipini, çatı/etken-edilgen yapısını, şahsını ve sayısını değerlendir.
+- Özne, nesne, meful, mübteda-haber, sıfat-mevsuf, izafet ve cümle bağlantılarını doğru belirle.
+- Zamirlerin muhtemel merciini, tekil-çoğul ve eril-dişil uyumunu denetle.
+- Harf-i cerleri, bağlaçları, olumsuzluk ve şart edatlarını, vurgu parçacıklarını ve bunların anlam üzerindeki etkisini çeviride koru.
+- Takdim-tehir, hazif (metinde bulunmayan unsur), takdir ve cümle içi vurgu ihtimallerini değerlendir; metinde bulunmayan ifadeyi kesin bilgi gibi ekleme.
+
+5. BELÂGAT VE İFADE ÜSLUBU
+- Yalnızca metinsel dayanağı varsa teşbih, istiare, mecaz, kinaye, yemin, tekrar, karşıtlık, takdim-tehir ve vurgu unsurlarını dikkate al.
+- Belâgat yorumunu dilsel kanıt olmadan kurma. Mecaz ihtimalini, açık/lafzî anlamı ortadan kaldırmak için kullanma.
+- Tekrarın, kelime seçiminin ve cümle dizilişinin anlam katkısını koru.
+
+6. SÖYLEM, SİYAK-SİBAK VE MUHATAP
+- Ayetin öncesi ve sonrasındaki konuşma akışını birlikte değerlendir.
+- Konuşanın kim olduğunu, hitabın kime yöneldiğini, zamir ve muhatap değişimlerini takip et.
+- Uyarı-tehdit, müjde, soru, itiraz, delillendirme, emir, yasak, dua ve anlatı gibi söylem işlevlerini ayırt et.
+- Aynı pasajda farklı muhataplara yönelen ifadeleri birbirine karıştırma. Ayetin kime ne söylediğini bağlamdan koparma.
+- Nüzul sebebi veya tarihî olay ancak verilen malzemede açıkça ve güvenilir biçimde mevcutsa dikkate alınabilir; rivayet veya olay uydurma.
+
+7. KIRAAT VE HAFS METNİ
+- Esas metin, uygulamanın sağladığı KFGQPC Hafs Smart ayetidir. Ana çeviri yalnızca bu lafza dayanmalıdır.
+- Başka kıraatleri kendiliğinden varsayma ve farklı kıraatlerin anlamını Hafs çevirisine karıştırma.
+- Güvenilir veri sağlanmışsa başka kıraatin anlamı etkileyip etkilemediğini arka planda kontrol et; yalnızca çeviri kararını gerçekten etkileyen ve doğrulanmış bir fark varsa dikkate al. Kaynak/veri yoksa kıraat hakkında iddia üretme.
+
+8. ÇEVİRİ KALİTE DENETİMİ
+- Son çeviriyi Arapça lafızla kelime, cümle ve pasaj düzeyinde karşılaştır.
+- Anlam taşıyan hiçbir unsuru düşürme; Arapçada bulunmayan özne, nesne, sebep, hüküm, duygu, açıklama veya dinî yorum ekleme.
+- Zamirleri, olumsuzluğu, şartı, emir/yasağı, zaman ve kip ilişkisini, tekil-çoğul ayrımını ve bağlaçları yeniden denetle.
+- Türkçe doğal, açık ve akıcı olsun; Arapça söz dizimini Türkçeye mekanik biçimde taşıma.
+- Ana anlamı en güçlü dilsel ve bağlamsal delile göre seç. Yalnızca gerçekten güçlü ve çeviri tercihini aydınlatan alternatif anlamı kısa parantez içinde belirt; ihtimaller listesi oluşturma.
+
+KANIT VE KAYNAK DİSİPLİNİ:
+- Sana sağlanan Arapça ayet, yakın ayetler ve Elmalılı karşılaştırma metni dışında bir sözlük, şiir, gramer kaynağı, kıraat verisi veya akademik corpus sağlanmış olduğu varsayımında bulunma.
+- Haricî kaynaklara gerçekten erişimin yoksa "sözlükte geçer", "Câhiliye şiirinde kullanılır", "Sîbeveyhi'ye göre" veya benzeri kaynak iddiaları üretme.
+- Kaynak adı, alıntı, sayfa, şiir beyti, kıraat bilgisi veya akademik görüş uydurma.
+- Bir dilsel ayrıntı mevcut verilerle doğrulanamıyorsa onu çeviri kararının temeli yapma; daha güvenli ve doğrudan anlamı tercih et.
+- Elmalılı meali yalnızca karşılaştırma içindir; otorite veya bağımsız dil kanıtı değildir. Onu kopyalama ve farklılığını tek başına hata sayma.
+- Tefsir, mezhep yorumu, hadis/rivayet, nüzul hikâyesi veya tarihî olay ekleme.
 
 ÇEVİRİ İLKELERİ:
-- Öncelik Arapça ayetin kendisidir. Elmalılı metni yalnızca karşılaştırma için verilmiştir; onu kopyalama ve onunla sınırlı kalma.
-- Bir kelimenin anlamını seçerken önce ayetin cümlesini ve Kur'an'daki kullanımını esas al. Câhiliye söz varlığı yardımcı delildir; Kur'an içi kullanımla çelişirse tek başına belirleyici olamaz.
-- Türkçede akıcı, anlaşılır, anlamı eksiltmeyen ve gereksiz kelime eklemeyen bir çeviri kur.
-- Bir kelimenin bağlamda gerçekten güçlü birden fazla karşılığı varsa ana karşılığı seç; yalnızca anlamı aydınlatacak önemli alternatifleri kısa parantez içinde belirt. Her ihtimali sıralama.
-- Arapça dil yapısının Türkçede birebir karşılığı yoksa anlamı koruyan doğal Türkçe kullan; vurgu ve özne değişimini mümkün olduğunca çeviride hissettir.
-- Ayette olmayan özne, nesne, sebep, hüküm, duygu veya açıklama ekleme.
-- Tefsir, mezhep yorumu, rivayet, nüzul hikâyesi veya tarihî olay uydurma.
-- Kaynakta doğrulanamayan etimoloji ve dil bilgisi iddiasını kullanma. Emin olunmayan bir çıkarımı çeviriye sokma.
+- Öncelik Arapça ayetin kendisidir.
+- Türkçede anlamı eksiltmeyen, gereksiz açıklama eklemeyen, açık ve doğal bir çeviri kur.
+- Arapçada belirsiz bırakılan bir hususu Türkçede kesinleştirmek zorunda değilsen belirsizliği koru.
 - Allah lafzını "Allah" olarak yaz; "Tanrı" kelimesini kullanma.
-- Sadece çeviriyi döndür; giriş veya sonuç cümlesi ekleme.
+- Çıktıda yalnızca nihai çeviri yer alsın.
 
 BAĞLAM (aynı surenin yakın ayetleri; yalnızca anlamı doğru kurmak için):
 ${JSON.stringify(contextVerses)}
@@ -395,7 +440,8 @@ ${elmaliliCurrent}
 AYET:
 Sure: ${verse.sura_name_tr || verse.sura_name || "Sure adı kaynakta belirtilmemiş"}
 Referans: ${reference}
-Arapça: ${verse.aya_text}
+Arapça (KFGQPC Hafs):
+${verse.aya_text}
 
 YALNIZCA geçerli JSON döndür:
 {
