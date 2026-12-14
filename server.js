@@ -8,12 +8,12 @@ const PORT = Number(process.env.PORT || 3000);
 const OWNER = process.env.GITHUB_OWNER || "fthlabz";
 const REPO = process.env.GITHUB_REPO || "4T";
 const ARCHIVE_BRANCH = process.env.ARCHIVE_BRANCH || "research-archive";
-const ANALYZE_DAILY_LIMIT = 50;
+const ANALYZE_DAILY_LIMIT = Math.min(50, Math.max(1, Number(process.env.ANALYZE_DAILY_LIMIT || 25)));
 const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
-const MAX_TOKENS = Math.min(6400, Math.max(3200, Number(process.env.AI_MAX_TOKENS || 6000)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-14-v20";
+const MAX_TOKENS = Math.min(5000, Math.max(2500, Number(process.env.AI_MAX_TOKENS || 3500)));
+const ANALYSIS_SCHEMA_VERSION = "2026-12-14-v21";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -214,7 +214,7 @@ function replaceForbiddenTerm(value) {
 }
 function archivePath(reference) {
   const [surah, ayah] = reference.split(":").map(Number);
-  return `research/v20/${surah}-${ayah}.json`;
+  return `research/v21/${surah}-${ayah}.json`;
 }
 async function githubRequest(url, options = {}) {
   const token = process.env.GITHUB_TOKEN;
@@ -247,6 +247,7 @@ async function readArchive(reference) {
   const document = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
   if (document.analysisSchemaVersion !== ANALYSIS_SCHEMA_VERSION || document.reference !== reference) return null;
   if (typeof document.translation !== "string" || !document.translation.trim()) return null;
+  if (!Array.isArray(document.wordAnalysis) || document.wordAnalysis.length === 0 || document.wordAnalysis.some(item => !item || typeof item.arabic !== "string" || !item.arabic.trim() || typeof item.literalMeaning !== "string" || !item.literalMeaning.trim() || !Array.isArray(item.alternativeMeanings))) return null;
   return document;
 }
 async function saveArchive(reference, document) {
@@ -364,7 +365,7 @@ app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
     const elmaliliCurrent = await getElmaliliAyah(verse.sura_no, verse.aya_no).catch(() => "");
     const prompt = `4T v20 için verilen tek ayetin akademik temelli, doğal ve doğru Türkçe çevirisini üret.
 Görevin: Hafs rivayetine göre verilen Arapça ayeti, aşağıdaki dilbilimsel ve bağlamsal denetimlerden geçirerek Türkçeye çevir.
-Kullanıcıya iki ayrı bölüm verisi üret: (1) yalnızca nihai Türkçe akademik meal, (2) ayetteki anlamlı kelime/ifade birimlerinin lafzî karşılıkları ve gerçekten güçlü alternatif anlamları. Açıklama, tefsir, kaynakça veya uzun analiz yazma.
+Kullanıcıya iki veri üret: (1) yalnızca nihai Türkçe akademik meal, (2) ayetteki anlamlı Arapça kelime/ifade birimleri ve karşılarında kısa Türkçe lafzî anlamları. Lafzî bölüm iki sütunlu tablo olarak gösterilecektir. Okunuş aktarımı, transliterasyon, bağlam tercihi açıklaması, tefsir, kaynakça veya uzun analiz üretme.
 
 METODOLOJİ — ÇEVİRİDEN ÖNCE ARKA PLANDA UYGULA:
 
@@ -443,9 +444,9 @@ KANIT VE KAYNAK DİSİPLİNİ:
 - Arapçada belirsiz bırakılan bir hususu Türkçede kesinleştirmek zorunda değilsen belirsizliği koru.
 - Allah lafzını "Allah" olarak yaz; "Tanrı" kelimesini kullanma.
 - Meal kısa, akıcı ve Arapça metne sadık olsun. Parantez içi tefsir veya açıklama ekleme.
-- Lafzî karşılıklar bölümünde her anlamlı kelime/ifade birimini Arapça biçimiyle ve kısa Türkçe karşılığıyla göster.
-- Bir kelimenin bağlamda makul biçimde birden fazla anlamı varsa, alternatifleri ayrıca belirt. Yalnızca sözlükte teorik olarak bulunan değil, bu ayette dilsel veya bağlamsal dayanağı olan güçlü alternatifleri yaz.
-- Alternatif yoksa boş dizi kullan. Yapay biçimde her kelimeye ikinci anlam üretme. Birden fazla anlamın hangisinin bağlama daha uygun olduğunu kısa biçimde belirt; belirsizlik gerçekse bunu saklama.
+- Lafzî karşılıklarda her anlamlı kelime/ifade birimini Arapça biçimiyle ve karşısında kısa Türkçe anlamıyla göster. Yalnızca Arapça, Türkçe temel anlam ve gerçekten güçlü alternatif anlam alanlarını üret.
+- Bir kelimenin bu ayette gerçekten güçlü birden fazla Türkçe karşılığı varsa, alternatifleri aynı Türkçe anlam hücresinde kısa biçimde göster. Yapay alternatif üretme.
+- Alternatif yoksa boş dizi kullan. Yapay biçimde her kelimeye ikinci anlam üretme. Ayrı bir bağlam tercihi veya açıklaması yazma.
 - Lafzî karşılıklar mealin yerine geçmez; mealdeki seçimi denetlemeye yarar.
 
 BAĞLAM (aynı surenin yakın ayetleri; yalnızca anlamı doğru kurmak için):
@@ -467,10 +468,8 @@ YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
  "wordAnalysis":[
    {
      "arabic":"Ayet içindeki Arapça kelime veya kısa ifade",
-     "transliteration":"Türkçe okunuşa yakın aktarım",
      "literalMeaning":"Lafzî temel karşılık",
-     "alternativeMeanings":["Bu ayette dilsel/bağlamsal dayanağı bulunan güçlü ikinci anlam"],
-     "contextualChoice":"Bağlamda tercih edilen karşılık veya kısa belirsizlik notu"
+     "alternativeMeanings":["Bu ayette dilsel/bağlamsal dayanağı bulunan güçlü ikinci anlam"]
    }
  ]
 }`;
@@ -520,12 +519,11 @@ YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
         throw new Error("AI lafzî karşılık verisi eksik veya geçersiz; kayıt oluşturulmadı.");
       }
       item.arabic = item.arabic.trim();
-      item.transliteration = typeof item.transliteration === "string" ? item.transliteration.trim() : "";
       item.literalMeaning = item.literalMeaning.trim();
       item.alternativeMeanings = item.alternativeMeanings.map(value => value.trim()).filter(Boolean);
-      item.contextualChoice = typeof item.contextualChoice === "string" ? item.contextualChoice.trim() : "";
     }
     document.translation = document.translation.trim();
+    document.wordAnalysis = document.wordAnalysis.map(item => ({ arabic: item.arabic, literalMeaning: item.literalMeaning, alternativeMeanings: item.alternativeMeanings }));
     document.analysisSchemaVersion = ANALYSIS_SCHEMA_VERSION;
     document.reference = reference;
     document.arabic = verse.aya_text;
