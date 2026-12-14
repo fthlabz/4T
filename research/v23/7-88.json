@@ -1,0 +1,86 @@
+{
+  "reference": "7:88",
+  "translation": "Kavminden büyüklük taslayan ileri gelenler dediler ki: “Ey Şuayb! Seni ve seninle birlikte iman edenleri mutlaka kentimizden çıkaracağız; ya da mutlaka dinimize döneceksiniz.” Şuayb, “İstemediğimiz hâlde mi?” dedi.",
+  "wordAnalysis": [
+    {
+      "arabic": "قَالَ",
+      "literalMeaning": "dedi(ler)",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "الْمَلَأُ",
+      "literalMeaning": "ileri gelenler",
+      "alternativeMeanings": [
+        "seçkinler"
+      ]
+    },
+    {
+      "arabic": "الَّذِينَ اسْتَكْبَرُوا",
+      "literalMeaning": "büyüklük taslayanlar",
+      "alternativeMeanings": [
+        "kibirlenenler"
+      ]
+    },
+    {
+      "arabic": "مِنْ قَوْمِهِ",
+      "literalMeaning": "kavminden",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "لَنُخْرِجَنَّكَ",
+      "literalMeaning": "seni mutlaka çıkaracağız",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "يَا شُعَيْبُ",
+      "literalMeaning": "ey Şuayb",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَالَّذِينَ آمَنُوا مَعَكَ",
+      "literalMeaning": "ve seninle birlikte iman edenleri",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "مِنْ قَرْيَتِنَا",
+      "literalMeaning": "kentimizden",
+      "alternativeMeanings": [
+        "yerleşimimizden"
+      ]
+    },
+    {
+      "arabic": "أَوْ",
+      "literalMeaning": "ya da",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "لَتَعُودُنَّ",
+      "literalMeaning": "mutlaka döneceksiniz",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فِي مِلَّتِنَا",
+      "literalMeaning": "dinimize",
+      "alternativeMeanings": [
+        "inanç yolumuza"
+      ]
+    },
+    {
+      "arabic": "قَالَ",
+      "literalMeaning": "dedi",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "أَوَلَوْ كُنَّا كَارِهِينَ",
+      "literalMeaning": "İstemediğimiz hâlde mi?",
+      "alternativeMeanings": [
+        "Gönülsüz olsak da mı?"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-14-v23",
+  "arabic": "‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-14T20:09:08.953Z"
+}
