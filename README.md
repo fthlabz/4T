@@ -24,15 +24,14 @@
 - `GET /api/source/surah/2` — surenin Arapça metni.
 - `GET /api/translation/2:255` ve `/api/translation/surah/2` — yerel Elmalılı meali.
 - `GET /api/ayah/2:255` — arşivlenmiş araştırma.
-- `POST /api/analyze` — erişim anahtarı ve hız sınırlarıyla ilk analiz üretimi.
-- `POST /api/revisions/2:255` — erişim anahtarıyla, mevcut analizi değiştirmeyen manuel revizyon kaydı.
+- `POST /api/analyze` — hız ve günlük maliyet sınırlarıyla ilk analiz üretimi.
+- `POST /api/revisions/2:255` — mevcut analizi değiştirmeyen manuel revizyon kaydı.
 
 ## Güvenlik ve maliyet sınırları
 - Express, Render proxy arkasında istemci IP'sini doğru kullanmak için `trust proxy=1` ayarıyla çalışır.
 - API genel sınırı IP başına dakikada 60 istektir; eski sayaç girdileri temizlenir.
 - Yeni AI analizleri: IP başına dakikada 3; IP ve servis toplam günlük sınırı `ANALYZE_DAILY_LIMIT` ile ayarlanır (varsayılan 25, üst sınır 50).
 - Günlük sayaçlar tek Render sürecinin belleğinde tutulur; süreç yeniden başladığında sıfırlanır. Kalıcı veya çoklu instance kotası değildir.
-- Yeni analiz ve revizyon uçları `ANALYZE_ACCESS_TOKEN` ister. Anahtar frontend koduna gömülmez; ilk yeni analizde kullanıcıdan istenir ve yalnızca o oturumun sessionStorage alanında tutulur.
 - İstek gövdesi 80 KB, AI tamamlanma çıktısı varsayılan 3.500 token (2.500–5.000 aralığında yapılandırılabilir) ile sınırlandırılır.
 - Astra modeli sunucu tarafında engellenmiştir.
 
@@ -49,7 +48,6 @@ Render Environment değişkenleri:
 - `AI_BASE_URL=https://api.openai.com/v1`
 - `AI_MODEL=gpt-6-luna`
 - `AI_API_KEY`: gizli OpenAI API anahtarı.
-- `ANALYZE_ACCESS_TOKEN`: yeni analiz/revizyon işlemleri için uzun ve tahmin edilmesi zor gizli anahtar.
 - `ANALYZE_DAILY_LIMIT=25` — isteğe bağlı, toplam günlük analiz üst sınırı.
 - `AI_MAX_TOKENS=3500` — sunucu tarafı üst sınır.
 
