@@ -8,13 +8,13 @@ const PORT = Number(process.env.PORT || 3000);
 const OWNER = process.env.GITHUB_OWNER || "fthlabz";
 const REPO = process.env.GITHUB_REPO || "4T";
 const ARCHIVE_BRANCH = process.env.ARCHIVE_BRANCH || "research-archive";
-const configuredDailyLimit = Number(process.env.ANALYZE_DAILY_LIMIT || 25);
+const configuredDailyLimit = Number(process.env.ANALYZE_DAILY_LIMIT || 50);
 const ANALYZE_DAILY_LIMIT = Number.isFinite(configuredDailyLimit) ? Math.min(100, Math.max(1, configuredDailyLimit)) : 25;
 const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(6400, Math.max(3200, Number(process.env.AI_MAX_TOKENS || 6000)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-14-v18";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-14-v19";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -58,7 +58,7 @@ function analyzeRateLimit(req, res, next) {
   if (analyzeDaily.day !== day) analyzeDaily = { day, total: 0, byIp: new Map() };
   const ipCount = analyzeDaily.byIp.get(ip) || 0;
   if (analyzeDaily.total >= ANALYZE_DAILY_LIMIT) return res.status(429).json({ error: "Günlük toplam yeni çeviri sınırına ulaşıldı. Arşiv kayıtları okunmaya devam eder." });
-  if (ipCount >= 5) return res.status(429).json({ error: "Bu bağlantı için günlük yeni çeviri sınırına ulaşıldı." });
+  if (ipCount >= ANALYZE_DAILY_LIMIT) return res.status(429).json({ error: "Bu bağlantı için günlük yeni çeviri sınırına ulaşıldı." });
   analyzeDaily.total += 1;
   analyzeDaily.byIp.set(ip, ipCount + 1);
   next();
@@ -215,7 +215,7 @@ function replaceForbiddenTerm(value) {
 }
 function archivePath(reference) {
   const [surah, ayah] = reference.split(":").map(Number);
-  return `research/v18/${surah}-${ayah}.json`;
+  return `research/v19/${surah}-${ayah}.json`;
 }
 async function githubRequest(url, options = {}) {
   const token = process.env.GITHUB_TOKEN;
@@ -363,7 +363,7 @@ app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
     const elmaliliCurrent = await getElmaliliAyah(verse.sura_no, verse.aya_no).catch(() => "");
-    const prompt = `4T v18 için verilen tek ayetin akademik temelli, doğal ve doğru Türkçe çevirisini üret.
+    const prompt = `4T v19 için verilen tek ayetin akademik temelli, doğal ve doğru Türkçe çevirisini üret.
 Görevin: Hafs rivayetine göre verilen Arapça ayeti, aşağıdaki dilbilimsel ve bağlamsal denetimlerden geçirerek Türkçeye çevir.
 Kullanıcıya yalnızca nihai Türkçe çeviriyi göster. Arka plan değerlendirmelerini, analiz başlıklarını, kaynakçayı veya tefsiri çıktıya yazma.
 
@@ -415,6 +415,20 @@ METODOLOJİ — ÇEVİRİDEN ÖNCE ARKA PLANDA UYGULA:
 - Zamirleri, olumsuzluğu, şartı, emir/yasağı, zaman ve kip ilişkisini, tekil-çoğul ayrımını ve bağlaçları yeniden denetle.
 - Türkçe doğal, açık ve akıcı olsun; Arapça söz dizimini Türkçeye mekanik biçimde taşıma.
 - Ana anlamı en güçlü dilsel ve bağlamsal delile göre seç. Yalnızca gerçekten güçlü ve çeviri tercihini aydınlatan alternatif anlamı kısa parantez içinde belirt; ihtimaller listesi oluşturma.
+
+EK AKADEMİK DENETİM — ÖZELLİKLE DİKKAT ET:
+- Çeviriye başlamadan önce Arapça metni kelime ve ifade gruplarına ayır; her parçanın cümledeki işlevini kontrol et. Son çıktıda çözümlemeyi gösterme.
+- Kök ile türemiş biçimin anlamını karıştırma. Çok anlamlı kelimelerde bağlamın desteklediği anlamı seç; sözlükte bulunuyor diye başka anlam ekleme.
+- Fiil kalıplarının (özellikle II–X bablar), mastarların, ism-i fail/mefulün ve mübalağa kalıplarının katkısını denetle. Ettirgenlik, dönüşlülük, karşılıklılık ve yoğunluk farkını gerektiğinde koru.
+- Tekit nûnunu, inne/enne, lâm, kad, kasem, hasr, istisna, şart ve cevap yapılarını atlama; Türkçede kuvvetlerini doğal biçimde yansıt.
+- Min, mâ, lâ, illâ, inne, ev, bel, sümme, fe ve vav gibi edatların görevini her ayette bağlam içinde belirle; otomatik tek karşılık kullanma.
+- Zamir merciinde birden fazla güçlü ihtimal varsa, Arapçanın kesinleştirmediği tercihi Türkçede kesin hükme dönüştürme.
+- Hazif veya takdir varsa, eksik unsuru yalnızca nahiv ve bağlam güçlü biçimde gerektiriyorsa tamamla; tahmini metne ekleme.
+- Muhkem/müteşabih, tevil, nüşuz, darabe, kavvâm ve mesvâ gibi anlam alanı geniş veya yorum ihtilaflı kelimelerde tek yorumu tartışmasız gerçek gibi sunma. Lafzî çekirdeği koru.
+- Kıraat veya vakıf-ibtida farkı anlamı etkileyebilecekse, doğrulanmış veri yokken kesin iddia kurma ve farklı kıraatleri Hafs metnine karıştırma.
+- Benzetme ve mecazlarda metnin tasvirini koru; açıklamayı çevirinin içine sokarak tasviri silme.
+- Son denetim: Her Arapça anlam biriminin Türkçede karşılığı var mı? Türkçedeki her anlam biriminin Arapçada dayanağı var mı? Eksik ve fazla anlamları düzelt.
+- Sistem dış sözlüklere, şiir arşivlerine veya akademik veri tabanlarına otomatik erişmiyor. Sağlanmayan kaynakları taradığını iddia etme; doğrulanmamış araştırma sonucu üretme.
 
 KANIT VE KAYNAK DİSİPLİNİ:
 - Sana sağlanan Arapça ayet, yakın ayetler ve Elmalılı karşılaştırma metni dışında bir sözlük, şiir, gramer kaynağı, kıraat verisi veya akademik corpus sağlanmış olduğu varsayımında bulunma.
