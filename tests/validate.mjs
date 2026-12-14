@@ -6,7 +6,7 @@ const server = await readFile(new URL("../server.js", import.meta.url), "utf8");
 const html = await readFile(new URL("../public/index.html", import.meta.url), "utf8");
 
 assert.match(server, /const ANALYSIS_SCHEMA_VERSION = "2026-12-14-v22"/);
-assert.match(server, /research\/v21\/\$\{surah\}-\$\{ayah\}\.json/);
+assert.match(server, /research\/v22\/\$\{surah\}-\$\{ayah\}\.json/);
 assert.match(server, /app\.post\("\/api\/analyze", analyzeRateLimit/);
 assert.doesNotMatch(server, /ANALYZE_ACCESS_TOKEN|requireAnalysisAccess/);
 assert.match(server, /alternativeMeanings/);
