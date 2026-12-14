@@ -507,8 +507,23 @@ YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
     const cleaned = raw.replace(/^\`\`\`(?:json)?\s*/i, "").replace(/\`\`\`\s*$/, "");
     const document = replaceForbiddenTerm(JSON.parse(cleaned));
     if (!document || typeof document !== "object" ||
-        typeof document.translation !== "string" || !document.translation.trim()) {
-      throw new Error("AI akademik çeviri çıktısı boş veya geçersiz.");
+        typeof document.translation !== "string" || !document.translation.trim() ||
+        !Array.isArray(document.wordAnalysis) || document.wordAnalysis.length === 0) {
+      throw new Error("AI çıktısında akademik meal veya lafzî karşılıklar eksik; kayıt oluşturulmadı.");
+    }
+    for (const item of document.wordAnalysis) {
+      if (!item || typeof item !== "object" ||
+          typeof item.arabic !== "string" || !item.arabic.trim() ||
+          typeof item.literalMeaning !== "string" || !item.literalMeaning.trim() ||
+          !Array.isArray(item.alternativeMeanings) ||
+          item.alternativeMeanings.some(value => typeof value !== "string")) {
+        throw new Error("AI lafzî karşılık verisi eksik veya geçersiz; kayıt oluşturulmadı.");
+      }
+      item.arabic = item.arabic.trim();
+      item.transliteration = typeof item.transliteration === "string" ? item.transliteration.trim() : "";
+      item.literalMeaning = item.literalMeaning.trim();
+      item.alternativeMeanings = item.alternativeMeanings.map(value => value.trim()).filter(Boolean);
+      item.contextualChoice = typeof item.contextualChoice === "string" ? item.contextualChoice.trim() : "";
     }
     document.translation = document.translation.trim();
     document.analysisSchemaVersion = ANALYSIS_SCHEMA_VERSION;
