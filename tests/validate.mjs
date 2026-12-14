@@ -13,7 +13,7 @@ assert.match(server, /alternativeMeanings/);
 assert.match(server, /reasoning_effort: "medium"/);
 assert.match(server, /Parantez kullanımı serbesttir/);
 assert.doesNotMatch(server, /parantez içi açıklama yok/);
-assert.match(server, /ana meal cümlesinde ilgili kelimenin hemen yanında kısa parantez içinde de göster/);
+assert.match(server, /ana meal cümlesinde ilgili kelimenin hemen yanında kısa parantez içinde göster/);
 assert.match(server, /üç kur’ \(adet dönemi \/ temizlik dönemi\)/);
 assert.match(server, /ma’rûf \(örfe uygun \/ makul olan biçim\)/);
 assert.doesNotMatch(server, /2026-12-14-v22|research\/v22|2026-12-14-v21|research\/v21/);
