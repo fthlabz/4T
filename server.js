@@ -13,7 +13,7 @@ const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
 const MAX_TOKENS = Math.min(5000, Math.max(2500, Number(process.env.AI_MAX_TOKENS || 3500)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-14-v21";
+const ANALYSIS_SCHEMA_VERSION = "2026-12-14-v22";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -214,7 +214,7 @@ function replaceForbiddenTerm(value) {
 }
 function archivePath(reference) {
   const [surah, ayah] = reference.split(":").map(Number);
-  return `research/v21/${surah}-${ayah}.json`;
+  return `research/v22/${surah}-${ayah}.json`;
 }
 async function githubRequest(url, options = {}) {
   const token = process.env.GITHUB_TOKEN;
@@ -242,7 +242,7 @@ async function readArchive(reference) {
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const response = await fetch(url, { headers });
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`v21 çeviri arşivi okunamadı (GitHub ${response.status}).`);
+  if (!response.ok) throw new Error(`v22 çeviri arşivi okunamadı (GitHub ${response.status}).`);
   const file = await response.json();
   const document = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
   if (document.analysisSchemaVersion !== ANALYSIS_SCHEMA_VERSION || document.reference !== reference) return null;
@@ -255,13 +255,13 @@ async function saveArchive(reference, document) {
   const headers = { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GITHUB_TOKEN}` };
   const existing = await fetch(`${url}?ref=${encodeURIComponent(ARCHIVE_BRANCH)}`, { headers });
   if (existing.ok) {
-    const error = new Error("Bu ayetin v21 akademik çevirisi zaten mevcut; hiçbir kayıt üzerine yazılmadı.");
+    const error = new Error("Bu ayetin v22 akademik çevirisi zaten mevcut; hiçbir kayıt üzerine yazılmadı.");
     error.status = 409;
     throw error;
   }
-  if (existing.status !== 404) throw new Error("v21 arşivinde mevcut kayıt kontrol edilemedi.");
+  if (existing.status !== 404) throw new Error("v22 arşivinde mevcut kayıt kontrol edilemedi.");
   const body = {
-    message: `Write v21 academic Quran translation ${reference}`,
+    message: `Write v22 academic Quran translation ${reference}`,
     content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
     branch: ARCHIVE_BRANCH
   };
@@ -363,7 +363,7 @@ app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
     const elmaliliCurrent = await getElmaliliAyah(verse.sura_no, verse.aya_no).catch(() => "");
-    const prompt = `4T v21 için verilen tek ayetin akademik temelli, doğal ve doğru Türkçe çevirisini üret.
+    const prompt = `4T v22 için verilen tek ayetin akademik temelli, doğal ve doğru Türkçe çevirisini üret.
 Görevin: Hafs rivayetine göre verilen Arapça ayeti, aşağıdaki dilbilimsel ve bağlamsal denetimlerden geçirerek Türkçeye çevir.
 Kullanıcıya iki veri üret: (1) yalnızca nihai Türkçe akademik meal, (2) ayetteki anlamlı Arapça kelime/ifade birimleri ve karşılarında kısa Türkçe lafzî anlamları. Lafzî bölüm iki sütunlu tablo olarak gösterilecektir. Okunuş aktarımı, transliterasyon, bağlam tercihi açıklaması, tefsir, kaynakça veya uzun analiz üretme.
 
