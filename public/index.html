@@ -440,33 +440,21 @@
         const missing=document.createElement("p");missing.className="research-status";missing.textContent="Bu kayıtta lafzî karşılık verisi bulunmuyor.";panel.append(missing);
       }
       const share=document.createElement("button");share.type="button";share.className="detail-button research-share";share.textContent="Paylaş";
-      share.addEventListener("click",()=>{
-        if(share.disabled)return;
-        const clean=value=>String(value??"").normalize("NFKC").replace(/[\\u200E\\u200F\\u202A-\\u202E\\u2066-\\u2069]/g,"").replace(/ـ/g,"").trim();
+      share.addEventListener("click",async()=>{
         const lexicalText=Array.isArray(doc.wordAnalysis)?doc.wordAnalysis.map(x=>{
-          const parts=[clean(x.arabic),clean(x.literalMeaning),...(Array.isArray(x.alternativeMeanings)?x.alternativeMeanings.map(clean):[])].filter(Boolean);
-          const root=x.rootArabic?("Arapça kökü: "+clean(x.rootArabic)+(x.rootTransliteration?" ("+clean(x.rootTransliteration)+")":"")):"";
-          const rootMeanings=Array.isArray(x.rootMeanings)?x.rootMeanings.map(clean).filter(Boolean):[];
-          return [...parts,root,...rootMeanings.map(value=>"• "+value)].filter(Boolean).join("\\n");
-        }).filter(Boolean).join("\\n\\n"):"";
-        const shareText=["4T | AKADEMİK KUR'AN ÇALIŞMASI",clean(doc.reference),clean(doc.arabic),clean(p.textContent),lexicalText].filter(Boolean).join("\\n\\n");
-        const fallbackCopy=async()=>{
-          if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);return true;}
-          const area=document.createElement("textarea");area.value=shareText;area.setAttribute("readonly","");area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();const copied=document.execCommand("copy");area.remove();return copied;
-        };
-        share.disabled=true;share.textContent="Paylaşım açılıyor…";
-        if(typeof navigator.share==="function"){
-          try{
-            const pending=navigator.share({title:"4T | Akademik Kur'an Çalışması",text:shareText});
-            pending.then(()=>{share.textContent="Paylaşıldı";}).catch(async error=>{
-              if(error?.name==="AbortError"){share.textContent="Paylaş";return;}
-              try{const copied=await fallbackCopy();share.textContent=copied?"Metin kopyalandı":"Paylaşım açılamadı";}
-              catch{share.textContent="Paylaşım açılamadı";}
-            }).finally(()=>{share.disabled=false;});
-            return;
-          }catch(error){/* iOS paylaşım API'si senkron hata verirse kopyalamaya geç */}
-        }
-        fallbackCopy().then(copied=>{share.textContent=copied?"Metin kopyalandı":"Kopyalanamadı";}).catch(()=>{share.textContent="Paylaşım açılamadı";}).finally(()=>{share.disabled=false;});
+          const lines=[x.arabic,[x.literalMeaning,...(Array.isArray(x.alternativeMeanings)?x.alternativeMeanings:[])].filter(Boolean).join(" / ")];
+          if(x.rootArabic)lines.push("Arapça kökü: "+x.rootArabic+(x.rootTransliteration?" ("+x.rootTransliteration+")":""));
+          if(Array.isArray(x.rootMeanings)&&x.rootMeanings.length)lines.push("Bu kökten gelen anlamlar:",...x.rootMeanings.map(value=>"• "+value));
+          return lines.filter(Boolean).join("\n");
+        }).join("\n\n"):"";
+        const shareText=["4T · AI AKADEMİK MEAL",doc.reference||"",doc.arabic||"",p.textContent,lexicalText].filter(Boolean).join("\n\n");
+        try{
+          if(navigator.share){await navigator.share({title:"4T · AI Akademik Çeviri",text:shareText});}
+          else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);share.textContent="Kopyalandı";}
+          else{
+            const area=document.createElement("textarea");area.value=shareText;area.setAttribute("readonly","");area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();document.execCommand("copy");area.remove();share.textContent="Kopyalandı";
+          }
+        }catch(error){if(error.name!=="AbortError")share.textContent="Paylaşım başarısız";}
       });
       panel.append(share);
     }
