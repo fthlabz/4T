@@ -30,10 +30,10 @@ KFGQPC `aya_text` alanı Hafs Smart yazı tipiyle birlikte gösterilir. Font-öz
 - Manuel düzeltme ve değerlendirmeler, asıl analiz kaydını değiştirmeden `research/v24/revisions/{sure}/{ayet}/{zaman}.json` altında saklanır.
 
 
-## Aday dilbilim kaynağı — henüz uygulamaya bağlanmadı
-- Quranic Arabic Corpus (QAC), kelime düzeyinde morfoloji, sözdizimi ve anlamsal ontoloji sunan bir araştırma kaynağıdır: https://corpus.quran.com/documentation/
+## Aday dilbilim kaynakları — henüz uygulamaya bağlanmadı
+- Lane’s Arabic-English Lexicon, klasik Arapça köklerin sözlük anlam alanlarını incelemek için başvurulabilecek temel kaynaklardan biridir: https://www.laneslexicon.com/\n- Quranic Arabic Corpus (QAC), kelime düzeyinde morfoloji, sözdizimi ve anlamsal ontoloji sunan bir araştırma kaynağıdır: https://corpus.quran.com/documentation/
 - QAC indirme sayfası veriyi GNU lisansı altında sunar; SSS sayfası araştırma verisinin ticari olmayan kullanım için olduğunu ve açıklamaların gözden geçirilmeye devam ettiğini belirtir: https://corpus.quran.com/download/default.jsp · https://corpus.quran.com/faq.jsp
-- Bu nedenle QAC verisi henüz 4T deposuna kopyalanmamış veya üretim promptuna kaynakmış gibi eklenmemiştir. Önce kullanım biçimi ve lisans uyumu netleştirilmeli; ardından kaynak sürümü, ayet/kelime kimliği, morfoloji/sözdizimi kanıtı ve atıf birlikte arşivlenmelidir.
+- Lane’s Lexicon ve QAC henüz uygulamanın sunucu tarafındaki analiz akışına bağlanmamıştır; uygulama bu kaynakları otomatik taradığını iddia etmez. QAC verisi henüz 4T deposuna kopyalanmamış veya üretim promptuna kaynakmış gibi eklenmemiştir. Önce kullanım biçimi ve lisans uyumu netleştirilmeli; ardından kaynak sürümü, ayet/kelime kimliği, morfoloji/sözdizimi kanıtı ve atıf birlikte arşivlenmelidir.
 - Bu kaynağın varlığı, tek başına sözlük anlamlarını veya klasik tefsir ihtilaflarını doğrulamaz. Sözlük ve tefsir katmanları ayrı, lisansı kontrol edilmiş kaynaklar gerektirir.
 
 ## Veri bütünlüğü ilkeleri
