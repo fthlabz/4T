@@ -247,6 +247,7 @@ async function readArchive(reference) {
   const document = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
   if (document.analysisSchemaVersion !== ANALYSIS_SCHEMA_VERSION || document.reference !== reference) return null;
   if (typeof document.translation !== "string" || !document.translation.trim()) return null;
+  if (!Array.isArray(document.wordAnalysis) || document.wordAnalysis.length === 0 || document.wordAnalysis.some(item => !item || typeof item.arabic !== "string" || !item.arabic.trim() || typeof item.literalMeaning !== "string" || !item.literalMeaning.trim() || !Array.isArray(item.alternativeMeanings) || !(typeof item.rootArabic === "string" || item.rootArabic === null) || !(typeof item.rootTransliteration === "string" || item.rootTransliteration === null) || !Array.isArray(item.rootMeanings) || item.rootMeanings.some(value => typeof value !== "string"))) return null;
   return document;
 }
 async function saveArchive(reference, document) {
@@ -526,7 +527,7 @@ YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
           item.alternativeMeanings.some(value => typeof value !== "string") ||
           !(typeof item.rootArabic === "string" || item.rootArabic === null) ||
           !(typeof item.rootTransliteration === "string" || item.rootTransliteration === null) ||
-          !Array.isArray(item.rootMeanings) || item.rootMeanings.some(value => typeof value !== "string") ||
+          !Array.isArray(item.rootMeanings) || item.rootMeanings.some(value => typeof value !== "string")) {
         throw new Error("AI lafzî karşılık veya kök anlamı verisi eksik/geçersiz; kayıt oluşturulmadı.");
       }
       item.arabic = item.arabic.trim();
