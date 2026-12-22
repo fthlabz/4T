@@ -1,0 +1,62 @@
+{
+  "reference": "41:20",
+  "translation": "Nihayet oraya vardıklarında, işitme duyuları, gözleri ve derileri yaptıklarına dair onların aleyhinde tanıklık eder.",
+  "wordAnalysis": [
+    {
+      "arabic": "حَتَّىٰ",
+      "literalMeaning": "…e kadar; nihayet",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "إِذَا مَا",
+      "literalMeaning": "…dığında",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "جَاءُوهَا",
+      "literalMeaning": "oraya geldiklerinde",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "شَهِدَ عَلَيْهِمْ",
+      "literalMeaning": "onların aleyhinde tanıklık etti",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "سَمْعُهُمْ",
+      "literalMeaning": "işitme duyuları",
+      "alternativeMeanings": [
+        "kulakları"
+      ]
+    },
+    {
+      "arabic": "وَأَبْصَارُهُمْ",
+      "literalMeaning": "ve gözleri",
+      "alternativeMeanings": [
+        "ve görme duyuları"
+      ]
+    },
+    {
+      "arabic": "وَجُلُودُهُمْ",
+      "literalMeaning": "ve derileri",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "بِمَا",
+      "literalMeaning": "hakkında; …dığı şeyler konusunda",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "كَانُوا يَعْمَلُونَ",
+      "literalMeaning": "yapmakta oldukları",
+      "alternativeMeanings": [
+        "yapageldikleri"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-14-v23",
+  "arabic": "‏‏ ‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-22T22:12:25.961Z"
+}
