@@ -1,0 +1,109 @@
+{
+  "reference": "7:156",
+  "translation": "Bize bu dünyada da bir iyilik, ahirette de bir iyilik yaz. Şüphesiz biz sana yöneldik (tövbe edip sana döndük). Allah buyurdu ki: “Azabım dilediğime erişir; rahmetim ise her şeyi kuşatmıştır. Onu, sakınanlara, zekâtı verenlere ve ayetlerimize inananlara yazacağım.”",
+  "wordAnalysis": [
+    {
+      "arabic": "وَاكْتُبْ لَنَا",
+      "literalMeaning": "Ve bizim için yaz",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فِي هَذِهِ الدُّنْيَا",
+      "literalMeaning": "Bu dünyada",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "حَسَنَةً",
+      "literalMeaning": "Bir iyilik",
+      "alternativeMeanings": [
+        "Güzel bir nimet"
+      ]
+    },
+    {
+      "arabic": "وَفِي الْآخِرَةِ",
+      "literalMeaning": "Ve ahirette",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "إِنَّا",
+      "literalMeaning": "Şüphesiz biz",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "هُدْنَا إِلَيْكَ",
+      "literalMeaning": "Sana yöneldik",
+      "alternativeMeanings": [
+        "Tövbe edip sana döndük"
+      ]
+    },
+    {
+      "arabic": "قَالَ",
+      "literalMeaning": "Dedi",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "عَذَابِي",
+      "literalMeaning": "Azabım",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "أُصِيبُ بِهِ",
+      "literalMeaning": "Onunla eriştiririm",
+      "alternativeMeanings": [
+        "Onu isabet ettiririm"
+      ]
+    },
+    {
+      "arabic": "مَنْ أَشَاءُ",
+      "literalMeaning": "Dilediğime",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَرَحْمَتِي",
+      "literalMeaning": "Ve rahmetim",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَسِعَتْ كُلَّ شَيْءٍ",
+      "literalMeaning": "Her şeyi kuşatmıştır",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فَسَأَكْتُبُهَا",
+      "literalMeaning": "Öyleyse onu yazacağım",
+      "alternativeMeanings": [
+        "Onu takdir edeceğim"
+      ]
+    },
+    {
+      "arabic": "لِلَّذِينَ يَتَّقُونَ",
+      "literalMeaning": "Sakınanlar için",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَيُؤْتُونَ الزَّكَاةَ",
+      "literalMeaning": "Ve zekâtı verenler",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَالَّذِينَ هُمْ",
+      "literalMeaning": "Ve onlar ki",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "بِآيَاتِنَا",
+      "literalMeaning": "Ayetlerimize",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "يُؤْمِنُونَ",
+      "literalMeaning": "İnanırlar",
+      "alternativeMeanings": []
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-14-v23",
+  "arabic": "‏‏‏‏‏‏ ‏‏ ‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏ ‏‏‏ ‏‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-22T22:58:51.080Z"
+}
