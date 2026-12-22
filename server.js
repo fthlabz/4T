@@ -335,9 +335,10 @@ app.get("/api/source/surah/:number", async (req, res) => {
 });
 app.get("/api/ayah/:reference", async (req, res) => {
   try {
-    await getSourceVerse(req.params.reference);
+    const verse = await getSourceVerse(req.params.reference);
     const document = await readArchive(req.params.reference);
     if (!document) return res.status(404).json({ error: "Bu ayetin analizi henüz arşivde yok.", reference: req.params.reference });
+    document.arabicEmlaey = verse.aya_text_emlaey;
     res.json(document);
   } catch (error) { res.status(error.status || 502).json({ error: error.message }); }
 });
@@ -350,12 +351,12 @@ app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
     const sourceArchive = await getQuranSource();
     const contextVerses = await Promise.all(sourceArchive.rows.filter(row => row.sura_no === verse.sura_no && Math.abs(row.aya_no - verse.aya_no) <= 5).map(async row => ({ ayah: row.aya_no, arabic: row.aya_text, translation: await getElmaliliAyah(row.sura_no, row.aya_no).catch(() => "") })));
     const archived = await readArchive(reference);
-    if (archived) return res.json({ source: "archive", document: archived });
+    if (archived) { archived.arabicEmlaey = verse.aya_text_emlaey; return res.json({ source: "archive", document: archived }); }
     const running = analysisLocks.get(reference);
     if (running) {
       await running;
       const completed = await readArchive(reference);
-      if (completed) return res.json({ source: "archive", document: completed });
+      if (completed) { completed.arabicEmlaey = verse.aya_text_emlaey; return res.json({ source: "archive", document: completed }); }
     }
     activeLock = new Promise(resolve => { releaseLock = resolve; });
     analysisLocks.set(reference, activeLock);
@@ -541,6 +542,7 @@ YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
     document.analysisSchemaVersion = ANALYSIS_SCHEMA_VERSION;
     document.reference = reference;
     document.arabic = verse.aya_text;
+    document.arabicEmlaey = verse.aya_text_emlaey;
     document.source = "KFGQPC Hafs Smart v0.8";
     document.sourceCommit = KFGQPC_COMMIT;
     document.createdAt = new Date().toISOString();
