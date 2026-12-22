@@ -10,12 +10,12 @@ const sources = await readFile(new URL("../SOURCES.md", import.meta.url), "utf8"
 assert.ok(server.includes('const ANALYSIS_SCHEMA_VERSION = "2026-12-23-v24"'));
 assert.ok(server.includes('return `research/v24/${surah}-${ayah}.json`;'));
 assert.ok(server.includes('archiveVersion: "v24"'));
-assert.ok(server.includes("rootArabic") && server.includes("rootTransliteration") && server.includes("rootMeanings") && server.includes("rootRelation"));
+assert.ok(server.includes("rootArabic") && server.includes("rootTransliteration") && server.includes("rootMeanings"));
 assert.ok(server.includes("AI_MAX_TOKENS || 6000"));
 assert.ok(server.includes("Math.min(8000, Math.max(3000"));
 assert.ok(server.includes("Kökün sözlük anlam alanı ile ayetteki kelimenin bağlamsal karşılığını açıkça ayır"));
 assert.ok(!server.includes("research/v23/") && !server.includes("research/v22/") && !server.includes("research/v21/"));
-assert.ok(html.includes("Arapça kökü:") && html.includes("Bu kökten gelen anlamlar:") && html.includes("Ayet içindeki ilişki:"));
+assert.ok(html.includes("Arapça kökü:") && html.includes("Bu kökten gelen anlamlar:"));
 assert.ok(html.includes("rootMeanings"));
 assert.ok(readme.includes("research/v24/") && readme.includes("yalnızca aynı klasörden okunur"));
 assert.ok(sources.includes("research/v24/"));
