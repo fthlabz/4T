@@ -13,7 +13,7 @@ assert.ok(server.includes('archiveVersion: "v24"'));
 assert.ok(server.includes("rootArabic") && server.includes("rootTransliteration") && server.includes("rootMeanings"));
 assert.ok(server.includes("AI_MAX_TOKENS || 6000"));
 assert.ok(server.includes("Math.min(8000, Math.max(3000"));
-assert.ok(server.includes("Kökün sözlük anlam alanı ile ayetteki kelimenin bağlamsal karşılığını açıkça ayır"));
+assert.ok(server.includes("Kök anlamlarını ayette seçilen anlamla sınırlama"));
 assert.ok(!server.includes("research/v23/") && !server.includes("research/v22/") && !server.includes("research/v21/"));
 assert.ok(html.includes("Arapça kökü:") && html.includes("Bu kökten gelen anlamlar:"));
 assert.ok(html.includes("rootMeanings"));
