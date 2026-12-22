@@ -447,7 +447,7 @@
           if(Array.isArray(x.rootMeanings)&&x.rootMeanings.length)lines.push("Bu kökten gelen anlamlar:",...x.rootMeanings.map(value=>"• "+value));
           return lines.filter(Boolean).join("\n");
         }).join("\n\n"):"";
-        const shareText=["4T · AI AKADEMİK MEAL",doc.reference||"",doc.arabic||"",p.textContent,lexicalText].filter(Boolean).join("\n\n");
+        const shareText=["4T · AI AKADEMİK MEAL",doc.reference||"",doc.arabicEmlaey||doc.arabic||"",p.textContent,lexicalText].filter(Boolean).join("\n\n");
         try{
           if(navigator.share){await navigator.share({title:"4T · AI Akademik Çeviri",text:shareText});}
           else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);share.textContent="Kopyalandı";}
