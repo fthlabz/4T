@@ -478,7 +478,7 @@ YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
      "alternativeMeanings":["Bu ayette dilsel/bağlamsal dayanağı bulunan güçlü ikinci anlam"],
      "rootArabic":"ز ك و",
      "rootTransliteration":"Z-K-W",
-     "rootMeanings":["Arınmak, temizlenmek","Gelişmek, büyümek","Artmak, çoğalmak","Olgunlaşmak","İyileşmek, hayırlı hâle gelmek"],
+     "rootMeanings":["Arınmak, temizlenmek","Gelişmek, büyümek","Artmak, çoğalmak","Olgunlaşmak","İyileşmek, hayırlı hâle gelmek"]
    }
  ]
 }`;
