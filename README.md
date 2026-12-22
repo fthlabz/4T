@@ -7,10 +7,10 @@
 - Türkçe meal: Elmalılı Muhammed Hamdi Yazır'ın özgün Türkçe metni, 6.236 ayetlik yerel JSON arşivi: `data/quran/elmalili_original_tr.json`.
 - Arapça metin ve meal AI ile üretilmez veya yeniden yazılmaz.
 - AI yalnızca kullanıcı bir ayette “Detaylı” seçeneğine bastığında, arşivde kayıt yoksa araştırma üretir.
-- Araştırma ilk üretimden sonra GitHub `research-archive` dalına `research/v21/` altında ayet başına JSON olarak yazılır. v20 kayıtları korunur ve v21 tarafından üzerine yazılmaz. Mevcut kayıtlar create-only mantığıyla korunur; analiz kayıtları uygulamanın `main` dalına yazılmaz.
+- v24 araştırmaları yalnızca GitHub `research-archive` dalındaki `research/v24/` klasörüne ayet başına JSON olarak yazılır ve yalnızca aynı klasörden okunur. v23 ve daha eski sürümlerin kayıtları okunmaz, dönüştürülmez veya üzerine yazılmaz. v24 kayıtları create-only mantığıyla korunur; analiz kayıtları uygulamanın `main` dalına yazılmaz.
 - Aynı ayet için eşzamanlı isteklerde ikinci istek arşiv kaydını bekler ve oluşan kaydı döndürür.
 - Kaynak künyeleri model tarafından doğrulanmış kabul edilmez. Emin olunmayan sayfa/cilt/madde bilgisi üretilmemesi istenir.
-- Manuel düzeltmeler, asıl analiz JSON'unu değiştirmeden `revisions/` altında ayrı JSON dosyaları olarak saklanır.
+- Manuel düzeltmeler, asıl analiz JSON'unu değiştirmeden `research/v24/revisions/` altında ayrı JSON dosyaları olarak saklanır.
 
 ## Akademik kaynak kapsamı — mevcut sınır
 - Mevcut üretim isteğine hedef ayet, aynı surenin yakın beşer ayeti ve Elmalılı karşılaştırma metni verilir.
@@ -32,7 +32,8 @@
 - API genel sınırı IP başına dakikada 60 istektir; eski sayaç girdileri temizlenir.
 - Yeni AI analizleri: IP başına dakikada 3; IP ve servis toplam günlük sınırı `ANALYZE_DAILY_LIMIT` ile ayarlanır (varsayılan 25, üst sınır 50).
 - Günlük sayaçlar tek Render sürecinin belleğinde tutulur; süreç yeniden başladığında sıfırlanır. Kalıcı veya çoklu instance kotası değildir.
-- İstek gövdesi 80 KB, AI tamamlanma çıktısı varsayılan 3.500 token (2.500–5.000 aralığında yapılandırılabilir) ile sınırlandırılır.
+- İstek gövdesi 80 KB, AI tamamlanma çıktısı varsayılan 6.000 token (3.000–8.000 aralığında `AI_MAX_TOKENS` ile yapılandırılabilir) ile sınırlandırılır.
+- Her lafzî kelime kaydında Arapça kök, Latin harfli kök gösterimi, kökün temel anlam alanları ve ayetteki kelimeyle ilişkisi saklanır. Kökü bulunmayan edat/harflerde kök alanı boş bırakılır; kök uydurulmaz.
 - Astra modeli sunucu tarafında engellenmiştir.
 
 ## Render yapılandırması
@@ -49,7 +50,7 @@ Render Environment değişkenleri:
 - `AI_MODEL=gpt-6-luna`
 - `AI_API_KEY`: gizli OpenAI API anahtarı.
 - `ANALYZE_DAILY_LIMIT=25` — isteğe bağlı, toplam günlük analiz üst sınırı.
-- `AI_MAX_TOKENS=3500` — sunucu tarafı üst sınır.
+- `AI_MAX_TOKENS=6000` — varsayılan tamamlanma token sınırı; 3.000–8.000 aralığında.
 
 Gerçek anahtarları GitHub'a veya frontend koduna koymayın. `.env` ve `.env.*` dosyaları Git tarafından yok sayılır; örnek `.env.example` hariç tutulur.
 
