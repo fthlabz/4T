@@ -1,0 +1,61 @@
+{
+  "reference": "7:94",
+  "translation": "Biz hangi yerleşim yerine bir peygamber gönderdiysek, halkını belki yalvarıp yakarırlar diye sıkıntı ve darlığa (yoksulluk ve hastalığa) uğrattık.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَمَا أَرْسَلْنَا",
+      "literalMeaning": "ve göndermedik",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فِي قَرْيَةٍ",
+      "literalMeaning": "bir yerleşim yerine",
+      "alternativeMeanings": [
+        "bir kente"
+      ]
+    },
+    {
+      "arabic": "مِنْ نَبِيٍّ إِلَّا",
+      "literalMeaning": "hiçbir peygamber ... olmaksızın",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "أَخَذْنَا",
+      "literalMeaning": "yakaladık",
+      "alternativeMeanings": [
+        "uğrattık"
+      ]
+    },
+    {
+      "arabic": "أَهْلَهَا",
+      "literalMeaning": "onun halkını",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "بِالْبَأْسَاءِ وَالضَّرَّاءِ",
+      "literalMeaning": "sıkıntı ve darlıkla",
+      "alternativeMeanings": [
+        "yoksulluk ve hastalıkla"
+      ]
+    },
+    {
+      "arabic": "لَعَلَّهُمْ",
+      "literalMeaning": "belki onlar",
+      "alternativeMeanings": [
+        "umulur ki onlar"
+      ]
+    },
+    {
+      "arabic": "يَضَّرَّعُونَ",
+      "literalMeaning": "yalvarıp yakarırlar",
+      "alternativeMeanings": [
+        "alçakgönüllülükle yakarırlar"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-14-v23",
+  "arabic": "‏‏‏ ‏‏‏‏‏‏ ‏ ‏‏‏‏ ‏‏ ‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-22T22:25:34.262Z"
+}
