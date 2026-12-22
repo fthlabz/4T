@@ -1,0 +1,485 @@
+{
+  "reference": "7:157",
+  "translation": "Onlar, yanlarındaki Tevrat ve İncil’de yazılı buldukları elçiye, o ümmî peygambere (okuma yazma bilmeyen peygambere) uyarlar. O, kendilerine ma‘rûfu (iyiliği, doğru kabul edileni) emreder, münkerden (yadırganan kötülükten) alıkoyar; temiz ve hoş şeyleri onlara helâl kılar, pis ve kötü şeyleri haram kılar; üzerlerindeki ağır yükü ve kendilerini bağlayan zincirleri kaldırır. Ona iman eden, ona hürmet edip destek olan ve onunla birlikte indirilen nura uyanlar var ya, işte kurtuluşa erenler onlardır.",
+  "wordAnalysis": [
+    {
+      "arabic": "الذين",
+      "literalMeaning": "…-en kimseler; onlar ki",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يتبعون",
+      "literalMeaning": "uyarlar, izlerler",
+      "alternativeMeanings": [],
+      "rootArabic": "ت ب ع",
+      "rootTransliteration": "T-B-ʿ",
+      "rootMeanings": [
+        "Ardından gelmek",
+        "İzlemek, peşinden gitmek",
+        "Bir şeye tâbi olmak"
+      ]
+    },
+    {
+      "arabic": "الرسول",
+      "literalMeaning": "elçi",
+      "alternativeMeanings": [],
+      "rootArabic": "ر س ل",
+      "rootTransliteration": "R-S-L",
+      "rootMeanings": [
+        "Göndermek, yollamak",
+        "Birini veya bir şeyi gönderme"
+      ]
+    },
+    {
+      "arabic": "النبي",
+      "literalMeaning": "peygamber",
+      "alternativeMeanings": [],
+      "rootArabic": "ن ب أ",
+      "rootTransliteration": "N-B-ʾ",
+      "rootMeanings": [
+        "Haber",
+        "Önemli haber bildirmek"
+      ]
+    },
+    {
+      "arabic": "الأمي",
+      "literalMeaning": "ümmî",
+      "alternativeMeanings": [
+        "Okuma yazma bilmeyen"
+      ],
+      "rootArabic": "أ م م",
+      "rootTransliteration": "ʾ-M-M",
+      "rootMeanings": [
+        "Anne",
+        "Asıl veya kaynak",
+        "Topluluk",
+        "Yönelmek, amaç edinmek"
+      ]
+    },
+    {
+      "arabic": "الذي",
+      "literalMeaning": "ki o; …-dığı kimse",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يجدونه",
+      "literalMeaning": "onu bulurlar",
+      "alternativeMeanings": [
+        "Onu görür, tespit ederler"
+      ],
+      "rootArabic": "و ج د",
+      "rootTransliteration": "W-J-D",
+      "rootMeanings": [
+        "Bulmak",
+        "Varlığını fark etmek",
+        "Bir hâli veya duyguyu yaşamak"
+      ]
+    },
+    {
+      "arabic": "مكتوبا",
+      "literalMeaning": "yazılmış",
+      "alternativeMeanings": [
+        "Kayda geçirilmiş"
+      ],
+      "rootArabic": "ك ت ب",
+      "rootTransliteration": "K-T-B",
+      "rootMeanings": [
+        "Yazmak",
+        "Yazıyla kaydetmek",
+        "Yazmak veya hükme bağlamak"
+      ]
+    },
+    {
+      "arabic": "عندهم",
+      "literalMeaning": "yanlarında; nezdlerinde",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "في",
+      "literalMeaning": "-de, -da; içinde",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "التوراة",
+      "literalMeaning": "Tevrat",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "والإنجيل",
+      "literalMeaning": "ve İncil",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يأمرهم",
+      "literalMeaning": "onlara emreder",
+      "alternativeMeanings": [],
+      "rootArabic": "أ م ر",
+      "rootTransliteration": "ʾ-M-R",
+      "rootMeanings": [
+        "Emretmek",
+        "Buyurmak",
+        "Bir işi veya durumu yönetmek"
+      ]
+    },
+    {
+      "arabic": "بالمعروف",
+      "literalMeaning": "ma‘rûfu; iyi ve doğru kabul edileni",
+      "alternativeMeanings": [
+        "İyilik",
+        "Uygun ve makul kabul edilen"
+      ],
+      "rootArabic": "ع ر ف",
+      "rootTransliteration": "ʿ-R-F",
+      "rootMeanings": [
+        "Bilmek",
+        "Tanımak, ayırt etmek",
+        "Bilinen ve tanınan olmak"
+      ]
+    },
+    {
+      "arabic": "وينهاهم",
+      "literalMeaning": "ve onları alıkoyar, yasaklar",
+      "alternativeMeanings": [],
+      "rootArabic": "ن ه ي",
+      "rootTransliteration": "N-H-Y",
+      "rootMeanings": [
+        "Son, sınır",
+        "Bir şeyin sonuna ulaşmak",
+        "Yasaklamak, alıkoymak"
+      ]
+    },
+    {
+      "arabic": "عن",
+      "literalMeaning": "-den, -dan; …-den uzak",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "المنكر",
+      "literalMeaning": "münker; yadırganan, reddedilen şey",
+      "alternativeMeanings": [
+        "Kötü görülen"
+      ],
+      "rootArabic": "ن ك ر",
+      "rootTransliteration": "N-K-R",
+      "rootMeanings": [
+        "Bilinmez olmak",
+        "Tanımamak",
+        "Yadırgamak veya reddetmek"
+      ]
+    },
+    {
+      "arabic": "ويحل",
+      "literalMeaning": "ve helâl kılar",
+      "alternativeMeanings": [],
+      "rootArabic": "ح ل ل",
+      "rootTransliteration": "Ḥ-L-L",
+      "rootMeanings": [
+        "Bir bağın çözülmesi",
+        "Serbest veya helâl olmak",
+        "Bir yere konup yerleşmek"
+      ]
+    },
+    {
+      "arabic": "لهم",
+      "literalMeaning": "onlara",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الطيبات",
+      "literalMeaning": "temiz ve hoş şeyler",
+      "alternativeMeanings": [
+        "İyi ve güzel şeyler"
+      ],
+      "rootArabic": "ط ي ب",
+      "rootTransliteration": "Ṭ-Y-B",
+      "rootMeanings": [
+        "Güzel ve hoş olmak",
+        "Temiz ve iyi olmak",
+        "Hoş kokulu olmak"
+      ]
+    },
+    {
+      "arabic": "ويحرم",
+      "literalMeaning": "ve haram kılar",
+      "alternativeMeanings": [
+        "Yasaklar"
+      ],
+      "rootArabic": "ح ر م",
+      "rootTransliteration": "Ḥ-R-M",
+      "rootMeanings": [
+        "Yasaklamak",
+        "Dokunulmaz veya kutsal kılmak",
+        "Engellemek, mahrum bırakmak"
+      ]
+    },
+    {
+      "arabic": "عليهم",
+      "literalMeaning": "onlara; üzerlerine",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الخبائث",
+      "literalMeaning": "pis ve kötü şeyler",
+      "alternativeMeanings": [
+        "Murdar şeyler"
+      ],
+      "rootArabic": "خ ب ث",
+      "rootTransliteration": "Kh-B-Th",
+      "rootMeanings": [
+        "Kötü ve çirkin olmak",
+        "Pis veya bozulmuş olmak",
+        "Değersiz ve zararlı olmak"
+      ]
+    },
+    {
+      "arabic": "ويضع",
+      "literalMeaning": "ve kaldırır; indirir",
+      "alternativeMeanings": [
+        "Üzerlerinden alır"
+      ],
+      "rootArabic": "و ض ع",
+      "rootTransliteration": "W-Ḍ-ʿ",
+      "rootMeanings": [
+        "Koymak, yerleştirmek",
+        "Aşağı indirmek",
+        "Bırakmak veya kaldırmak"
+      ]
+    },
+    {
+      "arabic": "عنهم",
+      "literalMeaning": "onlardan; üzerlerinden",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "إصرهم",
+      "literalMeaning": "onların ağır yükünü",
+      "alternativeMeanings": [
+        "Bağlayıcı yükümlülüklerini"
+      ],
+      "rootArabic": "أ ص ر",
+      "rootTransliteration": "ʾ-Ṣ-R",
+      "rootMeanings": [
+        "Bağlamak, sıkıca tutmak",
+        "Engellemek veya alıkoymak",
+        "Ağır yük"
+      ]
+    },
+    {
+      "arabic": "والأغلال",
+      "literalMeaning": "ve zincirleri, bukağıları",
+      "alternativeMeanings": [],
+      "rootArabic": "غ ل ل",
+      "rootTransliteration": "Gh-L-L",
+      "rootMeanings": [
+        "Boyna veya ele geçirilen bağ",
+        "Zincir ve bukağı",
+        "Bir şeyin içine sızıp girmek"
+      ]
+    },
+    {
+      "arabic": "التي",
+      "literalMeaning": "ki onlar; …-en",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "كانت",
+      "literalMeaning": "olmuştu; bulunuyordu",
+      "alternativeMeanings": [],
+      "rootArabic": "ك و ن",
+      "rootTransliteration": "K-W-N",
+      "rootMeanings": [
+        "Olmak",
+        "Var olmak",
+        "Meydana gelmek"
+      ]
+    },
+    {
+      "arabic": "عليهم",
+      "literalMeaning": "üzerlerinde",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "فالذين",
+      "literalMeaning": "artık o kimseler ki; işte …-enler",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "آمنوا",
+      "literalMeaning": "iman ettiler",
+      "alternativeMeanings": [
+        "Güvendiler"
+      ],
+      "rootArabic": "أ م ن",
+      "rootTransliteration": "ʾ-M-N",
+      "rootMeanings": [
+        "Güvende olmak",
+        "Güvenmek",
+        "İnanmak ve güvence vermek"
+      ]
+    },
+    {
+      "arabic": "به",
+      "literalMeaning": "ona",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "وعزروه",
+      "literalMeaning": "ve ona hürmet ettiler",
+      "alternativeMeanings": [
+        "Ona destek oldular",
+        "Onu güçlendirdiler"
+      ],
+      "rootArabic": "ع ز ر",
+      "rootTransliteration": "ʿ-Z-R",
+      "rootMeanings": [
+        "Engellemek veya alıkoymak",
+        "Desteklemek ve güçlendirmek",
+        "Hürmet etmek"
+      ]
+    },
+    {
+      "arabic": "ونصروه",
+      "literalMeaning": "ve ona yardım ettiler",
+      "alternativeMeanings": [
+        "Onu desteklediler"
+      ],
+      "rootArabic": "ن ص ر",
+      "rootTransliteration": "N-Ṣ-R",
+      "rootMeanings": [
+        "Yardım etmek",
+        "Desteklemek",
+        "Zafere ulaştırmak"
+      ]
+    },
+    {
+      "arabic": "واتبعوا",
+      "literalMeaning": "ve uydular, izlediler",
+      "alternativeMeanings": [],
+      "rootArabic": "ت ب ع",
+      "rootTransliteration": "T-B-ʿ",
+      "rootMeanings": [
+        "Ardından gelmek",
+        "İzlemek, peşinden gitmek",
+        "Bir şeye tâbi olmak"
+      ]
+    },
+    {
+      "arabic": "النور",
+      "literalMeaning": "nur; ışık",
+      "alternativeMeanings": [],
+      "rootArabic": "ن و ر",
+      "rootTransliteration": "N-W-R",
+      "rootMeanings": [
+        "Işık saçmak",
+        "Aydınlık",
+        "Açığa çıkmak ve görünür olmak"
+      ]
+    },
+    {
+      "arabic": "الذي",
+      "literalMeaning": "ki o; …-dığı",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أنزل",
+      "literalMeaning": "indirdi",
+      "alternativeMeanings": [],
+      "rootArabic": "ن ز ل",
+      "rootTransliteration": "N-Z-L",
+      "rootMeanings": [
+        "İnmek",
+        "Konaklamak, yerleşmek",
+        "Bir şeyi indirmek"
+      ]
+    },
+    {
+      "arabic": "معه",
+      "literalMeaning": "onunla birlikte",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أولئك",
+      "literalMeaning": "işte onlar",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "هم",
+      "literalMeaning": "onlar",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "المفلحون",
+      "literalMeaning": "kurtuluşa erenler",
+      "alternativeMeanings": [
+        "Başarıya ulaşanlar"
+      ],
+      "rootArabic": "ف ل ح",
+      "rootTransliteration": "F-L-Ḥ",
+      "rootMeanings": [
+        "Yarmak, yarıp açmak",
+        "Toprağı işlemek",
+        "Başarıya ve kurtuluşa erişmek"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "الذين يتبعون الرسول النبي الأمي الذي يجدونه مكتوبا عندهم في التوراة والإنجيل يأمرهم بالمعروف وينهاهم عن المنكر ويحل لهم الطيبات ويحرم عليهم الخبائث ويضع عنهم إصرهم والأغلال التي كانت عليهم فالذين آمنوا به وعزروه ونصروه واتبعوا النور الذي أنزل معه أولئك هم المفلحون",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-22T23:45:41.636Z"
+}
