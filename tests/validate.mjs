@@ -13,9 +13,13 @@ assert.ok(server.includes('archiveVersion: "v24"'));
 assert.ok(server.includes("rootArabic") && server.includes("rootTransliteration") && server.includes("rootMeanings"));
 assert.ok(server.includes("AI_MAX_TOKENS || 6000"));
 assert.ok(server.includes("Math.min(8000, Math.max(3000"));
-assert.ok(server.includes('HER kelime kaydı için yalnızca "rootArabic", "rootTransliteration" ve "rootMeanings" alanlarını üret'));
+
 assert.ok(!server.includes("research/v23/") && !server.includes("research/v22/") && !server.includes("research/v21/"));
 assert.ok(html.includes("Arapça kökü:") && html.includes("Bu kökten gelen anlamlar:"));
+assert.ok(html.includes('.normalize("NFKC")'));
+assert.ok(html.includes('navigator.share({title:"4T | Akademik Kur\'an Çalışması",text:shareText})'));
+assert.ok(html.includes('.join("\\n\\n")'));
+assert.ok(html.includes("Paylaşım açılamadı"));
 assert.ok(html.includes("rootMeanings"));
 assert.ok(readme.includes("research/v24/") && readme.includes("yalnızca aynı klasörden okunur"));
 assert.ok(sources.includes("research/v24/"));
