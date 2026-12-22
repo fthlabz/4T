@@ -33,7 +33,7 @@
 - Yeni AI analizleri: IP başına dakikada 3; IP ve servis toplam günlük sınırı `ANALYZE_DAILY_LIMIT` ile ayarlanır (varsayılan 25, üst sınır 50).
 - Günlük sayaçlar tek Render sürecinin belleğinde tutulur; süreç yeniden başladığında sıfırlanır. Kalıcı veya çoklu instance kotası değildir.
 - İstek gövdesi 80 KB, AI tamamlanma çıktısı varsayılan 6.000 token (3.000–8.000 aralığında `AI_MAX_TOKENS` ile yapılandırılabilir) ile sınırlandırılır.
-- Her lafzî kelime kaydında Arapça kök, Latin harfli kök gösterimi, kökün temel anlam alanları ve ayetteki kelimeyle ilişkisi saklanır. Kökü bulunmayan edat/harflerde kök alanı boş bırakılır; kök uydurulmaz.
+- Her lafzî kelime kaydında Arapça kök, Latin harfli kök gösterimi ve kökün temel anlam alanları saklanır. Ekranda yalnızca kök ve anlam listesi gösterilir; mevcut meal ve lafzî karşılıklar korunur. Kökü bulunmayan edat/harflerde kök alanı boş bırakılır; kök uydurulmaz.
 - Astra modeli sunucu tarafında engellenmiştir.
 
 ## Render yapılandırması
