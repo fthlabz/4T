@@ -423,6 +423,7 @@
           const meaning=document.createElement("td");meaning.className="lexical-meaning";
           const meanings=[String(entry.literalMeaning||"").trim(),...(Array.isArray(entry.alternativeMeanings)?entry.alternativeMeanings.map(String):[])].filter(Boolean);
           const literal=document.createElement("div");literal.className="lexical-literal";literal.textContent=meanings.join(" / ");meaning.append(literal);
+          if(entry.rootArabic||entry.rootMeanings?.length){
             const root=document.createElement("div");root.className="lexical-root";
             const rootName=document.createElement("div");rootName.className="lexical-root-name";rootName.textContent=entry.rootArabic?("Arapça kökü: "+entry.rootArabic+(entry.rootTransliteration?" ("+entry.rootTransliteration+")":"")):"Arapça kökü: bulunmuyor";root.append(rootName);
             if(Array.isArray(entry.rootMeanings)&&entry.rootMeanings.length){
