@@ -1,0 +1,80 @@
+{
+  "reference": "7:96",
+  "translation": "O ülkelerin halkı iman edip sakınsalardı, üzerlerine gökten ve yerden bereketler mutlaka açardık. Fakat yalanladılar; biz de onları işlemekte oldukları (kazandıkları) şeyler yüzünden yakaladık.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَلَوْ أَنَّ",
+      "literalMeaning": "Eğer ... olsaydı",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "أَهْلَ الْقُرَى",
+      "literalMeaning": "ülkelerin halkı",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "آمَنُوا",
+      "literalMeaning": "iman ettiler",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَاتَّقَوْا",
+      "literalMeaning": "ve sakındılar",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "لَفَتَحْنَا",
+      "literalMeaning": "elbette açardık",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "عَلَيْهِمْ",
+      "literalMeaning": "üzerlerine",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "بَرَكَاتٍ",
+      "literalMeaning": "bereketler",
+      "alternativeMeanings": [
+        "bolluklar"
+      ]
+    },
+    {
+      "arabic": "مِنَ السَّمَاءِ وَالْأَرْضِ",
+      "literalMeaning": "gökten ve yerden",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَلَكِنْ",
+      "literalMeaning": "fakat",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "كَذَّبُوا",
+      "literalMeaning": "yalanladılar",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فَأَخَذْنَاهُمْ",
+      "literalMeaning": "biz de onları yakaladık",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "بِمَا",
+      "literalMeaning": "… şeyler yüzünden",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "كَانُوا يَكْسِبُونَ",
+      "literalMeaning": "işlemekte oldukları",
+      "alternativeMeanings": [
+        "kazandıkları"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-14-v23",
+  "arabic": "‏‏‏ ‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-22T22:26:59.361Z"
+}
