@@ -552,7 +552,11 @@ YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
     if (error.status === 409 && reference) {
       try {
         const completed = await readArchive(reference);
-        if (completed) return res.json({ source: "archive", document: completed });
+        if (completed) {
+          const sourceVerse = await getSourceVerse(reference);
+          completed.arabicEmlaey = sourceVerse.aya_text_emlaey;
+          return res.json({ source: "archive", document: completed });
+        }
       } catch {}
     }
     res.status(error.status || 502).json({
