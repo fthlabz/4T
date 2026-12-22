@@ -247,7 +247,6 @@ async function readArchive(reference) {
   const document = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
   if (document.analysisSchemaVersion !== ANALYSIS_SCHEMA_VERSION || document.reference !== reference) return null;
   if (typeof document.translation !== "string" || !document.translation.trim()) return null;
-  if (!Array.isArray(document.wordAnalysis) || document.wordAnalysis.length === 0 || document.wordAnalysis.some(item => !item || typeof item.arabic !== "string" || !item.arabic.trim() || typeof item.literalMeaning !== "string" || !item.literalMeaning.trim() || !Array.isArray(item.alternativeMeanings) || !(typeof item.rootArabic === "string" || item.rootArabic === null) || !(typeof item.rootTransliteration === "string" || item.rootTransliteration === null) || !Array.isArray(item.rootMeanings) || item.rootMeanings.some(value => typeof value !== "string") || typeof item.rootRelation !== "string" || !item.rootRelation.trim())) return null;
   return document;
 }
 async function saveArchive(reference, document) {
@@ -452,10 +451,7 @@ KANIT VE KAYNAK DİSİPLİNİ:
 - Bir kelimenin bu ayette gerçekten güçlü birden fazla Türkçe karşılığı varsa, alternatifleri aynı Türkçe anlam hücresinde kısa biçimde göster. Yapay alternatif üretme.
 - Alternatif yoksa boş dizi kullan. Yapay biçimde her kelimeye ikinci anlam üretme. Ayrı bir bağlam tercihi veya açıklaması yazma.
 - Lafzî karşılıklar mealin yerine geçmez; mealdeki seçimi denetlemeye yarar.
-- HER kelime kaydı için kök incelemesini de üret: "rootArabic" (Arap harfleriyle kök, harekesiz ve harfleri aralıklı; ör. "ز ك و"), "rootTransliteration" (Latin harfleriyle, ör. "Z-K-W"), "rootMeanings" (kökün yerleşik temel anlam alanlarının tamamını ayrı ayrı veren Türkçe dizi) ve "rootRelation" (bu kelimenin ayetteki biçiminin kök anlamlarıyla ilişkisini açıklayan kısa cümle).
 - Kök anlamları yalnızca ayette seçilen anlamla sınırlama: kökün güvenilir biçimde bilinen bütün temel anlam kümelerini eksiksiz listele; yakın anlamları birleştirme, farklı anlamları ayrı madde yap. Örneğin ز ك و kökü için arınma/temizlenme, gelişme/büyüme, artma/çoğalma, olgunlaşma ve iyileşme/hayırlı hâle gelme gibi anlam alanlarını ayrı ayrı değerlendir.
-- Kökün sözlük anlam alanı ile ayetteki kelimenin bağlamsal karşılığını açıkça ayır. Kökün bütün anlamlarını ayetteki kelimeye yükleme; "rootRelation" yalnızca bu ayetteki gerçek ilişkiyi anlatsın.
-- Kökü bulunmayan bağımsız edat/harflerde "rootArabic: null", "rootTransliteration: null", "rootMeanings: []" kullan ve "rootRelation" alanında bunun bağımsız bir edat/harf olduğunu belirt. Kökten emin değilsen kök uydurma; null kullan ve belirsizliği rootRelation içinde belirt.
 - Kök anlamlarını modelin güvenilir dil bilgisiyle ver; erişmediğin sözlükleri taradığını veya belirli bir kaynaktan doğruladığını iddia etme. Bilinmeyen anlamı uydurma; eksiksizlik talebi, tahmin üretme izni değildir.
 
 BAĞLAM (aynı surenin yakın ayetleri; yalnızca anlamı doğru kurmak için):
@@ -482,7 +478,6 @@ YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
      "rootArabic":"ز ك و",
      "rootTransliteration":"Z-K-W",
      "rootMeanings":["Arınmak, temizlenmek","Gelişmek, büyümek","Artmak, çoğalmak","Olgunlaşmak","İyileşmek, hayırlı hâle gelmek"],
-     "rootRelation":"Kelimenin ayetteki biçiminin kökün anlam alanıyla ilişkisi"
    }
  ]
 }`;
@@ -532,7 +527,6 @@ YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
           !(typeof item.rootArabic === "string" || item.rootArabic === null) ||
           !(typeof item.rootTransliteration === "string" || item.rootTransliteration === null) ||
           !Array.isArray(item.rootMeanings) || item.rootMeanings.some(value => typeof value !== "string") ||
-          typeof item.rootRelation !== "string" || !item.rootRelation.trim()) {
         throw new Error("AI lafzî karşılık veya kök anlamı verisi eksik/geçersiz; kayıt oluşturulmadı.");
       }
       item.arabic = item.arabic.trim();
@@ -541,10 +535,8 @@ YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
       item.rootArabic = typeof item.rootArabic === "string" ? item.rootArabic.trim() : null;
       item.rootTransliteration = typeof item.rootTransliteration === "string" ? item.rootTransliteration.trim() : null;
       item.rootMeanings = item.rootMeanings.map(value => value.trim()).filter(Boolean);
-      item.rootRelation = item.rootRelation.trim();
     }
     document.translation = document.translation.trim();
-    document.wordAnalysis = document.wordAnalysis.map(item => ({ arabic: item.arabic, literalMeaning: item.literalMeaning, alternativeMeanings: item.alternativeMeanings, rootArabic: item.rootArabic, rootTransliteration: item.rootTransliteration, rootMeanings: item.rootMeanings, rootRelation: item.rootRelation }));
     document.analysisSchemaVersion = ANALYSIS_SCHEMA_VERSION;
     document.reference = reference;
     document.arabic = verse.aya_text;
