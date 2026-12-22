@@ -1,0 +1,75 @@
+{
+  "reference": "41:10",
+  "translation": "Yeryüzüne, üzerinde yükselen sağlam dağlar yerleştirdi; orayı bereketli kıldı ve orada rızıklarını, soranlar için eşit (tam ve eksiksiz) biçimde, toplam dört günde takdir etti.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَجَعَلَ",
+      "literalMeaning": "ve yerleştirdi",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فِيهَا",
+      "literalMeaning": "onda, orada",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "رَوَاسِيَ",
+      "literalMeaning": "sağlam, yerleşik dağlar",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "مِنْ فَوْقِهَا",
+      "literalMeaning": "onun üstünde",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَبَارَكَ",
+      "literalMeaning": "ve bereketli kıldı",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فِيهَا",
+      "literalMeaning": "onda, orada",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَقَدَّرَ",
+      "literalMeaning": "ve takdir etti, ölçüsünü belirledi",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فِيهَا",
+      "literalMeaning": "onda, orada",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "أَقْوَاتَهَا",
+      "literalMeaning": "onun rızıklarını",
+      "alternativeMeanings": [
+        "besinlerini"
+      ]
+    },
+    {
+      "arabic": "فِي أَرْبَعَةِ أَيَّامٍ",
+      "literalMeaning": "dört günde",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "سَوَاءً",
+      "literalMeaning": "eşit biçimde",
+      "alternativeMeanings": [
+        "tam ve eksiksiz olarak"
+      ]
+    },
+    {
+      "arabic": "لِلسَّائِلِينَ",
+      "literalMeaning": "soranlar için",
+      "alternativeMeanings": []
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-14-v23",
+  "arabic": "‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏‏ ‏",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-22T22:03:52.703Z"
+}
