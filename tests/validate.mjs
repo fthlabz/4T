@@ -21,7 +21,7 @@ assert.ok(readme.includes("research/v24/") && readme.includes("yalnızca aynı k
 assert.ok(sources.includes("research/v24/"));
 assert.ok(!(readme + sources).includes("research/v23/") && !(readme + sources).includes("research/v22/") && !(readme + sources).includes("research/v21/"));
 
-const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)];
+const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
 assert.ok(scripts.length > 0, "index.html must contain its application script");
 for (const [index, match] of scripts.entries()) {
   new vm.Script(match[1], { filename: "index-inline-" + index + ".js" });
