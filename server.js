@@ -12,8 +12,8 @@ const ANALYZE_DAILY_LIMIT = Math.min(50, Math.max(1, Number(process.env.ANALYZE_
 const AI_BASE_URL = (process.env.AI_BASE_URL || "").replace(/\/$/, "");
 const AI_MODEL = process.env.AI_MODEL || "";
 const AI_MODEL_BLOCKED = /astra/i.test(AI_MODEL);
-const MAX_TOKENS = Math.min(5000, Math.max(2500, Number(process.env.AI_MAX_TOKENS || 3500)));
-const ANALYSIS_SCHEMA_VERSION = "2026-12-14-v23";
+const MAX_TOKENS = Math.min(8000, Math.max(3000, Number(process.env.AI_MAX_TOKENS || 6000)));
+const ANALYSIS_SCHEMA_VERSION = "2026-12-23-v24";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KFGQPC_COMMIT = "25f2f8886d6ad0b47190f252d9d7fb1e296f3231";
 const KFGQPC_ARCHIVE_PATH = path.join(__dirname, "data", "quran", "hafs_smart_v8.json");
@@ -214,7 +214,7 @@ function replaceForbiddenTerm(value) {
 }
 function archivePath(reference) {
   const [surah, ayah] = reference.split(":").map(Number);
-  return `research/v23/${surah}-${ayah}.json`;
+  return `research/v24/${surah}-${ayah}.json`;
 }
 async function githubRequest(url, options = {}) {
   const token = process.env.GITHUB_TOKEN;
@@ -242,12 +242,12 @@ async function readArchive(reference) {
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const response = await fetch(url, { headers });
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`v22 çeviri arşivi okunamadı (GitHub ${response.status}).`);
+  if (!response.ok) throw new Error(`v24 çeviri arşivi okunamadı (GitHub ${response.status}).`);
   const file = await response.json();
   const document = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
   if (document.analysisSchemaVersion !== ANALYSIS_SCHEMA_VERSION || document.reference !== reference) return null;
   if (typeof document.translation !== "string" || !document.translation.trim()) return null;
-  if (!Array.isArray(document.wordAnalysis) || document.wordAnalysis.length === 0 || document.wordAnalysis.some(item => !item || typeof item.arabic !== "string" || !item.arabic.trim() || typeof item.literalMeaning !== "string" || !item.literalMeaning.trim() || !Array.isArray(item.alternativeMeanings))) return null;
+  if (!Array.isArray(document.wordAnalysis) || document.wordAnalysis.length === 0 || document.wordAnalysis.some(item => !item || typeof item.arabic !== "string" || !item.arabic.trim() || typeof item.literalMeaning !== "string" || !item.literalMeaning.trim() || !Array.isArray(item.alternativeMeanings) || !(typeof item.rootArabic === "string" || item.rootArabic === null) || !(typeof item.rootTransliteration === "string" || item.rootTransliteration === null) || !Array.isArray(item.rootMeanings) || item.rootMeanings.some(value => typeof value !== "string"))) return null;
   return document;
 }
 async function saveArchive(reference, document) {
@@ -255,13 +255,13 @@ async function saveArchive(reference, document) {
   const headers = { Accept: "application/vnd.github+json", Authorization: `Bearer ${process.env.GITHUB_TOKEN}` };
   const existing = await fetch(`${url}?ref=${encodeURIComponent(ARCHIVE_BRANCH)}`, { headers });
   if (existing.ok) {
-    const error = new Error("Bu ayetin v22 akademik çevirisi zaten mevcut; hiçbir kayıt üzerine yazılmadı.");
+    const error = new Error("Bu ayetin v24 akademik çevirisi zaten mevcut; hiçbir kayıt üzerine yazılmadı.");
     error.status = 409;
     throw error;
   }
-  if (existing.status !== 404) throw new Error("v22 arşivinde mevcut kayıt kontrol edilemedi.");
+  if (existing.status !== 404) throw new Error("v24 arşivinde mevcut kayıt kontrol edilemedi.");
   const body = {
-    message: `Write v22 academic Quran translation ${reference}`,
+    message: `Write v24 academic Quran translation ${reference}`,
     content: Buffer.from(JSON.stringify(document, null, 2), "utf8").toString("base64"),
     branch: ARCHIVE_BRANCH
   };
@@ -271,7 +271,7 @@ async function saveArchive(reference, document) {
 async function saveRevision(reference, revision) {
   const [surah, ayah] = reference.split(":").map(Number);
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const revisionPath = `revisions/${surah}/${ayah}/${timestamp}.json`;
+  const revisionPath = `research/v24/revisions/${surah}/${ayah}/${timestamp}.json`;
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${revisionPath}`;
   await githubRequest(url, {
     method: "PUT",
@@ -292,7 +292,8 @@ app.get("/api/health", (_req, res) => {
     source: "Local KFGQPC Hafs Smart archive",
     archiveConfigured: Boolean(process.env.GITHUB_TOKEN),
     analysisConfigured: Boolean(AI_BASE_URL && AI_MODEL && !AI_MODEL_BLOCKED && process.env.AI_API_KEY),
-    archiveBranch: ARCHIVE_BRANCH
+    archiveBranch: ARCHIVE_BRANCH,
+    archiveVersion: "v24"
   });
 });
 app.get("/api/source/:reference", async (req, res) => {
@@ -363,14 +364,14 @@ app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
     if (!AI_BASE_URL || !AI_MODEL || !process.env.AI_API_KEY) return res.status(503).json({ error: "AI sağlayıcısı henüz yapılandırılmadı." });
 
     const elmaliliCurrent = await getElmaliliAyah(verse.sura_no, verse.aya_no).catch(() => "");
-    const prompt = `4T v23 için verilen tek ayetin akademik temelli, doğal, eksiksiz ve Arapça metne sadık Türkçe çevirisini üret.
+    const prompt = `4T v24 için verilen tek ayetin akademik temelli, doğal, eksiksiz ve Arapça metne sadık Türkçe çevirisini üret.
 Görevin: Hafs rivayetine göre verilen Arapça ayeti, aşağıdaki dilbilimsel ve bağlamsal denetimlerden geçirerek Türkçeye çevir.
-Yalnızca iki veri üret: (1) nihai Türkçe akademik meal, (2) ayetteki anlamlı Arapça kelime/ifade birimleri ve kısa lafzî karşılıkları. Lafzî bölüm iki sütunlu tabloda gösterilir. Meal içinde, anlamı gerçekten etkileyen güçlü alternatifleri ilgili ifadenin hemen yanında kısa parantezle belirt. Parantez kullanımı serbesttir; gerektiğinde zorunludur. Parantezsiz çıktı şartı yoktur. Okunuş aktarımı, transliterasyon, açıklama metni, tefsir, kaynakça veya uzun analiz üretme.
+Yalnızca üç veri katmanı üret: (1) nihai Türkçe akademik meal, (2) ayetteki her anlamlı Arapça kelime/ifade biriminin lafzî karşılığı, (3) her kelimenin Arapça kökü ve kökün temel anlam alanı. Lafzî karşılık ile kök incelemesini birbirine karıştırma. Meal içinde, anlamı gerçekten etkileyen güçlü alternatifleri ilgili ifadenin hemen yanında kısa parantezle belirt. Parantez kullanımı serbesttir; gerektiğinde zorunludur. Parantezsiz çıktı şartı yoktur. Uzun tefsir, kaynakça veya ayet dışı açıklama üretme.
 
 METODOLOJİ — ÇEVİRİDEN ÖNCE ARKA PLANDA UYGULA:
 
 1. LEXİKOLOJİ VE KELİME BİÇİMİ
-- Her anlam taşıyan kelimenin kökünü, türemiş biçimini, veznini/kalıbını ve cümledeki görevini değerlendir.
+- Her anlam taşıyan kelimenin kökünü, türemiş biçimini, veznini/kalıbını ve cümledeki görevini değerlendir. Her kelime için kök harflerini ayrı ayrı belirle; kök ile türemiş kelimenin ayetteki biçimini karıştırma.
 - Kökün sözlükteki genel anlamını, türemiş kelimenin kullanımını ve bu ayetteki bağlamsal anlamı birbirinden ayır. Kök anlamını doğrudan ayete yükleme.
 - Bir kelimenin anlam alanını belirle; bağlamın desteklemediği sözlük anlamlarını çeviriye taşıma.
 - İsim, fiil, masdar, ism-i fail/meful ve diğer türemiş biçimlerin anlam farklarını gözet.
@@ -451,6 +452,8 @@ KANIT VE KAYNAK DİSİPLİNİ:
 - Bir kelimenin bu ayette gerçekten güçlü birden fazla Türkçe karşılığı varsa, alternatifleri aynı Türkçe anlam hücresinde kısa biçimde göster. Yapay alternatif üretme.
 - Alternatif yoksa boş dizi kullan. Yapay biçimde her kelimeye ikinci anlam üretme. Ayrı bir bağlam tercihi veya açıklaması yazma.
 - Lafzî karşılıklar mealin yerine geçmez; mealdeki seçimi denetlemeye yarar.
+- Kök anlamları yalnızca ayette seçilen anlamla sınırlama: kökün güvenilir biçimde bilinen bütün temel anlam kümelerini eksiksiz listele; yakın anlamları birleştirme, farklı anlamları ayrı madde yap. Örneğin ز ك و kökü için arınma/temizlenme, gelişme/büyüme, artma/çoğalma, olgunlaşma ve iyileşme/hayırlı hâle gelme gibi anlam alanlarını ayrı ayrı değerlendir.
+- Kök anlamlarını modelin güvenilir dil bilgisiyle ver; erişmediğin sözlükleri taradığını veya belirli bir kaynaktan doğruladığını iddia etme. Bilinmeyen anlamı uydurma; eksiksizlik talebi, tahmin üretme izni değildir.
 
 BAĞLAM (aynı surenin yakın ayetleri; yalnızca anlamı doğru kurmak için):
 ${JSON.stringify(contextVerses)}
@@ -472,7 +475,10 @@ YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
    {
      "arabic":"Ayet içindeki Arapça kelime veya kısa ifade",
      "literalMeaning":"Lafzî temel karşılık",
-     "alternativeMeanings":["Bu ayette dilsel/bağlamsal dayanağı bulunan güçlü ikinci anlam"]
+     "alternativeMeanings":["Bu ayette dilsel/bağlamsal dayanağı bulunan güçlü ikinci anlam"],
+     "rootArabic":"ز ك و",
+     "rootTransliteration":"Z-K-W",
+     "rootMeanings":["Arınmak, temizlenmek","Gelişmek, büyümek","Artmak, çoğalmak","Olgunlaşmak","İyileşmek, hayırlı hâle gelmek"]
    }
  ]
 }`;
@@ -518,15 +524,20 @@ YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
           typeof item.arabic !== "string" || !item.arabic.trim() ||
           typeof item.literalMeaning !== "string" || !item.literalMeaning.trim() ||
           !Array.isArray(item.alternativeMeanings) ||
-          item.alternativeMeanings.some(value => typeof value !== "string")) {
-        throw new Error("AI lafzî karşılık verisi eksik veya geçersiz; kayıt oluşturulmadı.");
+          item.alternativeMeanings.some(value => typeof value !== "string") ||
+          !(typeof item.rootArabic === "string" || item.rootArabic === null) ||
+          !(typeof item.rootTransliteration === "string" || item.rootTransliteration === null) ||
+          !Array.isArray(item.rootMeanings) || item.rootMeanings.some(value => typeof value !== "string")) {
+        throw new Error("AI lafzî karşılık veya kök anlamı verisi eksik/geçersiz; kayıt oluşturulmadı.");
       }
       item.arabic = item.arabic.trim();
       item.literalMeaning = item.literalMeaning.trim();
       item.alternativeMeanings = item.alternativeMeanings.map(value => value.trim()).filter(Boolean);
+      item.rootArabic = typeof item.rootArabic === "string" ? item.rootArabic.trim() : null;
+      item.rootTransliteration = typeof item.rootTransliteration === "string" ? item.rootTransliteration.trim() : null;
+      item.rootMeanings = item.rootMeanings.map(value => value.trim()).filter(Boolean);
     }
     document.translation = document.translation.trim();
-    document.wordAnalysis = document.wordAnalysis.map(item => ({ arabic: item.arabic, literalMeaning: item.literalMeaning, alternativeMeanings: item.alternativeMeanings }));
     document.analysisSchemaVersion = ANALYSIS_SCHEMA_VERSION;
     document.reference = reference;
     document.arabic = verse.aya_text;

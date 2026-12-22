@@ -23,17 +23,17 @@ KFGQPC `aya_text` alanı Hafs Smart yazı tipiyle birlikte gösterilir. Font-öz
 - Kamu malı değerlendirmesi özgün metin içindir; sonraki sadeleştirmeler, editör ekleri ve yayınevi açıklamaları bu kapsama otomatik olarak girmez.
 
 ## Araştırma arşivi ve revizyonlar
-- AI araştırmaları ayet başına `research/v21/{sure}-{ayet}.json` dosyasında tutulur.
-- Araştırma arşivi `research-archive` dalında `research/v21/{sure}-{ayet}.json` yoluna yazılır; uygulama kodunun `main` dalından ayrıdır. Önceki v20 kayıtları korunur.
+- v24 AI araştırmaları ayet başına `research/v24/{sure}-{ayet}.json` dosyasında tutulur.
+- Araştırma arşivi `research-archive` dalında yalnızca `research/v24/{sure}-{ayet}.json` yoluna yazılır; v24 yalnızca bu klasörden okur. v23 ve önceki sürüm klasörlerine geri dönüş yapılmaz; eski kayıtlar değiştirilmeden korunur. Uygulama kodunun `main` dalından ayrıdır.
 - Mevcut analizler otomatik güncellenmez veya üzerine yazılmaz.
 - Kaynak künyeleri model tarafından üretilmiş araştırma metnidir; harici katalog/edisyon doğrulaması yapılmış olduğu anlamına gelmez. Belirsiz sayfa ve cilt bilgileri kesin bilgi olarak sunulmamalıdır.
-- Manuel düzeltme ve değerlendirmeler, asıl analiz kaydını değiştirmeden `revisions/{sure}/{ayet}/{zaman}.json` altında saklanır.
+- Manuel düzeltme ve değerlendirmeler, asıl analiz kaydını değiştirmeden `research/v24/revisions/{sure}/{ayet}/{zaman}.json` altında saklanır.
 
 
-## Aday dilbilim kaynağı — henüz uygulamaya bağlanmadı
-- Quranic Arabic Corpus (QAC), kelime düzeyinde morfoloji, sözdizimi ve anlamsal ontoloji sunan bir araştırma kaynağıdır: https://corpus.quran.com/documentation/
+## Aday dilbilim kaynakları — henüz uygulamaya bağlanmadı
+- Lane’s Arabic-English Lexicon, klasik Arapça köklerin sözlük anlam alanlarını incelemek için başvurulabilecek temel kaynaklardan biridir: https://www.laneslexicon.com/\n- Quranic Arabic Corpus (QAC), kelime düzeyinde morfoloji, sözdizimi ve anlamsal ontoloji sunan bir araştırma kaynağıdır: https://corpus.quran.com/documentation/
 - QAC indirme sayfası veriyi GNU lisansı altında sunar; SSS sayfası araştırma verisinin ticari olmayan kullanım için olduğunu ve açıklamaların gözden geçirilmeye devam ettiğini belirtir: https://corpus.quran.com/download/default.jsp · https://corpus.quran.com/faq.jsp
-- Bu nedenle QAC verisi henüz 4T deposuna kopyalanmamış veya üretim promptuna kaynakmış gibi eklenmemiştir. Önce kullanım biçimi ve lisans uyumu netleştirilmeli; ardından kaynak sürümü, ayet/kelime kimliği, morfoloji/sözdizimi kanıtı ve atıf birlikte arşivlenmelidir.
+- Lane’s Lexicon ve QAC henüz uygulamanın sunucu tarafındaki analiz akışına bağlanmamıştır; uygulama bu kaynakları otomatik taradığını iddia etmez. QAC verisi henüz 4T deposuna kopyalanmamış veya üretim promptuna kaynakmış gibi eklenmemiştir. Önce kullanım biçimi ve lisans uyumu netleştirilmeli; ardından kaynak sürümü, ayet/kelime kimliği, morfoloji/sözdizimi kanıtı ve atıf birlikte arşivlenmelidir.
 - Bu kaynağın varlığı, tek başına sözlük anlamlarını veya klasik tefsir ihtilaflarını doğrulamaz. Sözlük ve tefsir katmanları ayrı, lisansı kontrol edilmiş kaynaklar gerektirir.
 
 ## Veri bütünlüğü ilkeleri
