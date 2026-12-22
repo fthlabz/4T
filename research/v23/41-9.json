@@ -1,0 +1,84 @@
+{
+  "reference": "41:9",
+  "translation": "De ki: “Siz, yeri iki günde yaratana gerçekten inkâr mı ediyorsunuz? Bir de O’na ortaklar (denkler, eşler) mı koşuyorsunuz? İşte O, âlemlerin Rabbidir.”",
+  "wordAnalysis": [
+    {
+      "arabic": "قُلْ",
+      "literalMeaning": "De ki",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "أَئِنَّكُمْ",
+      "literalMeaning": "Siz ... mı?",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "لَتَكْفُرُونَ",
+      "literalMeaning": "Gerçekten inkâr ediyorsunuz",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "بِالَّذِي",
+      "literalMeaning": "Ona / o kimseye",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "خَلَقَ",
+      "literalMeaning": "Yarattı",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "الْأَرْضَ",
+      "literalMeaning": "Yeri",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "فِي",
+      "literalMeaning": "-de / içinde",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "يَوْمَيْنِ",
+      "literalMeaning": "İki günde",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "وَتَجْعَلُونَ",
+      "literalMeaning": "Ve yapıyorsunuz / koşuyorsunuz",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "لَهُ",
+      "literalMeaning": "O’na / O’nun için",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "أَنْدَادًا",
+      "literalMeaning": "Denkler",
+      "alternativeMeanings": [
+        "Eşler",
+        "Ortaklar"
+      ]
+    },
+    {
+      "arabic": "ذَٰلِكَ",
+      "literalMeaning": "İşte O / budur",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "رَبُّ",
+      "literalMeaning": "Rabbi",
+      "alternativeMeanings": []
+    },
+    {
+      "arabic": "الْعَالَمِينَ",
+      "literalMeaning": "Âlemlerin",
+      "alternativeMeanings": []
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-14-v23",
+  "arabic": "‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-22T22:08:20.462Z"
+}
