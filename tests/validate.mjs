@@ -11,12 +11,17 @@ assert.ok(server.includes('const ANALYSIS_SCHEMA_VERSION = "2026-12-23-v24"'));
 assert.ok(server.includes('return `research/v24/${surah}-${ayah}.json`;'));
 assert.ok(server.includes('archiveVersion: "v24"'));
 assert.ok(server.includes("rootArabic") && server.includes("rootTransliteration") && server.includes("rootMeanings"));
+assert.ok(server.includes("document.arabicEmlaey = verse.aya_text_emlaey"));
+assert.ok(server.includes("archived.arabicEmlaey = verse.aya_text_emlaey"));
+
 assert.ok(server.includes("AI_MAX_TOKENS || 6000"));
 assert.ok(server.includes("Math.min(8000, Math.max(3000"));
 
 assert.ok(!server.includes("research/v23/") && !server.includes("research/v22/") && !server.includes("research/v21/"));
 assert.ok(html.includes("Arapça kökü:") && html.includes("Bu kökten gelen anlamlar:"));
 assert.ok(html.includes("rootMeanings"));
+assert.ok(html.includes("doc.arabicEmlaey||doc.arabic||\"\""));
+
 assert.ok(html.includes('navigator.share({title:"4T · AI Akademik Çeviri",text:shareText})'));
 assert.ok(html.includes('.join("\\n\\n")'));
 assert.ok(html.includes('lines.push("Arapça kökü: "'));
