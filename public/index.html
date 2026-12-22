@@ -440,6 +440,7 @@
       }
       const share=document.createElement("button");share.type="button";share.className="detail-button research-share";share.textContent="Paylaş";
       share.addEventListener("click",async()=>{
+        const lexicalText=Array.isArray(doc.wordAnalysis)?doc.wordAnalysis.map(x=>[x.arabic,[x.literalMeaning,...(x.alternativeMeanings||[])].filter(Boolean).join(" / "),x.rootArabic?("Kök: "+x.rootArabic+(x.rootTransliteration?" ("+x.rootTransliteration+")":"")):"",...(x.rootMeanings||[]).map(value=>"Kök anlamı: "+value)].filter(Boolean).join(" — ")).join("\\n"):"";
         const shareText=["4T · AI AKADEMİK MEAL",doc.reference||"",doc.arabic||"",p.textContent,lexicalText].filter(Boolean).join("\\n\\n");
         try{if(navigator.share)await navigator.share({title:"4T · AI Akademik Çeviri",text:shareText});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);share.textContent="Kopyalandı";}else{const area=document.createElement("textarea");area.value=shareText;document.body.append(area);area.select();document.execCommand("copy");area.remove();share.textContent="Kopyalandı";}}
         catch(error){if(error.name!=="AbortError")share.textContent="Paylaşım başarısız";}
