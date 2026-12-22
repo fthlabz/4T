@@ -423,7 +423,6 @@
           const meaning=document.createElement("td");meaning.className="lexical-meaning";
           const meanings=[String(entry.literalMeaning||"").trim(),...(Array.isArray(entry.alternativeMeanings)?entry.alternativeMeanings.map(String):[])].filter(Boolean);
           const literal=document.createElement("div");literal.className="lexical-literal";literal.textContent=meanings.join(" / ");meaning.append(literal);
-          if(entry.rootArabic||entry.rootMeanings?.length||entry.rootRelation){
             const root=document.createElement("div");root.className="lexical-root";
             const rootName=document.createElement("div");rootName.className="lexical-root-name";rootName.textContent=entry.rootArabic?("Arapça kökü: "+entry.rootArabic+(entry.rootTransliteration?" ("+entry.rootTransliteration+")":"")):"Arapça kökü: bulunmuyor";root.append(rootName);
             if(Array.isArray(entry.rootMeanings)&&entry.rootMeanings.length){
@@ -431,7 +430,6 @@
               const rootList=document.createElement("ul");rootList.className="lexical-root-meanings";
               entry.rootMeanings.forEach(value=>{const li=document.createElement("li");li.textContent=String(value);rootList.append(li);});root.append(rootList);
             }
-            if(entry.rootRelation){const relation=document.createElement("div");relation.className="lexical-root-relation";relation.textContent="Ayet içindeki ilişki: "+String(entry.rootRelation);root.append(relation);}
             meaning.append(root);
           }
           row.append(word,meaning);body.append(row);
@@ -442,7 +440,6 @@
       }
       const share=document.createElement("button");share.type="button";share.className="detail-button research-share";share.textContent="Paylaş";
       share.addEventListener("click",async()=>{
-        const lexicalText=Array.isArray(doc.wordAnalysis)?doc.wordAnalysis.map(x=>[x.arabic,[x.literalMeaning,...(x.alternativeMeanings||[])].filter(Boolean).join(" / "),x.rootArabic?("Kök: "+x.rootArabic+(x.rootTransliteration?" ("+x.rootTransliteration+")":"")):"",...(x.rootMeanings||[]).map(value=>"Kök anlamı: "+value),x.rootRelation?"Ayet ilişkisi: "+x.rootRelation:""].filter(Boolean).join(" — ")).join("\\n"):"";
         const shareText=["4T · AI AKADEMİK MEAL",doc.reference||"",doc.arabic||"",p.textContent,lexicalText].filter(Boolean).join("\\n\\n");
         try{if(navigator.share)await navigator.share({title:"4T · AI Akademik Çeviri",text:shareText});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);share.textContent="Kopyalandı";}else{const area=document.createElement("textarea");area.value=shareText;document.body.append(area);area.select();document.execCommand("copy");area.remove();share.textContent="Kopyalandı";}}
         catch(error){if(error.name!=="AbortError")share.textContent="Paylaşım başarısız";}
