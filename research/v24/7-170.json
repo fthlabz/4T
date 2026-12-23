@@ -1,0 +1,130 @@
+{
+  "reference": "7:170",
+  "translation": "Kitaba sımsıkı sarılan ve namazı kılanlara gelince, şüphesiz biz ıslah edenlerin (iyiliği ve düzeni sağlayanların) ecrini zayi etmeyiz.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَالَّذِينَ",
+      "literalMeaning": "ve o kimseler ki",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يُمَسِّكُونَ",
+      "literalMeaning": "sımsıkı tutarlar, sarılırlar",
+      "alternativeMeanings": [
+        "bağlı kalırlar"
+      ],
+      "rootArabic": "م س ك",
+      "rootTransliteration": "M-S-K",
+      "rootMeanings": [
+        "Tutmak, kavramak",
+        "Elde tutmak, alıkoymak",
+        "Tutunmak, kendini engellemek"
+      ]
+    },
+    {
+      "arabic": "بِالْكِتَابِ",
+      "literalMeaning": "Kitaba",
+      "alternativeMeanings": [
+        "vahiy kitabına"
+      ],
+      "rootArabic": "ك ت ب",
+      "rootTransliteration": "K-T-B",
+      "rootMeanings": [
+        "Yazmak, yazıyla kaydetmek",
+        "Yazılı olarak belirlemek veya hükme bağlamak",
+        "Yazılı metin oluşturmak"
+      ]
+    },
+    {
+      "arabic": "وَأَقَامُوا",
+      "literalMeaning": "ve yerine getirdiler, gereğince kıldılar",
+      "alternativeMeanings": [],
+      "rootArabic": "ق و م",
+      "rootTransliteration": "Q-W-M",
+      "rootMeanings": [
+        "Ayağa kalkmak, ayakta durmak",
+        "Doğrulmak, dik durmak",
+        "Bir işi üstlenmek ve sürdürmek",
+        "Bir şeyi kurmak, ayakta tutmak"
+      ]
+    },
+    {
+      "arabic": "الصَّلَاةَ",
+      "literalMeaning": "namazı",
+      "alternativeMeanings": [],
+      "rootArabic": "ص ل و",
+      "rootTransliteration": "Ṣ-L-W",
+      "rootMeanings": [
+        "Dua etmek, yakarmak",
+        "Namaz ve ibadet"
+      ]
+    },
+    {
+      "arabic": "إِنَّا",
+      "literalMeaning": "şüphesiz biz",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "لَا",
+      "literalMeaning": "…meyiz, …mayız",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "نُضِيعُ",
+      "literalMeaning": "ziyan ederiz, boşa çıkarırız",
+      "alternativeMeanings": [
+        "yitip gitmesine bırakırız"
+      ],
+      "rootArabic": "ض ي ع",
+      "rootTransliteration": "Ḍ-Y-ʿ",
+      "rootMeanings": [
+        "Kaybolmak, yitmek",
+        "İhmal edilmek, sahipsiz kalmak",
+        "Ziyan etmek, boşa harcamak"
+      ]
+    },
+    {
+      "arabic": "أَجْرَ",
+      "literalMeaning": "karşılığını, ecrini",
+      "alternativeMeanings": [
+        "ödülünü"
+      ],
+      "rootArabic": "أ ج ر",
+      "rootTransliteration": "ʾ-J-R",
+      "rootMeanings": [
+        "Ücret, karşılık",
+        "Bir işin veya davranışın ödülü"
+      ]
+    },
+    {
+      "arabic": "الْمُصْلِحِينَ",
+      "literalMeaning": "ıslah edenlerin, düzeltenlerin",
+      "alternativeMeanings": [
+        "iyiliği ve düzeni sağlayanların"
+      ],
+      "rootArabic": "ص ل ح",
+      "rootTransliteration": "Ṣ-L-Ḥ",
+      "rootMeanings": [
+        "Sağlam ve düzgün olmak",
+        "İyi, uygun ve elverişli olmak",
+        "Bozukluğu gidermek, düzeltmek",
+        "Uzlaştırmak, barıştırmak"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "والذين يمسكون بالكتاب وأقاموا الصلاة إنا لا نضيع أجر المصلحين",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-23T16:08:34.194Z"
+}
