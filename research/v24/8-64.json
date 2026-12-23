@@ -1,0 +1,102 @@
+{
+  "reference": "8:64",
+  "translation": "Ey Peygamber! Allah sana ve müminlerden sana uyanlara yeter.",
+  "wordAnalysis": [
+    {
+      "arabic": "يَا أَيُّهَا",
+      "literalMeaning": "Ey!",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "النَّبِيُّ",
+      "literalMeaning": "Peygamber",
+      "alternativeMeanings": [],
+      "rootArabic": "ن ب أ",
+      "rootTransliteration": "N-B-ʾ",
+      "rootMeanings": [
+        "Haber, bilgi",
+        "Haber vermek, bildirmek"
+      ]
+    },
+    {
+      "arabic": "حَسْبُكَ",
+      "literalMeaning": "Sana yeter",
+      "alternativeMeanings": [],
+      "rootArabic": "ح س ب",
+      "rootTransliteration": "Ḥ-S-B",
+      "rootMeanings": [
+        "Saymak, hesaplamak",
+        "Hesaba çekmek, hesabını görmek",
+        "Varsaymak, değerlendirmek",
+        "Yeterli olmak, yetmek"
+      ]
+    },
+    {
+      "arabic": "اللَّهُ",
+      "literalMeaning": "Allah",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مَنْ",
+      "literalMeaning": "Kimseler, kişiler",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "اتَّبَعَكَ",
+      "literalMeaning": "Sana uyan",
+      "alternativeMeanings": [
+        "Seni izleyen"
+      ],
+      "rootArabic": "ت ب ع",
+      "rootTransliteration": "T-B-ʿ",
+      "rootMeanings": [
+        "Ardından gelmek",
+        "İzlemek, peşinden gitmek",
+        "Uymak, tâbi olmak"
+      ]
+    },
+    {
+      "arabic": "مِنَ",
+      "literalMeaning": "-den, arasından",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الْمُؤْمِنِينَ",
+      "literalMeaning": "Müminler",
+      "alternativeMeanings": [],
+      "rootArabic": "ء م ن",
+      "rootTransliteration": "ʾ-M-N",
+      "rootMeanings": [
+        "Güvende olmak, güvenlik",
+        "Güven duymak, güvenmek",
+        "İnanmak, tasdik etmek"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "ياأيها النبي حسبك الله ومن اتبعك من المؤمنين",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-23T21:44:20.154Z"
+}
