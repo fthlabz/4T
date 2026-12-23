@@ -1,0 +1,114 @@
+{
+  "reference": "7:159",
+  "translation": "Musa’nın kavmi içinden, hakka dayanarak yol gösteren ve onunla adaletle hükmeden (adaletli davranan) bir topluluk vardır.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَ",
+      "literalMeaning": "ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مِنْ",
+      "literalMeaning": "-den; içinden",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "قَوْمِ",
+      "literalMeaning": "kavmi; halkı",
+      "alternativeMeanings": [],
+      "rootArabic": "ق و م",
+      "rootTransliteration": "Q-W-M",
+      "rootMeanings": [
+        "Ayakta durmak, kalkmak",
+        "Bir işi üstlenmek veya yürütmek",
+        "Doğrulmak, düzgün olmak",
+        "İkamet etmek, yerleşmek"
+      ]
+    },
+    {
+      "arabic": "مُوسَىٰ",
+      "literalMeaning": "Musa",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أُمَّةٌ",
+      "literalMeaning": "bir topluluk",
+      "alternativeMeanings": [],
+      "rootArabic": "ء م م",
+      "rootTransliteration": "ʾ-M-M",
+      "rootMeanings": [
+        "Yönelmek, amaç edinmek",
+        "Öne geçmek, önderlik etmek",
+        "Ana, anne",
+        "Topluluk, ümmet",
+        "Belirli bir süre, dönem"
+      ]
+    },
+    {
+      "arabic": "يَهْدُونَ",
+      "literalMeaning": "yol gösterirler",
+      "alternativeMeanings": [
+        "Doğru yola iletirler"
+      ],
+      "rootArabic": "ه د ي",
+      "rootTransliteration": "H-D-Y",
+      "rootMeanings": [
+        "Yol göstermek",
+        "Yöneltmek",
+        "Rehberlik etmek",
+        "Bir hedefe ulaştırmak"
+      ]
+    },
+    {
+      "arabic": "بِالْحَقِّ",
+      "literalMeaning": "hak ile; hakka dayanarak",
+      "alternativeMeanings": [
+        "Gerçeğe uygun biçimde"
+      ],
+      "rootArabic": "ح ق ق",
+      "rootTransliteration": "Ḥ-Q-Q",
+      "rootMeanings": [
+        "Gerçek ve sabit olmak",
+        "Doğru, gerçek ve kesin olmak",
+        "Gerekli veya hak edilmiş olmak",
+        "Hak, pay ve yükümlülük"
+      ]
+    },
+    {
+      "arabic": "وَبِهِۦ",
+      "literalMeaning": "ve onunla",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يَعْدِلُونَ",
+      "literalMeaning": "adaletli davranırlar; adaletle hükmederler",
+      "alternativeMeanings": [],
+      "rootArabic": "ع د ل",
+      "rootTransliteration": "ʿ-D-L",
+      "rootMeanings": [
+        "Adaletli olmak, hakkaniyet göstermek",
+        "Eşitlemek, dengelemek",
+        "Düzeltmek, ölçülü hâle getirmek",
+        "Bir şeyden yüz çevirmek, başka yöne dönmek"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "ومن قوم موسى أمة يهدون بالحق وبه يعدلون",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-23T00:08:48.242Z"
+}
