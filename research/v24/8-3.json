@@ -1,0 +1,95 @@
+{
+  "reference": "8:3",
+  "translation": "Onlar namazı kılar ve kendilerine rızık olarak verdiklerimizden harcarlar.",
+  "wordAnalysis": [
+    {
+      "arabic": "الَّذِينَ",
+      "literalMeaning": "onlar ki",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يُقِيمُونَ",
+      "literalMeaning": "yerine getirirler, kılarlar",
+      "alternativeMeanings": [
+        "ayakta tutarlar"
+      ],
+      "rootArabic": "ق و م",
+      "rootTransliteration": "Q-W-M",
+      "rootMeanings": [
+        "Ayağa kalkmak, dikilmek",
+        "Ayakta durmak, sabit olmak",
+        "Doğru ve düzgün olmak",
+        "Bir işi üstlenmek veya yürütmek"
+      ]
+    },
+    {
+      "arabic": "الصَّلَاةَ",
+      "literalMeaning": "namazı",
+      "alternativeMeanings": [],
+      "rootArabic": "ص ل و",
+      "rootTransliteration": "Ṣ-L-W",
+      "rootMeanings": [
+        "Dua etmek, yakarmak",
+        "Namaz kılmak, ibadet etmek"
+      ]
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مِنْ",
+      "literalMeaning": "-den, -lerden",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مَا",
+      "literalMeaning": "şey(ler) ki",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "رَزَقْنَاهُمْ",
+      "literalMeaning": "onlara rızık olarak verdik",
+      "alternativeMeanings": [],
+      "rootArabic": "ر ز ق",
+      "rootTransliteration": "R-Z-Q",
+      "rootMeanings": [
+        "Rızık vermek, geçimini sağlamak",
+        "Bir pay veya nasip vermek"
+      ]
+    },
+    {
+      "arabic": "يُنْفِقُونَ",
+      "literalMeaning": "harcarlar",
+      "alternativeMeanings": [
+        "harcayıp verirler"
+      ],
+      "rootArabic": "ن ف ق",
+      "rootTransliteration": "N-F-Q",
+      "rootMeanings": [
+        "Harcamak, tüketmek",
+        "Tükenmek, sona ermek",
+        "Tünel veya yer altı geçidi"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "الذين يقيمون الصلاة ومما رزقناهم ينفقون",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-23T21:20:02.756Z"
+}
