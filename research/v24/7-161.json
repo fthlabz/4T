@@ -1,0 +1,221 @@
+{
+  "reference": "7:161",
+  "translation": "Hani onlara, “Şu şehre yerleşin; orada dilediğiniz yerden yiyin, ‘Hıtta!’ (yükümüzü kaldır; günahlarımızı bağışla) deyin ve kapıdan secde ederek girin ki hatalarınızı bağışlayalım” denilmişti. İyilik edenlere de daha fazlasını vereceğiz (karşılıklarını artıracağız).",
+  "wordAnalysis": [
+    {
+      "arabic": "وَإِذْ",
+      "literalMeaning": "ve hani; o vakit",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "قِيلَ",
+      "literalMeaning": "denildi",
+      "alternativeMeanings": [],
+      "rootArabic": "ق و ل",
+      "rootTransliteration": "Q-W-L",
+      "rootMeanings": [
+        "Söylemek, söz söylemek",
+        "Söz ve ifade"
+      ]
+    },
+    {
+      "arabic": "لَهُمْ",
+      "literalMeaning": "onlara",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "اسْكُنُوا",
+      "literalMeaning": "yerleşin, ikamet edin",
+      "alternativeMeanings": [],
+      "rootArabic": "س ك ن",
+      "rootTransliteration": "S-K-N",
+      "rootMeanings": [
+        "Sakinleşmek, durulmak",
+        "Yerleşmek, ikamet etmek"
+      ]
+    },
+    {
+      "arabic": "هَذِهِ",
+      "literalMeaning": "bu",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الْقَرْيَةَ",
+      "literalMeaning": "şehri, yerleşim yerini",
+      "alternativeMeanings": [
+        "köyü"
+      ],
+      "rootArabic": "ق ر ي",
+      "rootTransliteration": "Q-R-Y",
+      "rootMeanings": [
+        "Bir araya gelmek, toplamak",
+        "Yerleşim yeri, şehir veya köy"
+      ]
+    },
+    {
+      "arabic": "وَكُلُوا",
+      "literalMeaning": "ve yiyin",
+      "alternativeMeanings": [],
+      "rootArabic": "أ ك ل",
+      "rootTransliteration": "ʾ-K-L",
+      "rootMeanings": [
+        "Yemek, tüketmek"
+      ]
+    },
+    {
+      "arabic": "مِنْهَا",
+      "literalMeaning": "ondan, oradan",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "حَيْثُ",
+      "literalMeaning": "nerede, nereden",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "شِئْتُمْ",
+      "literalMeaning": "dilediniz",
+      "alternativeMeanings": [],
+      "rootArabic": "ش ي أ",
+      "rootTransliteration": "Š-Y-ʾ",
+      "rootMeanings": [
+        "Dilemek, istemek",
+        "İstemek veya irade etmek"
+      ]
+    },
+    {
+      "arabic": "وَقُولُوا",
+      "literalMeaning": "ve deyin, söyleyin",
+      "alternativeMeanings": [],
+      "rootArabic": "ق و ل",
+      "rootTransliteration": "Q-W-L",
+      "rootMeanings": [
+        "Söylemek, söz söylemek",
+        "Söz ve ifade"
+      ]
+    },
+    {
+      "arabic": "حِطَّةٌ",
+      "literalMeaning": "yükü indirme, kaldırma",
+      "alternativeMeanings": [
+        "bağışlanma dileği"
+      ],
+      "rootArabic": "ح ط ط",
+      "rootTransliteration": "Ḥ-Ṭ-Ṭ",
+      "rootMeanings": [
+        "İndirmek, aşağı koymak",
+        "Yükü boşaltmak veya kaldırmak",
+        "Azaltmak, eksiltmek"
+      ]
+    },
+    {
+      "arabic": "وَادْخُلُوا",
+      "literalMeaning": "ve girin",
+      "alternativeMeanings": [],
+      "rootArabic": "د خ ل",
+      "rootTransliteration": "D-KH-L",
+      "rootMeanings": [
+        "Girmek",
+        "İçeriye dâhil olmak"
+      ]
+    },
+    {
+      "arabic": "الْبَابَ",
+      "literalMeaning": "kapıyı, kapıdan",
+      "alternativeMeanings": [],
+      "rootArabic": "ب و ب",
+      "rootTransliteration": "B-W-B",
+      "rootMeanings": [
+        "Kapı, giriş",
+        "Bölüm, başlık"
+      ]
+    },
+    {
+      "arabic": "سُجَّدًا",
+      "literalMeaning": "secde ederek",
+      "alternativeMeanings": [],
+      "rootArabic": "س ج د",
+      "rootTransliteration": "S-J-D",
+      "rootMeanings": [
+        "Secde etmek, yere kapanmak",
+        "Boyun eğmek, alçalmak"
+      ]
+    },
+    {
+      "arabic": "نَغْفِرْ",
+      "literalMeaning": "bağışlayalım",
+      "alternativeMeanings": [],
+      "rootArabic": "غ ف ر",
+      "rootTransliteration": "GH-F-R",
+      "rootMeanings": [
+        "Örtmek, gizlemek",
+        "Bağışlamak, affetmek"
+      ]
+    },
+    {
+      "arabic": "لَكُمْ",
+      "literalMeaning": "sizin için, sizi",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "خَطِيئَاتَكُمْ",
+      "literalMeaning": "hatalarınızı, günahlarınızı",
+      "alternativeMeanings": [],
+      "rootArabic": "خ ط أ",
+      "rootTransliteration": "KH-Ṭ-ʾ",
+      "rootMeanings": [
+        "Yanılmak, hata etmek",
+        "Hata, yanlış veya günah"
+      ]
+    },
+    {
+      "arabic": "سَنَزِيدُ",
+      "literalMeaning": "daha da artıracağız",
+      "alternativeMeanings": [],
+      "rootArabic": "ز ي د",
+      "rootTransliteration": "Z-Y-D",
+      "rootMeanings": [
+        "Artmak, çoğalmak",
+        "Artırmak, eklemek"
+      ]
+    },
+    {
+      "arabic": "الْمُحْسِنِينَ",
+      "literalMeaning": "iyilik edenleri, iyilik yapanlara",
+      "alternativeMeanings": [
+        "güzel davrananları"
+      ],
+      "rootArabic": "ح س ن",
+      "rootTransliteration": "Ḥ-S-N",
+      "rootMeanings": [
+        "Güzel ve iyi olmak",
+        "Güzelleşmek, iyileşmek",
+        "İyilik etmek"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "وإذ قيل لهم اسكنوا هذه القرية وكلوا منها حيث شئتم وقولوا حطة وادخلوا الباب سجدا نغفر لكم خطيئاتكم سنزيد المحسنين",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-23T15:59:16.400Z"
+}
