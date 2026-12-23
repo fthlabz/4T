@@ -184,6 +184,41 @@ async function getElmaliliSurah(surahNumber) {
   return { translations, ranges };
 }
 
+function arabicBase(value) {
+  return String(value || "").normalize("NFD")
+    .replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]/g, "")
+    .replace(/[\\u200E\\u200F\\u202A-\\u202E\\u2066-\\u2069]/g, "")
+    .replace(/[۞۩،؛,.!?؟]/g, "")
+    .normalize("NFC");
+}
+function restoreWordHarakat(document, verse) {
+  if (!Array.isArray(document?.wordAnalysis) || !verse?.aya_text_emlaey) return document;
+  const sourceWords = verse.aya_text_emlaey.split(/\\s+/).filter(Boolean);
+  const base = arabicBase;
+  const variants = value => {
+    const v = base(value);
+    const out = [v];
+    if (/^[وفبكل]/.test(v)) out.push(v.slice(1));
+    if (/^[وف][ال]/.test(v)) out.push(v.slice(1));
+    return out;
+  };
+  const used = new Set();
+  for (const entry of document.wordAnalysis) {
+    if (!entry || typeof entry.arabic !== "string") continue;
+    const wanted = variants(entry.arabic);
+    let match = -1;
+    for (let i = 0; i < sourceWords.length; i++) {
+      if (used.has(i)) continue;
+      const actual = variants(sourceWords[i]);
+      if (wanted.some(value => actual.includes(value))) { match = i; break; }
+    }
+    if (match >= 0) {
+      entry.arabic = sourceWords[match];
+      used.add(match);
+    }
+  }
+  return document;
+}
 function publicVerse(verse) {
   return {
     reference: `${verse.sura_no}:${verse.aya_no}`,
@@ -351,12 +386,12 @@ app.post("/api/analyze", analyzeRateLimit, async (req, res) => {
     const sourceArchive = await getQuranSource();
     const contextVerses = await Promise.all(sourceArchive.rows.filter(row => row.sura_no === verse.sura_no && Math.abs(row.aya_no - verse.aya_no) <= 5).map(async row => ({ ayah: row.aya_no, arabic: row.aya_text, translation: await getElmaliliAyah(row.sura_no, row.aya_no).catch(() => "") })));
     const archived = await readArchive(reference);
-    if (archived) { archived.arabicEmlaey = verse.aya_text_emlaey; return res.json({ source: "archive", document: archived }); }
+    if (archived) { archived.arabicEmlaey = verse.aya_text_emlaey; restoreWordHarakat(archived, verse); return res.json({ source: "archive", document: archived }); }
     const running = analysisLocks.get(reference);
     if (running) {
       await running;
       const completed = await readArchive(reference);
-      if (completed) { completed.arabicEmlaey = verse.aya_text_emlaey; return res.json({ source: "archive", document: completed }); }
+      if (completed) { completed.arabicEmlaey = verse.aya_text_emlaey; restoreWordHarakat(completed, verse); return res.json({ source: "archive", document: completed }); }
     }
     activeLock = new Promise(resolve => { releaseLock = resolve; });
     analysisLocks.set(reference, activeLock);
