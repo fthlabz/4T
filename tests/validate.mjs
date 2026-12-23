@@ -13,6 +13,11 @@ assert.ok(server.includes('archiveVersion: "v24"'));
 assert.ok(server.includes("rootArabic") && server.includes("rootTransliteration") && server.includes("rootMeanings"));
 assert.ok(server.includes("document.arabicEmlaey = verse.aya_text_emlaey"));
 assert.ok(server.includes("archived.arabicEmlaey = verse.aya_text_emlaey"));
+assert.ok(server.includes("function restoreWordHarakat(document, verse)"));
+assert.ok(server.includes("entry.arabic = sourceWords[match]"));
+assert.ok(server.includes("restoreWordHarakat(archived, verse)"));
+assert.ok(html.includes('font-family:"hafssmart8","Geeza Pro","Noto Naskh Arabic",serif'));
+
 
 assert.ok(server.includes("AI_MAX_TOKENS || 6000"));
 assert.ok(server.includes("Math.min(8000, Math.max(3000"));
