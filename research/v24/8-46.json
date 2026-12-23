@@ -1,0 +1,161 @@
+{
+  "reference": "8:46",
+  "translation": "Allah’a ve Elçisi’ne itaat edin; birbirinizle çekişmeyin, yoksa yılgınlığa düşer ve gücünüz (etkiniz) gider. Sabredin; şüphesiz Allah sabredenlerle beraberdir.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَأَطِيعُوا",
+      "literalMeaning": "Ve itaat edin",
+      "alternativeMeanings": [],
+      "rootArabic": "ط و ع",
+      "rootTransliteration": "Ṭ-W-ʿ",
+      "rootMeanings": [
+        "Uysallık göstermek",
+        "İsteyerek boyun eğmek",
+        "İtaat etmek"
+      ]
+    },
+    {
+      "arabic": "اللَّهَ",
+      "literalMeaning": "Allah’ı",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "وَرَسُولَهُ",
+      "literalMeaning": "Ve O’nun elçisini",
+      "alternativeMeanings": [],
+      "rootArabic": "ر س ل",
+      "rootTransliteration": "R-S-L",
+      "rootMeanings": [
+        "Göndermek",
+        "Birini elçi olarak yollamak",
+        "Serbest bırakmak"
+      ]
+    },
+    {
+      "arabic": "وَلَا",
+      "literalMeaning": "Ve ...meyin",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "تَنَازَعُوا",
+      "literalMeaning": "Birbirinizle çekişmeyin",
+      "alternativeMeanings": [
+        "Birbirinizle anlaşmazlığa düşmeyin"
+      ],
+      "rootArabic": "ن ز ع",
+      "rootTransliteration": "N-Z-ʿ",
+      "rootMeanings": [
+        "Çekip almak",
+        "Sökmek",
+        "Bir şeyi çekişerek istemek"
+      ]
+    },
+    {
+      "arabic": "فَتَفْشَلُوا",
+      "literalMeaning": "Yoksa gevşer, yılgınlığa düşersiniz",
+      "alternativeMeanings": [
+        "Güçsüzleşirsiniz"
+      ],
+      "rootArabic": "ف ش ل",
+      "rootTransliteration": "F-Sh-L",
+      "rootMeanings": [
+        "Güçsüzlük",
+        "Yılgınlık",
+        "Kararsızlık ve gevşeklik"
+      ]
+    },
+    {
+      "arabic": "وَتَذْهَبَ",
+      "literalMeaning": "Ve gider",
+      "alternativeMeanings": [
+        "Yitip gider"
+      ],
+      "rootArabic": "ذ ه ب",
+      "rootTransliteration": "Dh-H-B",
+      "rootMeanings": [
+        "Gitmek",
+        "Uzaklaşmak",
+        "Yok olup gitmek"
+      ]
+    },
+    {
+      "arabic": "رِيحُكُمْ",
+      "literalMeaning": "Sizin rüzgârınız",
+      "alternativeMeanings": [
+        "Gücünüz",
+        "Etkiniz"
+      ],
+      "rootArabic": "ر و ح",
+      "rootTransliteration": "R-W-Ḥ",
+      "rootMeanings": [
+        "Rüzgâr",
+        "Ruh ve canlılık",
+        "Ferahlık ve rahatlama"
+      ]
+    },
+    {
+      "arabic": "وَاصْبِرُوا",
+      "literalMeaning": "Ve sabredin",
+      "alternativeMeanings": [
+        "Dirençli olun"
+      ],
+      "rootArabic": "ص ب ر",
+      "rootTransliteration": "Ṣ-B-R",
+      "rootMeanings": [
+        "Sabretmek",
+        "Kendini tutmak",
+        "Dayanmak ve direnmek"
+      ]
+    },
+    {
+      "arabic": "إِنَّ",
+      "literalMeaning": "Şüphesiz",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "اللَّهَ",
+      "literalMeaning": "Allah",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مَعَ",
+      "literalMeaning": "İle, beraber",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الصَّابِرِينَ",
+      "literalMeaning": "Sabredenler",
+      "alternativeMeanings": [
+        "Dayananlar"
+      ],
+      "rootArabic": "ص ب ر",
+      "rootTransliteration": "Ṣ-B-R",
+      "rootMeanings": [
+        "Sabretmek",
+        "Kendini tutmak",
+        "Dayanmak ve direnmek"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "وأطيعوا الله ورسوله ولا تنازعوا فتفشلوا وتذهب ريحكم واصبروا إن الله مع الصابرين",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-23T21:36:42.490Z"
+}
