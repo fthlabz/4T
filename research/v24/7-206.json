@@ -1,0 +1,120 @@
+{
+  "reference": "7:206",
+  "translation": "Şüphesiz, Rabbinin katında bulunanlar O’na kulluk etmekten kibirlenmez; O’nu tesbih eder (yüceltip eksikliklerden tenzih eder) ve yalnız O’na secde ederler.",
+  "wordAnalysis": [
+    {
+      "arabic": "إِنَّ",
+      "literalMeaning": "Şüphesiz; gerçekten",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الَّذِينَ",
+      "literalMeaning": "kimseler ki; onlar",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "عِندَ",
+      "literalMeaning": "katında; yanında",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "رَبِّكَ",
+      "literalMeaning": "Rabbin; efendin",
+      "alternativeMeanings": [],
+      "rootArabic": "ر ب ب",
+      "rootTransliteration": "R-B-B",
+      "rootMeanings": [
+        "Yetiştirip gözetmek",
+        "Sahip olmak",
+        "Efendi veya yönetici olmak"
+      ]
+    },
+    {
+      "arabic": "لَا",
+      "literalMeaning": "-mezler; değil",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يَسْتَكْبِرُونَ",
+      "literalMeaning": "kibirlenirler; büyüklenirler",
+      "alternativeMeanings": [],
+      "rootArabic": "ك ب ر",
+      "rootTransliteration": "K-B-R",
+      "rootMeanings": [
+        "Büyük veya iri olmak",
+        "Büyümek",
+        "Kendini büyük görmek, kibirlenmek"
+      ]
+    },
+    {
+      "arabic": "عَنْ",
+      "literalMeaning": "-den; -mekten",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "عِبَادَتِهِ",
+      "literalMeaning": "O’na kulluk etmek; O’na ibadet",
+      "alternativeMeanings": [],
+      "rootArabic": "ع ب د",
+      "rootTransliteration": "ʿ-B-D",
+      "rootMeanings": [
+        "Kulluk etmek, hizmet etmek",
+        "İbadet etmek",
+        "Boyun eğmek, itaat etmek"
+      ]
+    },
+    {
+      "arabic": "وَيُسَبِّحُونَهُ",
+      "literalMeaning": "ve O’nu tesbih ederler; O’nu yüceltirler",
+      "alternativeMeanings": [],
+      "rootArabic": "س ب ح",
+      "rootTransliteration": "S-B-Ḥ",
+      "rootMeanings": [
+        "Suda yüzmek",
+        "Hızla hareket etmek veya akıp gitmek",
+        "Allah’ı eksikliklerden tenzih edip yüceltmek"
+      ]
+    },
+    {
+      "arabic": "وَلَهُ",
+      "literalMeaning": "ve O’na; ve yalnız O’na",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يَسْجُدُونَ",
+      "literalMeaning": "secde ederler; yere kapanırlar",
+      "alternativeMeanings": [],
+      "rootArabic": "س ج د",
+      "rootTransliteration": "S-J-D",
+      "rootMeanings": [
+        "Eğilmek, yere kapanmak",
+        "Secde etmek",
+        "Boyun eğmek, teslim olmak"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏ ‏ ‏‏‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏‏‏ ‏‏‏ ‏‏ ‏",
+  "arabicEmlaey": "إن الذين عند ربك لا يستكبرون عن عبادته ويسبحونه وله يسجدون",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-23T21:16:41.570Z"
+}
