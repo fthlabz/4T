@@ -1,0 +1,362 @@
+{
+  "reference": "7:188",
+  "translation": "De ki: “Ben, Allah’ın dilediği dışında, kendime ne yarar sağlayabilir ne de zarar verebilirim. Gaybı bilseydim hayırdan bolca edinirdim ve bana kötülük (zarar) dokunmazdı. Ben, iman eden bir topluluk için yalnızca uyarıcı ve müjdeleyiciyim.”",
+  "wordAnalysis": [
+    {
+      "arabic": "قُلْ",
+      "literalMeaning": "De ki",
+      "alternativeMeanings": [],
+      "rootArabic": "ق و ل",
+      "rootTransliteration": "Q-W-L",
+      "rootMeanings": [
+        "Söylemek",
+        "Konuşmak",
+        "Bir söz veya ifade dile getirmek"
+      ]
+    },
+    {
+      "arabic": "لَا",
+      "literalMeaning": "Değil; -mez",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أَمْلِكُ",
+      "literalMeaning": "Gücüm yeter; tasarruf ederim",
+      "alternativeMeanings": [
+        "Sahip olurum"
+      ],
+      "rootArabic": "م ل ك",
+      "rootTransliteration": "M-L-K",
+      "rootMeanings": [
+        "Sahip olmak",
+        "Hükmetmek ve yönetmek",
+        "Bir şey üzerinde yetki veya tasarruf sahibi olmak"
+      ]
+    },
+    {
+      "arabic": "لِنَفْسِي",
+      "literalMeaning": "Kendim için",
+      "alternativeMeanings": [],
+      "rootArabic": "ن ف س",
+      "rootTransliteration": "N-F-S",
+      "rootMeanings": [
+        "Kişi, benlik ve öz",
+        "Nefes, soluk"
+      ]
+    },
+    {
+      "arabic": "نَفْعًا",
+      "literalMeaning": "Bir yarar",
+      "alternativeMeanings": [
+        "Bir fayda"
+      ],
+      "rootArabic": "ن ف ع",
+      "rootTransliteration": "N-F-ʿ",
+      "rootMeanings": [
+        "Yarar sağlamak",
+        "Fayda ve yarar"
+      ]
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "لَا",
+      "literalMeaning": "Değil; -mez",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "ضَرًّا",
+      "literalMeaning": "Bir zarar",
+      "alternativeMeanings": [
+        "Bir sıkıntı"
+      ],
+      "rootArabic": "ض ر ر",
+      "rootTransliteration": "Ḍ-R-R",
+      "rootMeanings": [
+        "Zarar vermek",
+        "Zarar ve incinme",
+        "Sıkıntı ve güçlük"
+      ]
+    },
+    {
+      "arabic": "إِلَّا",
+      "literalMeaning": "Dışında; ancak",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مَا",
+      "literalMeaning": "Şeyi; neyi",
+      "alternativeMeanings": [
+        "-dığı şey"
+      ],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "شَاءَ",
+      "literalMeaning": "Diledi",
+      "alternativeMeanings": [
+        "İstedi"
+      ],
+      "rootArabic": "ش ي ء",
+      "rootTransliteration": "Sh-Y-ʾ",
+      "rootMeanings": [
+        "İstemek ve dilemek",
+        "Şey ve var olan"
+      ]
+    },
+    {
+      "arabic": "اللَّهُ",
+      "literalMeaning": "Allah",
+      "alternativeMeanings": [],
+      "rootArabic": "أ ل ه",
+      "rootTransliteration": "ʾ-L-H",
+      "rootMeanings": [
+        "İlah ve Allah",
+        "İlah edinmek veya ibadet etmek"
+      ]
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "لَوْ",
+      "literalMeaning": "Eğer",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "كُنْتُ",
+      "literalMeaning": "Olsaydım",
+      "alternativeMeanings": [],
+      "rootArabic": "ك و ن",
+      "rootTransliteration": "K-W-N",
+      "rootMeanings": [
+        "Olmak",
+        "Var olmak",
+        "Meydana gelmek"
+      ]
+    },
+    {
+      "arabic": "أَعْلَمُ",
+      "literalMeaning": "Bilirim",
+      "alternativeMeanings": [],
+      "rootArabic": "ع ل م",
+      "rootTransliteration": "ʿ-L-M",
+      "rootMeanings": [
+        "Bilmek ve tanımak",
+        "Bilgi",
+        "İşaret ve belirti"
+      ]
+    },
+    {
+      "arabic": "الْغَيْبَ",
+      "literalMeaning": "Gaybı; görünmeyeni",
+      "alternativeMeanings": [
+        "Duyularla algılanamayanı"
+      ],
+      "rootArabic": "غ ي ب",
+      "rootTransliteration": "Gh-Y-B",
+      "rootMeanings": [
+        "Göz önünde bulunmamak",
+        "Gizli ve görünmez olmak",
+        "Uzakta veya hazır bulunmamak"
+      ]
+    },
+    {
+      "arabic": "لَاسْتَكْثَرْتُ",
+      "literalMeaning": "Elbette bolca edinirdim",
+      "alternativeMeanings": [
+        "Çokça elde ederdim"
+      ],
+      "rootArabic": "ك ث ر",
+      "rootTransliteration": "K-Th-R",
+      "rootMeanings": [
+        "Çok ve bol olmak",
+        "Çoğalmak",
+        "Çokluk ve bolluk"
+      ]
+    },
+    {
+      "arabic": "مِنَ",
+      "literalMeaning": "-den, -dan",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الْخَيْرِ",
+      "literalMeaning": "Hayırdan; iyilikten",
+      "alternativeMeanings": [
+        "İyi olandan"
+      ],
+      "rootArabic": "خ ي ر",
+      "rootTransliteration": "Kh-Y-R",
+      "rootMeanings": [
+        "İyilik ve hayır",
+        "İyi olan",
+        "Daha iyi olan"
+      ]
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مَا",
+      "literalMeaning": "Değil; -mez",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مَسَّنِيَ",
+      "literalMeaning": "Bana dokundu",
+      "alternativeMeanings": [
+        "Beni etkiledi"
+      ],
+      "rootArabic": "م س س",
+      "rootTransliteration": "M-S-S",
+      "rootMeanings": [
+        "Dokunmak",
+        "Temas etmek",
+        "Etkilemek veya başına gelmek"
+      ]
+    },
+    {
+      "arabic": "السُّوءُ",
+      "literalMeaning": "Kötülük",
+      "alternativeMeanings": [
+        "Zarar; kötü durum"
+      ],
+      "rootArabic": "س و أ",
+      "rootTransliteration": "S-W-ʾ",
+      "rootMeanings": [
+        "Kötü ve çirkin olmak",
+        "Kötülük ve kötü durum",
+        "Sıkıntı ve zarar"
+      ]
+    },
+    {
+      "arabic": "إِنْ",
+      "literalMeaning": "Değil",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أَنَا",
+      "literalMeaning": "Ben",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "إِلَّا",
+      "literalMeaning": "Ancak; yalnızca",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "نَذِيرٌ",
+      "literalMeaning": "Uyarıcı",
+      "alternativeMeanings": [
+        "Uyarıp sakındıran"
+      ],
+      "rootArabic": "ن ذ ر",
+      "rootTransliteration": "N-Dh-R",
+      "rootMeanings": [
+        "Uyarıp haber vermek",
+        "Sakındırmak",
+        "Adak adamak"
+      ]
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "بَشِيرٌ",
+      "literalMeaning": "Müjdeleyici",
+      "alternativeMeanings": [],
+      "rootArabic": "ب ش ر",
+      "rootTransliteration": "B-Sh-R",
+      "rootMeanings": [
+        "İnsan derisi ve dış yüzey",
+        "Müjde vermek",
+        "Sevindirici haber"
+      ]
+    },
+    {
+      "arabic": "لِقَوْمٍ",
+      "literalMeaning": "Bir topluluk için",
+      "alternativeMeanings": [
+        "Bir halk için"
+      ],
+      "rootArabic": "ق و م",
+      "rootTransliteration": "Q-W-M",
+      "rootMeanings": [
+        "Ayağa kalkmak ve durmak",
+        "Ayakta tutmak ve sürdürmek",
+        "Topluluk"
+      ]
+    },
+    {
+      "arabic": "يُؤْمِنُونَ",
+      "literalMeaning": "İman ederler",
+      "alternativeMeanings": [
+        "İnanırlar"
+      ],
+      "rootArabic": "أ م ن",
+      "rootTransliteration": "ʾ-M-N",
+      "rootMeanings": [
+        "Güvende olmak",
+        "Güven duymak",
+        "İnanmak ve iman etmek"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏ ‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏ ‏‏ ‏‏ ‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "قل لا أملك لنفسي نفعا ولا ضرا إلا ما شاء الله ولو كنت أعلم الغيب لاستكثرت من الخير وما مسني السوء إن أنا إلا نذير وبشير لقوم يؤمنون",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-23T21:08:55.981Z"
+}
