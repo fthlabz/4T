@@ -1,0 +1,184 @@
+{
+  "reference": "8:35",
+  "translation": "Beyt’in (Kâbe’nin) yanında onların ibadeti (namazı), ıslık çalmak ve el çırpmaktan ibaretti. Öyleyse, inkâr edip durmanız sebebiyle azabı tadın.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَ",
+      "literalMeaning": "ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مَا",
+      "literalMeaning": "değil; olumsuzluk edatı",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "كَانَ",
+      "literalMeaning": "idi; oldu",
+      "alternativeMeanings": [],
+      "rootArabic": "ك و ن",
+      "rootTransliteration": "K-W-N",
+      "rootMeanings": [
+        "Olmak, var olmak",
+        "Meydana gelmek, oluşmak"
+      ]
+    },
+    {
+      "arabic": "صَلَاتُهُمْ",
+      "literalMeaning": "onların ibadeti, duaları",
+      "alternativeMeanings": [
+        "namazları"
+      ],
+      "rootArabic": "ص ل و",
+      "rootTransliteration": "Ṣ-L-W",
+      "rootMeanings": [
+        "Dua etmek, yakarmak",
+        "İbadet etmek, namaz kılmak"
+      ]
+    },
+    {
+      "arabic": "عِندَ",
+      "literalMeaning": "yanında, katında",
+      "alternativeMeanings": [
+        "huzurunda"
+      ],
+      "rootArabic": "ع ن د",
+      "rootTransliteration": "ʿ-N-D",
+      "rootMeanings": [
+        "Birinin yanında veya katında bulunma",
+        "Hazır bulunma",
+        "İnat etme, karşı çıkma"
+      ]
+    },
+    {
+      "arabic": "الْبَيْتِ",
+      "literalMeaning": "Ev, Beyt",
+      "alternativeMeanings": [
+        "Kâbe"
+      ],
+      "rootArabic": "ب ي ت",
+      "rootTransliteration": "B-Y-T",
+      "rootMeanings": [
+        "Gece",
+        "Gecelemek, geceyi geçirmek",
+        "Ev, mesken"
+      ]
+    },
+    {
+      "arabic": "إِلَّا",
+      "literalMeaning": "ancak, dışında",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مُكَاءً",
+      "literalMeaning": "ıslık çalma",
+      "alternativeMeanings": [],
+      "rootArabic": "م ك و",
+      "rootTransliteration": "M-K-W",
+      "rootMeanings": [
+        "Islık çalmak, ıslık sesi çıkarmak"
+      ]
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "تَصْدِيَةً",
+      "literalMeaning": "el çırpma",
+      "alternativeMeanings": [],
+      "rootArabic": "ص د ي",
+      "rootTransliteration": "Ṣ-D-Y",
+      "rootMeanings": [
+        "Yankılanmak, ses vermek",
+        "Yankı veya karşılık sesi"
+      ]
+    },
+    {
+      "arabic": "فَ",
+      "literalMeaning": "öyleyse; bunun üzerine",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "ذُوقُوا",
+      "literalMeaning": "tadın",
+      "alternativeMeanings": [
+        "deneyimleyin"
+      ],
+      "rootArabic": "ذ و ق",
+      "rootTransliteration": "Dh-W-Q",
+      "rootMeanings": [
+        "Tatmak",
+        "Bir şeyi deneyimlemek, yaşamak"
+      ]
+    },
+    {
+      "arabic": "الْعَذَابَ",
+      "literalMeaning": "azabı, cezayı",
+      "alternativeMeanings": [],
+      "rootArabic": "ع ذ ب",
+      "rootTransliteration": "ʿ-Dh-B",
+      "rootMeanings": [
+        "Tatlılık, hoşluk; özellikle tatlı veya içimi hoş su",
+        "Azap etmek, cezalandırmak"
+      ]
+    },
+    {
+      "arabic": "بِمَا",
+      "literalMeaning": "…-den dolayı; …sebebiyle",
+      "alternativeMeanings": [
+        "yaptığınız şeyden ötürü"
+      ],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "كُنْتُمْ",
+      "literalMeaning": "siz idiniz; siz olup duruyordunuz",
+      "alternativeMeanings": [],
+      "rootArabic": "ك و ن",
+      "rootTransliteration": "K-W-N",
+      "rootMeanings": [
+        "Olmak, var olmak",
+        "Meydana gelmek, oluşmak"
+      ]
+    },
+    {
+      "arabic": "تَكْفُرُونَ",
+      "literalMeaning": "inkâr ediyorsunuz",
+      "alternativeMeanings": [
+        "nankörlük ediyorsunuz"
+      ],
+      "rootArabic": "ك ف ر",
+      "rootTransliteration": "K-F-R",
+      "rootMeanings": [
+        "Örtmek, gizlemek",
+        "İnkâr etmek, reddetmek",
+        "Nimete karşı nankörlük etmek"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "وما كان صلاتهم عند البيت إلا مكاء وتصدية فذوقوا العذاب بما كنتم تكفرون",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-25T23:30:12.135Z"
+}
