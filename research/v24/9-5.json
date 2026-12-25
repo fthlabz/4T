@@ -1,0 +1,303 @@
+{
+  "reference": "9:5",
+  "translation": "Haram aylar sona erince müşrikleri nerede bulursanız öldürün; onları yakalayın, kuşatın ve her gözetleme noktasında onlara pusu kurun. Eğer tövbe eder, namazı kılar ve zekâtı verirlerse, yollarını serbest bırakın. Şüphesiz Allah çok bağışlayandır, çok merhametlidir.",
+  "wordAnalysis": [
+    {
+      "arabic": "فَإِذَا",
+      "literalMeaning": "Artık/ne zaman ki",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "انْسَلَخَ",
+      "literalMeaning": "Sıyrılıp geçti; sona erdi",
+      "alternativeMeanings": [],
+      "rootArabic": "س ل خ",
+      "rootTransliteration": "S-L-KH",
+      "rootMeanings": [
+        "Deriyi yüzmek veya sıyırmak",
+        "Bir şeyden sıyrılmak ya da ayrılmak"
+      ]
+    },
+    {
+      "arabic": "الْأَشْهُرُ",
+      "literalMeaning": "Aylar",
+      "alternativeMeanings": [],
+      "rootArabic": "ش ه ر",
+      "rootTransliteration": "SH-H-R",
+      "rootMeanings": [
+        "Açığa çıkmak, görünür olmak",
+        "Duyurmak veya tanınır kılmak"
+      ]
+    },
+    {
+      "arabic": "الْحُرُمُ",
+      "literalMeaning": "Haram kılınmış, dokunulmaz",
+      "alternativeMeanings": [
+        "Kutsal"
+      ],
+      "rootArabic": "ح ر م",
+      "rootTransliteration": "Ḥ-R-M",
+      "rootMeanings": [
+        "Yasaklamak, haram kılmak",
+        "Dokunulmaz veya kutsal olmak",
+        "Engellemek, mahrum bırakmak"
+      ]
+    },
+    {
+      "arabic": "فَاقْتُلُوا",
+      "literalMeaning": "Öyleyse öldürün",
+      "alternativeMeanings": [],
+      "rootArabic": "ق ت ل",
+      "rootTransliteration": "Q-T-L",
+      "rootMeanings": [
+        "Öldürmek",
+        "Can almak"
+      ]
+    },
+    {
+      "arabic": "الْمُشْرِكِينَ",
+      "literalMeaning": "Allah’a ortak koşanları",
+      "alternativeMeanings": [],
+      "rootArabic": "ش ر ك",
+      "rootTransliteration": "SH-R-K",
+      "rootMeanings": [
+        "Paylaşmak, ortak olmak",
+        "Bir şeyi başkasına ortak kılmak"
+      ]
+    },
+    {
+      "arabic": "حَيْثُ",
+      "literalMeaning": "Nerede",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "وَجَدتُّمُوهُمْ",
+      "literalMeaning": "Onları bulduğunuzda",
+      "alternativeMeanings": [],
+      "rootArabic": "و ج د",
+      "rootTransliteration": "W-J-D",
+      "rootMeanings": [
+        "Bulmak, rastlamak",
+        "Bir şeyi elde etmek",
+        "Hissetmek, farkına varmak"
+      ]
+    },
+    {
+      "arabic": "وَخُذُوهُمْ",
+      "literalMeaning": "Ve onları yakalayın",
+      "alternativeMeanings": [
+        "Onları tutun"
+      ],
+      "rootArabic": "أ خ ذ",
+      "rootTransliteration": "ʾ-KH-DH",
+      "rootMeanings": [
+        "Almak",
+        "Yakalamak veya tutmak",
+        "Ele geçirmek"
+      ]
+    },
+    {
+      "arabic": "وَاحْصُرُوهُمْ",
+      "literalMeaning": "Ve onları kuşatın",
+      "alternativeMeanings": [
+        "Onları çevreleyip kısıtlayın"
+      ],
+      "rootArabic": "ح ص ر",
+      "rootTransliteration": "Ḥ-Ṣ-R",
+      "rootMeanings": [
+        "Çevrelemek",
+        "Kuşatmak veya hapsetmek",
+        "Sınırlamak, alıkoymak"
+      ]
+    },
+    {
+      "arabic": "وَاقْعُدُوا",
+      "literalMeaning": "Ve bekleyin, pusuya yatın",
+      "alternativeMeanings": [],
+      "rootArabic": "ق ع د",
+      "rootTransliteration": "Q-ʿ-D",
+      "rootMeanings": [
+        "Oturmak",
+        "Yerinde kalmak veya beklemek",
+        "Geri kalmak"
+      ]
+    },
+    {
+      "arabic": "لَهُمْ",
+      "literalMeaning": "Onlar için, onlara",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "كُلَّ",
+      "literalMeaning": "Her",
+      "alternativeMeanings": [],
+      "rootArabic": "ك ل ل",
+      "rootTransliteration": "K-L-L",
+      "rootMeanings": [
+        "Bütün, tamamı",
+        "Kapsamak, kuşatmak"
+      ]
+    },
+    {
+      "arabic": "مَرْصَدٍ",
+      "literalMeaning": "Gözetleme yeri",
+      "alternativeMeanings": [
+        "Pusu yeri"
+      ],
+      "rootArabic": "ر ص د",
+      "rootTransliteration": "R-Ṣ-D",
+      "rootMeanings": [
+        "Gözetlemek, izlemek",
+        "Beklemek, gözetim altında tutmak"
+      ]
+    },
+    {
+      "arabic": "فَإِن",
+      "literalMeaning": "Eğer",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "تَابُوا",
+      "literalMeaning": "Tövbe ederlerse, dönerlerse",
+      "alternativeMeanings": [],
+      "rootArabic": "ت و ب",
+      "rootTransliteration": "T-W-B",
+      "rootMeanings": [
+        "Dönmek, geri gelmek",
+        "Tövbe etmek"
+      ]
+    },
+    {
+      "arabic": "وَأَقَامُوا",
+      "literalMeaning": "Ve yerine getirirlerse, dosdoğru kılarlarsa",
+      "alternativeMeanings": [],
+      "rootArabic": "ق و م",
+      "rootTransliteration": "Q-W-M",
+      "rootMeanings": [
+        "Ayağa kalkmak, doğrulmak",
+        "Ayakta durmak",
+        "Bir işi üstlenmek veya sürdürmek"
+      ]
+    },
+    {
+      "arabic": "الصَّلَاةَ",
+      "literalMeaning": "Namazı",
+      "alternativeMeanings": [
+        "Dua ve ibadeti"
+      ],
+      "rootArabic": "ص ل و",
+      "rootTransliteration": "Ṣ-L-W",
+      "rootMeanings": [
+        "Dua etmek",
+        "İbadet ve namazla yönelmek"
+      ]
+    },
+    {
+      "arabic": "وَآتَوُا",
+      "literalMeaning": "Ve verirlerse",
+      "alternativeMeanings": [],
+      "rootArabic": "أ ت ي",
+      "rootTransliteration": "ʾ-T-Y",
+      "rootMeanings": [
+        "Gelmek, ulaşmak",
+        "Getirmek veya sunmak"
+      ]
+    },
+    {
+      "arabic": "الزَّكَاةَ",
+      "literalMeaning": "Zekâtı",
+      "alternativeMeanings": [
+        "Arındırıcı sadakayı"
+      ],
+      "rootArabic": "ز ك و",
+      "rootTransliteration": "Z-K-W",
+      "rootMeanings": [
+        "Arınmak, temizlenmek",
+        "Gelişmek, büyümek",
+        "Artmak, çoğalmak",
+        "Olgunlaşmak",
+        "İyileşmek, hayırlı hâle gelmek"
+      ]
+    },
+    {
+      "arabic": "فَخَلُّوا",
+      "literalMeaning": "Öyleyse serbest bırakın",
+      "alternativeMeanings": [],
+      "rootArabic": "خ ل و",
+      "rootTransliteration": "KH-L-W",
+      "rootMeanings": [
+        "Boş veya ıssız olmak",
+        "Bir şeyden ayrılmak, onu bırakmak",
+        "Bir başına kalmak"
+      ]
+    },
+    {
+      "arabic": "سَبِيلَهُمْ",
+      "literalMeaning": "Yollarını",
+      "alternativeMeanings": [],
+      "rootArabic": "س ب ل",
+      "rootTransliteration": "S-B-L",
+      "rootMeanings": [
+        "Yol, güzergâh",
+        "Bir şeye ulaşma yolu veya imkânı"
+      ]
+    },
+    {
+      "arabic": "إِنَّ",
+      "literalMeaning": "Şüphesiz, gerçekten",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "اللَّهَ",
+      "literalMeaning": "Allah",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "غَفُورٌ",
+      "literalMeaning": "Çok bağışlayandır",
+      "alternativeMeanings": [],
+      "rootArabic": "غ ف ر",
+      "rootTransliteration": "GH-F-R",
+      "rootMeanings": [
+        "Örtmek, gizlemek",
+        "Bağışlamak",
+        "Koruyup esirgemek"
+      ]
+    },
+    {
+      "arabic": "رَحِيمٌ",
+      "literalMeaning": "Çok merhametlidir",
+      "alternativeMeanings": [],
+      "rootArabic": "ر ح م",
+      "rootTransliteration": "R-Ḥ-M",
+      "rootMeanings": [
+        "Merhamet etmek, şefkat göstermek",
+        "Rahim, ana rahmi"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏ ‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏",
+  "arabicEmlaey": "فإذا انسلخ الأشهر الحرم فاقتلوا المشركين حيث وجدتموهم وخذوهم واحصروهم واقعدوا لهم كل مرصد فإن تابوا وأقاموا الصلاة وآتوا الزكاة فخلوا سبيلهم إن الله غفور رحيم",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-25T23:02:34.400Z"
+}
