@@ -1,0 +1,205 @@
+{
+  "reference": "9:17",
+  "translation": "Müşriklerin, kendi aleyhlerine inkâra tanıklık ederlerken Allah’ın mescidlerini imar etmeleri söz konusu olamaz. İşte onların yaptıkları boşa çıkmıştır; onlar ateşte ebedî kalacaklardır.",
+  "wordAnalysis": [
+    {
+      "arabic": "مَا",
+      "literalMeaning": "Olumsuzluk edatı; … değil / … olmaz",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "كَانَ",
+      "literalMeaning": "Oldu, gerçekleşti; burada olumsuz yapıyla “söz konusu olur”",
+      "alternativeMeanings": [],
+      "rootArabic": "ك و ن",
+      "rootTransliteration": "K-W-N",
+      "rootMeanings": [
+        "Olmak, var olmak",
+        "Meydana gelmek, gerçekleşmek"
+      ]
+    },
+    {
+      "arabic": "لِلْمُشْرِكِينَ",
+      "literalMeaning": "Müşriklere / müşriklerin",
+      "alternativeMeanings": [],
+      "rootArabic": "ش ر ك",
+      "rootTransliteration": "Ş-R-K",
+      "rootMeanings": [
+        "Ortak olmak, ortaklık",
+        "Paylaşmak, bir şeye ortak katmak"
+      ]
+    },
+    {
+      "arabic": "أَنْ",
+      "literalMeaning": "-mesi / -meleri; fiili isimleştiren edat",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يَعْمُرُوا",
+      "literalMeaning": "İmar etmeleri, bakıp gözetmeleri",
+      "alternativeMeanings": [
+        "Yaşatmaları, ibadete açık ve işler hâlde tutmaları"
+      ],
+      "rootArabic": "ع م ر",
+      "rootTransliteration": "ع-M-R",
+      "rootMeanings": [
+        "Yaşamak, hayat sürmek",
+        "Uzun ömürlü olmak",
+        "Bir yeri yerleşimle veya kullanımla mamur kılmak",
+        "İmar etmek, onarmak ve işler hâlde tutmak"
+      ]
+    },
+    {
+      "arabic": "مَسَاجِدَ",
+      "literalMeaning": "Mescitleri",
+      "alternativeMeanings": [],
+      "rootArabic": "س ج د",
+      "rootTransliteration": "S-C-D",
+      "rootMeanings": [
+        "Secde etmek",
+        "Boyun eğmek, yere kapanmak"
+      ]
+    },
+    {
+      "arabic": "اللَّهِ",
+      "literalMeaning": "Allah’ın",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "شَاهِدِينَ",
+      "literalMeaning": "Tanıklık edenler olarak / tanıklık ederlerken",
+      "alternativeMeanings": [],
+      "rootArabic": "ش ه د",
+      "rootTransliteration": "Ş-H-D",
+      "rootMeanings": [
+        "Hazır bulunmak",
+        "Görmek, gözlemlemek",
+        "Tanıklık etmek, şahitlikte bulunmak"
+      ]
+    },
+    {
+      "arabic": "عَلَىٰ",
+      "literalMeaning": "Aleyhine / üzerine",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أَنْفُسِهِمْ",
+      "literalMeaning": "Kendilerine, kendi aleyhlerine",
+      "alternativeMeanings": [],
+      "rootArabic": "ن ف س",
+      "rootTransliteration": "N-F-S",
+      "rootMeanings": [
+        "Kişinin kendisi, öz benliği",
+        "Can, hayat",
+        "Nefes"
+      ]
+    },
+    {
+      "arabic": "بِالْكُفْرِ",
+      "literalMeaning": "İnkârla / küfre",
+      "alternativeMeanings": [],
+      "rootArabic": "ك ف ر",
+      "rootTransliteration": "K-F-R",
+      "rootMeanings": [
+        "Örtmek, gizlemek",
+        "İnkâr etmek, gerçeği reddetmek",
+        "Nankörlük etmek"
+      ]
+    },
+    {
+      "arabic": "أُولَٰئِكَ",
+      "literalMeaning": "İşte onlar",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "حَبِطَتْ",
+      "literalMeaning": "Boşa çıktı, sonuçsuz kaldı",
+      "alternativeMeanings": [],
+      "rootArabic": "ح ب ط",
+      "rootTransliteration": "Ḥ-B-Ṭ",
+      "rootMeanings": [
+        "Boşa çıkmak, sonuçsuz kalmak",
+        "Değerini ve etkisini yitirmek"
+      ]
+    },
+    {
+      "arabic": "أَعْمَالُهُمْ",
+      "literalMeaning": "Onların işleri, yaptıkları",
+      "alternativeMeanings": [],
+      "rootArabic": "ع م ل",
+      "rootTransliteration": "ع-M-L",
+      "rootMeanings": [
+        "İş yapmak",
+        "Eylemde bulunmak",
+        "Yapılan iş, eylem ve faaliyet"
+      ]
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "فِي",
+      "literalMeaning": "-de / içinde",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "النَّارِ",
+      "literalMeaning": "Ateşte",
+      "alternativeMeanings": [],
+      "rootArabic": "ن و ر",
+      "rootTransliteration": "N-W-R",
+      "rootMeanings": [
+        "Işık, aydınlık",
+        "Parlaklık, ışık saçma"
+      ]
+    },
+    {
+      "arabic": "هُمْ",
+      "literalMeaning": "Onlar",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "خَالِدُونَ",
+      "literalMeaning": "Kalıcı olanlar, ebedî kalanlar",
+      "alternativeMeanings": [],
+      "rootArabic": "خ ل د",
+      "rootTransliteration": "Ḫ-L-D",
+      "rootMeanings": [
+        "Kalmak, sürmek",
+        "Süreklilik, kalıcılık"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏ ‏",
+  "arabicEmlaey": "ما كان للمشركين أن يعمروا مساجد الله شاهدين على أنفسهم بالكفر أولئك حبطت أعمالهم وفي النار هم خالدون",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-25T23:49:36.828Z"
+}
