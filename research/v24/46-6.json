@@ -1,0 +1,121 @@
+{
+  "reference": "46:6",
+  "translation": "İnsanlar bir araya getirildiğinde, kendilerine tapılanlar onlara düşman kesilecek ve onların kendilerine tapınmasını inkâr edecekler.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَ",
+      "literalMeaning": "ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "إِذَا",
+      "literalMeaning": "-dığında; ne zaman",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "حُشِرَ",
+      "literalMeaning": "bir araya getirildi; toplandı",
+      "alternativeMeanings": [],
+      "rootArabic": "ح ش ر",
+      "rootTransliteration": "Ḥ-Š-R",
+      "rootMeanings": [
+        "Toplamak, bir araya getirmek",
+        "Bir topluluğu sevk ederek toplamak"
+      ]
+    },
+    {
+      "arabic": "النَّاسُ",
+      "literalMeaning": "insanlar",
+      "alternativeMeanings": [],
+      "rootArabic": "أ ن س",
+      "rootTransliteration": "ʾ-N-S",
+      "rootMeanings": [
+        "İnsan, insan topluluğu",
+        "Ünsiyet, yakınlık ve aşinalık",
+        "Farkına varmak, algılamak"
+      ]
+    },
+    {
+      "arabic": "كَانُوا",
+      "literalMeaning": "oldular; olacaklar",
+      "alternativeMeanings": [],
+      "rootArabic": "ك و ن",
+      "rootTransliteration": "K-W-N",
+      "rootMeanings": [
+        "Olmak, var olmak",
+        "Meydana gelmek, hâle gelmek"
+      ]
+    },
+    {
+      "arabic": "لَهُمْ",
+      "literalMeaning": "onlara; onlara karşı",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أَعْدَاءً",
+      "literalMeaning": "düşmanlar",
+      "alternativeMeanings": [],
+      "rootArabic": "ع د و",
+      "rootTransliteration": "ʿ-D-W",
+      "rootMeanings": [
+        "Düşmanlık ve husumet",
+        "Saldırganlık, sınırı aşma ve haksızlık",
+        "Uzaklık ve ayrılık",
+        "Aşmak, ötesine geçmek"
+      ]
+    },
+    {
+      "arabic": "وَكَانُوا",
+      "literalMeaning": "ve oldular; ve olacaklar",
+      "alternativeMeanings": [],
+      "rootArabic": "ك و ن",
+      "rootTransliteration": "K-W-N",
+      "rootMeanings": [
+        "Olmak, var olmak",
+        "Meydana gelmek, hâle gelmek"
+      ]
+    },
+    {
+      "arabic": "بِعِبَادَتِهِمْ",
+      "literalMeaning": "onların tapınmalarını; kendilerine tapınmalarını",
+      "alternativeMeanings": [],
+      "rootArabic": "ع ب د",
+      "rootTransliteration": "ʿ-B-D",
+      "rootMeanings": [
+        "Kulluk etmek, ibadet etmek",
+        "Hizmet etmek ve boyun eğmek",
+        "Kölelik ve kulluk durumu",
+        "Yolu işleyip düzgün hâle getirmek"
+      ]
+    },
+    {
+      "arabic": "كَافِرِينَ",
+      "literalMeaning": "inkâr edenler",
+      "alternativeMeanings": [
+        "Yadsıyanlar"
+      ],
+      "rootArabic": "ك ف ر",
+      "rootTransliteration": "K-F-R",
+      "rootMeanings": [
+        "Örtmek, gizlemek",
+        "İnkâr etmek, gerçeği reddetmek",
+        "Nankörlük etmek, nimeti tanımamak"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏‏ ‏‏‏‏‏ ‏",
+  "arabicEmlaey": "وإذا حشر الناس كانوا لهم أعداء وكانوا بعبادتهم كافرين",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-25T19:16:16.047Z"
+}
