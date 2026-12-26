@@ -1,0 +1,177 @@
+{
+  "reference": "10:10",
+  "translation": "Oradaki duaları, “Allah’ım, Sen noksanlıklardan münezzehsin (Seni tenzih ederim)!”; selamlaşmaları, “Selâm!”; dualarının sonu da “Hamd, âlemlerin Rabbi Allah’a mahsustur” demeleridir.",
+  "wordAnalysis": [
+    {
+      "arabic": "دَعْوَاهُمْ",
+      "literalMeaning": "Onların duası, yakarışı",
+      "alternativeMeanings": [],
+      "rootArabic": "د ع و",
+      "rootTransliteration": "D-ʿ-W",
+      "rootMeanings": [
+        "Çağırmak, seslenmek",
+        "Davet etmek",
+        "Dua etmek, yakarmak",
+        "İddia etmek"
+      ]
+    },
+    {
+      "arabic": "فِيهَا",
+      "literalMeaning": "Orada, onun içinde",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "سُبْحَانَكَ",
+      "literalMeaning": "Seni eksikliklerden tenzih ederim; Sen noksanlıklardan uzaksın",
+      "alternativeMeanings": [
+        "Sen yücesin"
+      ],
+      "rootArabic": "س ب ح",
+      "rootTransliteration": "S-B-Ḥ",
+      "rootMeanings": [
+        "Yüzmek",
+        "Hızla hareket etmek",
+        "Allah’ı yüceltip eksikliklerden uzak tutmak"
+      ]
+    },
+    {
+      "arabic": "اللَّهُمَّ",
+      "literalMeaning": "Ey Allah’ım",
+      "alternativeMeanings": [],
+      "rootArabic": "أ ل ه",
+      "rootTransliteration": "ʾ-L-H",
+      "rootMeanings": [
+        "İlah olmak, ibadete layık olmak",
+        "İlah, kendisine ibadet edilen"
+      ]
+    },
+    {
+      "arabic": "وَتَحِيَّتُهُمْ",
+      "literalMeaning": "Ve onların selamlaşması",
+      "alternativeMeanings": [
+        "Ve onların selamı"
+      ],
+      "rootArabic": "ح ي ي",
+      "rootTransliteration": "Ḥ-Y-Y",
+      "rootMeanings": [
+        "Yaşamak, hayat",
+        "Selam vermek, selamlamak",
+        "Selamlama, selam"
+      ]
+    },
+    {
+      "arabic": "فِيهَا",
+      "literalMeaning": "Orada, onun içinde",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "سَلَامٌ",
+      "literalMeaning": "Selâm, esenlik",
+      "alternativeMeanings": [],
+      "rootArabic": "س ل م",
+      "rootTransliteration": "S-L-M",
+      "rootMeanings": [
+        "Sağlam ve esen olmak",
+        "Zarar ve kusurdan uzak olmak",
+        "Barış, esenlik",
+        "Teslim olmak"
+      ]
+    },
+    {
+      "arabic": "وَآخِرُ",
+      "literalMeaning": "Ve sonu",
+      "alternativeMeanings": [
+        "Ve en sonu"
+      ],
+      "rootArabic": "أ خ ر",
+      "rootTransliteration": "ʾ-KH-R",
+      "rootMeanings": [
+        "Geri kalmak, geride olmak",
+        "Sonra gelmek, gecikmek",
+        "Son, en son"
+      ]
+    },
+    {
+      "arabic": "دَعْوَاهُمْ",
+      "literalMeaning": "Onların duası, yakarışı",
+      "alternativeMeanings": [],
+      "rootArabic": "د ع و",
+      "rootTransliteration": "D-ʿ-W",
+      "rootMeanings": [
+        "Çağırmak, seslenmek",
+        "Davet etmek",
+        "Dua etmek, yakarmak",
+        "İddia etmek"
+      ]
+    },
+    {
+      "arabic": "أَنَّ",
+      "literalMeaning": "Şu ki; -dığı",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الْحَمْدُ",
+      "literalMeaning": "Hamd, övgü",
+      "alternativeMeanings": [],
+      "rootArabic": "ح م د",
+      "rootTransliteration": "Ḥ-M-D",
+      "rootMeanings": [
+        "Övmek, güzel niteliklerini anmak",
+        "Hamd, övgü"
+      ]
+    },
+    {
+      "arabic": "لِلَّهِ",
+      "literalMeaning": "Allah’a aittir; Allah’a mahsustur",
+      "alternativeMeanings": [],
+      "rootArabic": "أ ل ه",
+      "rootTransliteration": "ʾ-L-H",
+      "rootMeanings": [
+        "İlah olmak, ibadete layık olmak",
+        "İlah, kendisine ibadet edilen"
+      ]
+    },
+    {
+      "arabic": "رَبِّ",
+      "literalMeaning": "Rabbi; sahibi ve yöneticisi",
+      "alternativeMeanings": [
+        "Yetiştirip geliştiren"
+      ],
+      "rootArabic": "ر ب ب",
+      "rootTransliteration": "R-B-B",
+      "rootMeanings": [
+        "Sahip olmak",
+        "Yönetmek, hükmetmek",
+        "Yetiştirmek, geliştirmek"
+      ]
+    },
+    {
+      "arabic": "الْعَالَمِينَ",
+      "literalMeaning": "Âlemlerin",
+      "alternativeMeanings": [
+        "Bütün varlıkların"
+      ],
+      "rootArabic": "ع ل م",
+      "rootTransliteration": "ʿ-L-M",
+      "rootMeanings": [
+        "Bilmek, bilgi",
+        "İşaret, alamet"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏ ‏‏ ‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "دعواهم فيها سبحانك اللهم وتحيتهم فيها سلام وآخر دعواهم أن الحمد لله رب العالمين",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-26T23:11:30.102Z"
+}
