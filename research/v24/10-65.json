@@ -1,0 +1,125 @@
+{
+  "reference": "10:65",
+  "translation": "Onların söyledikleri seni üzmesin. Şüphesiz bütün izzet (güç ve üstünlük) Allah’a aittir. O, her şeyi işitendir, bilendir.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "لَا",
+      "literalMeaning": "…mesin (yasak/olumsuzluk edatı)",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يَحْزُنْكَ",
+      "literalMeaning": "Seni üzmesin, kedere düşürmesin",
+      "alternativeMeanings": [],
+      "rootArabic": "ح ز ن",
+      "rootTransliteration": "Ḥ-Z-N",
+      "rootMeanings": [
+        "Üzüntü, keder",
+        "Engebeli veya sert arazi"
+      ]
+    },
+    {
+      "arabic": "قَوْلُهُمْ",
+      "literalMeaning": "Onların sözü, söyledikleri",
+      "alternativeMeanings": [],
+      "rootArabic": "ق و ل",
+      "rootTransliteration": "Q-W-L",
+      "rootMeanings": [
+        "Söylemek, söz söylemek",
+        "Söz, ifade"
+      ]
+    },
+    {
+      "arabic": "إِنَّ",
+      "literalMeaning": "Şüphesiz, gerçekten",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الْعِزَّةَ",
+      "literalMeaning": "İzzet, güç ve üstünlük",
+      "alternativeMeanings": [
+        "Şeref ve yücelik",
+        "Kudret ve galibiyet"
+      ],
+      "rootArabic": "ع ز ز",
+      "rootTransliteration": "ʿ-Z-Z",
+      "rootMeanings": [
+        "Güç, kuvvet ve kudret",
+        "Üstünlük, galibiyet ve erişilmezlik",
+        "Şeref ve değer",
+        "Az bulunma, nadirlik"
+      ]
+    },
+    {
+      "arabic": "لِلَّهِ",
+      "literalMeaning": "Allah’a ait, Allah’ındır",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "جَمِيعًا",
+      "literalMeaning": "Tümüyle, bütünüyle",
+      "alternativeMeanings": [],
+      "rootArabic": "ج م ع",
+      "rootTransliteration": "J-M-ʿ",
+      "rootMeanings": [
+        "Toplamak, bir araya getirmek",
+        "Birleşmek, bir arada bulunmak",
+        "Topluluk, toplam ve bütün"
+      ]
+    },
+    {
+      "arabic": "هُوَ",
+      "literalMeaning": "O",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "السَّمِيعُ",
+      "literalMeaning": "İşiten, işitendir",
+      "alternativeMeanings": [],
+      "rootArabic": "س م ع",
+      "rootTransliteration": "S-M-ʿ",
+      "rootMeanings": [
+        "İşitmek, dinlemek",
+        "İşitme yoluyla algılamak"
+      ]
+    },
+    {
+      "arabic": "الْعَلِيمُ",
+      "literalMeaning": "Bilen, bilendir",
+      "alternativeMeanings": [],
+      "rootArabic": "ع ل م",
+      "rootTransliteration": "ʿ-L-M",
+      "rootMeanings": [
+        "Bilmek, bilgi sahibi olmak",
+        "Tanımak, farkına varmak",
+        "İşaret, belirti ve alamet"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "ولا يحزنك قولهم إن العزة لله جميعا هو السميع العليم",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-26T23:33:37.281Z"
+}
