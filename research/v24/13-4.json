@@ -1,0 +1,380 @@
+{
+  "reference": "13:4",
+  "translation": "Yeryüzünde birbirine bitişik kara parçaları; üzüm bağları, ekinler ve aynı kökten çıkan hurma ağaçlarıyla ayrı köklerden çıkan hurma ağaçları vardır. Bunların hepsi tek bir suyla sulanır. Buna rağmen ürünleri bakımından bazısını bazısına üstün kılıyoruz. Şüphesiz bunda aklını kullanan bir topluluk için elbette işaretler vardır.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "فِي",
+      "literalMeaning": "İçinde, -de/-da",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الْأَرْضِ",
+      "literalMeaning": "Yeryüzü, yer",
+      "alternativeMeanings": [],
+      "rootArabic": "أ ر ض",
+      "rootTransliteration": "ʾ-R-Ḍ",
+      "rootMeanings": [
+        "Yer, toprak",
+        "Yeryüzü, kara"
+      ]
+    },
+    {
+      "arabic": "قِطَعٌ",
+      "literalMeaning": "Parçalar, kesimler",
+      "alternativeMeanings": [],
+      "rootArabic": "ق ط ع",
+      "rootTransliteration": "Q-Ṭ-ʿ",
+      "rootMeanings": [
+        "Kesmek, ayırmak",
+        "Parça, bölüm",
+        "Kesilme, kopma"
+      ]
+    },
+    {
+      "arabic": "مُتَجَاوِرَاتٌ",
+      "literalMeaning": "Birbirine bitişik, komşu",
+      "alternativeMeanings": [],
+      "rootArabic": "ج و ر",
+      "rootTransliteration": "J-W-R",
+      "rootMeanings": [
+        "Komşu olmak, yakınında bulunmak",
+        "Koruma sağlamak, himaye etmek",
+        "Doğrudan sapmak, haksızlık etmek"
+      ]
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "جَنَّاتٌ",
+      "literalMeaning": "Bahçeler",
+      "alternativeMeanings": [],
+      "rootArabic": "ج ن ن",
+      "rootTransliteration": "J-N-N",
+      "rootMeanings": [
+        "Örtmek, gizlemek",
+        "Gizli veya örtülü olmak",
+        "Yoğun bitki örtüsüyle kaplı bahçe",
+        "Aklın örtülmesi, delirme"
+      ]
+    },
+    {
+      "arabic": "مِنْ",
+      "literalMeaning": "-den/-dan; burada türünü belirtir",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أَعْنَابٍ",
+      "literalMeaning": "Üzümler, üzüm asmaları",
+      "alternativeMeanings": [],
+      "rootArabic": "ع ن ب",
+      "rootTransliteration": "ʿ-N-B",
+      "rootMeanings": [
+        "Üzüm",
+        "Üzüm asması"
+      ]
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "زَرْعٌ",
+      "literalMeaning": "Ekin, ekili ürün",
+      "alternativeMeanings": [],
+      "rootArabic": "ز ر ع",
+      "rootTransliteration": "Z-R-ʿ",
+      "rootMeanings": [
+        "Tohum ekmek",
+        "Ekin ekmek, yetiştirmek",
+        "Ekin, ekili ürün"
+      ]
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "نَخِيلٌ",
+      "literalMeaning": "Hurma ağaçları",
+      "alternativeMeanings": [],
+      "rootArabic": "ن خ ل",
+      "rootTransliteration": "N-KH-L",
+      "rootMeanings": [
+        "Hurma ağacı",
+        "Eleme, ayıklama"
+      ]
+    },
+    {
+      "arabic": "صِنْوَانٌ",
+      "literalMeaning": "Aynı kökten çıkan hurma ağaçları",
+      "alternativeMeanings": [
+        "Ortak kökten çıkan hurma gövdeleri"
+      ],
+      "rootArabic": "ص ن و",
+      "rootTransliteration": "Ṣ-N-W",
+      "rootMeanings": [
+        "Aynı kökten çıkan hurma gövdesi veya kolu",
+        "Aynı kökten gelen eş, benzer ya da kardeş"
+      ]
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "غَيْرُ",
+      "literalMeaning": "Başka, olmayan",
+      "alternativeMeanings": [],
+      "rootArabic": "غ ي ر",
+      "rootTransliteration": "GH-Y-R",
+      "rootMeanings": [
+        "Değişmek, başkalaşmak",
+        "Başka, farklı",
+        "Değiştirmek"
+      ]
+    },
+    {
+      "arabic": "صِنْوَانٍ",
+      "literalMeaning": "Aynı kökten çıkanlar",
+      "alternativeMeanings": [
+        "Ortak kökten çıkan hurma gövdeleri"
+      ],
+      "rootArabic": "ص ن و",
+      "rootTransliteration": "Ṣ-N-W",
+      "rootMeanings": [
+        "Aynı kökten çıkan hurma gövdesi veya kolu",
+        "Aynı kökten gelen eş, benzer ya da kardeş"
+      ]
+    },
+    {
+      "arabic": "يُسْقَىٰ",
+      "literalMeaning": "Sulandırılır, sulanır",
+      "alternativeMeanings": [],
+      "rootArabic": "س ق ي",
+      "rootTransliteration": "S-Q-Y",
+      "rootMeanings": [
+        "Su içirmek",
+        "Sulamak, su vermek"
+      ]
+    },
+    {
+      "arabic": "بِ",
+      "literalMeaning": "İle",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مَاءٍ",
+      "literalMeaning": "Su",
+      "alternativeMeanings": [],
+      "rootArabic": "م و ه",
+      "rootTransliteration": "M-W-H",
+      "rootMeanings": [
+        "Su",
+        "Sulu veya nemli olma"
+      ]
+    },
+    {
+      "arabic": "وَاحِدٍ",
+      "literalMeaning": "Bir, tek",
+      "alternativeMeanings": [],
+      "rootArabic": "و ح د",
+      "rootTransliteration": "W-Ḥ-D",
+      "rootMeanings": [
+        "Bir olmak",
+        "Teklik, birlik",
+        "Yalnız ve eşsiz olmak"
+      ]
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "نُفَضِّلُ",
+      "literalMeaning": "Üstün kılıyoruz, tercih ediyoruz",
+      "alternativeMeanings": [],
+      "rootArabic": "ف ض ل",
+      "rootTransliteration": "F-Ḍ-L",
+      "rootMeanings": [
+        "Artan, geriye kalan",
+        "Fazlalık, üstünlük",
+        "Lütuf, iyilik",
+        "Üstün olmak veya üstün kılmak"
+      ]
+    },
+    {
+      "arabic": "بَعْضَهَا",
+      "literalMeaning": "Onların bazısını",
+      "alternativeMeanings": [],
+      "rootArabic": "ب ع ض",
+      "rootTransliteration": "B-ʿ-Ḍ",
+      "rootMeanings": [
+        "Bir parça, bir bölüm",
+        "Bazısı, bir kısmı"
+      ]
+    },
+    {
+      "arabic": "عَلَىٰ",
+      "literalMeaning": "-e/-a; üzerine",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "بَعْضٍ",
+      "literalMeaning": "Bazısına",
+      "alternativeMeanings": [],
+      "rootArabic": "ب ع ض",
+      "rootTransliteration": "B-ʿ-Ḍ",
+      "rootMeanings": [
+        "Bir parça, bir bölüm",
+        "Bazısı, bir kısmı"
+      ]
+    },
+    {
+      "arabic": "فِي",
+      "literalMeaning": "-de/-da; bakımından",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الْأُكُلِ",
+      "literalMeaning": "Yenilen ürün, ürün",
+      "alternativeMeanings": [
+        "Meyve ve mahsul"
+      ],
+      "rootArabic": "أ ك ل",
+      "rootTransliteration": "ʾ-K-L",
+      "rootMeanings": [
+        "Yemek, tüketmek",
+        "Yiyecek, yenilen şey"
+      ]
+    },
+    {
+      "arabic": "إِنَّ",
+      "literalMeaning": "Şüphesiz, gerçekten",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "فِي",
+      "literalMeaning": "-de/-da",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "ذَٰلِكَ",
+      "literalMeaning": "Bunda, o şeyde",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "لَـ",
+      "literalMeaning": "Elbette; vurgu edatı",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "آيَاتٍ",
+      "literalMeaning": "İşaretler, ayetler",
+      "alternativeMeanings": [
+        "Deliller"
+      ],
+      "rootArabic": "ء ي ي",
+      "rootTransliteration": "ʾ-Y-Y",
+      "rootMeanings": [
+        "İşaret etmek, göstermek",
+        "Belirti, işaret"
+      ]
+    },
+    {
+      "arabic": "لِ",
+      "literalMeaning": "İçin",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "قَوْمٍ",
+      "literalMeaning": "Topluluk, halk",
+      "alternativeMeanings": [],
+      "rootArabic": "ق و م",
+      "rootTransliteration": "Q-W-M",
+      "rootMeanings": [
+        "Ayağa kalkmak, durmak",
+        "Doğrulmak, ayakta tutmak",
+        "Üstlenmek, yürütmek",
+        "Topluluk, halk"
+      ]
+    },
+    {
+      "arabic": "يَعْقِلُونَ",
+      "literalMeaning": "Akıl yürütürler, akıllarını kullanırlar",
+      "alternativeMeanings": [],
+      "rootArabic": "ع ق ل",
+      "rootTransliteration": "ʿ-Q-L",
+      "rootMeanings": [
+        "Bağlamak, tutmak",
+        "Engellemek, alıkoymak",
+        "Anlamak, akıl yürütmek"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏ ‏‏‏ ‏ ‏‏‏‏‏ ‏‏ ‏ ‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "وفي الأرض قطع متجاورات وجنات من أعناب وزرع ونخيل صنوان وغير صنوان يسقى بماء واحد ونفضل بعضها على بعض في الأكل إن في ذلك لآيات لقوم يعقلون",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-27T23:52:02.082Z"
+}
