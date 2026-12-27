@@ -1,0 +1,369 @@
+{
+  "reference": "13:11",
+  "translation": "Onun için, önünden ve arkasından peş peşe gelen gözetleyiciler vardır; onu Allah’ın emriyle (Allah’ın buyruğuna göre) korurlar. Şüphesiz Allah, bir topluluğun durumunu, onlar kendi içlerinde olanı değiştirmedikçe değiştirmez. Allah bir topluluğa kötülük (kötü bir durum) dilediğinde ise onu geri çevirecek kimse yoktur; onların O’ndan başka hiçbir koruyucusu da yoktur.",
+  "wordAnalysis": [
+    {
+      "arabic": "لَهُ",
+      "literalMeaning": "onun için; ona ait",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مُعَقِّبَاتٌ",
+      "literalMeaning": "peş peşe gelenler; takipçiler",
+      "alternativeMeanings": [
+        "gözetleyiciler"
+      ],
+      "rootArabic": "ع ق ب",
+      "rootTransliteration": "ʿ-Q-B",
+      "rootMeanings": [
+        "Ardından gelmek, izlemek",
+        "Topuk ve arka taraf",
+        "Bir şeyin ardından gelen sonuç"
+      ]
+    },
+    {
+      "arabic": "مِنْ",
+      "literalMeaning": "-den, -dan",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "بَيْنِ",
+      "literalMeaning": "arası; ön tarafı",
+      "alternativeMeanings": [],
+      "rootArabic": "ب ي ن",
+      "rootTransliteration": "B-Y-N",
+      "rootMeanings": [
+        "Ayırmak, birbirinden uzaklaştırmak",
+        "Açık ve belirgin olmak",
+        "İki şey arasındaki mesafe veya aralık"
+      ]
+    },
+    {
+      "arabic": "يَدَيْهِ",
+      "literalMeaning": "iki eli; önü",
+      "alternativeMeanings": [],
+      "rootArabic": "ي د ي",
+      "rootTransliteration": "Y-D-Y",
+      "rootMeanings": [
+        "El",
+        "Güç, kudret veya yetki",
+        "Birinin eliyle yaptığı iyilik ya da katkı"
+      ]
+    },
+    {
+      "arabic": "وَمِنْ",
+      "literalMeaning": "ve ...-den, ...-dan",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "خَلْفِهِ",
+      "literalMeaning": "arkasından; arkasında",
+      "alternativeMeanings": [],
+      "rootArabic": "خ ل ف",
+      "rootTransliteration": "KH-L-F",
+      "rootMeanings": [
+        "Arkadan gelmek",
+        "Birinin yerine geçmek, ardıl olmak",
+        "Geride veya arkada bulunmak"
+      ]
+    },
+    {
+      "arabic": "يَحْفَظُونَهُ",
+      "literalMeaning": "onu korurlar; gözetirler",
+      "alternativeMeanings": [],
+      "rootArabic": "ح ف ظ",
+      "rootTransliteration": "Ḥ-F-Ẓ",
+      "rootMeanings": [
+        "Korumak, gözetmek",
+        "Saklamak, muhafaza etmek",
+        "Ezberde tutmak"
+      ]
+    },
+    {
+      "arabic": "مِنْ",
+      "literalMeaning": "-den, -dan; ile",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أَمْرِ",
+      "literalMeaning": "emir; buyruk",
+      "alternativeMeanings": [
+        "iş, durum"
+      ],
+      "rootArabic": "أ م ر",
+      "rootTransliteration": "ʾ-M-R",
+      "rootMeanings": [
+        "Emretmek, buyurmak",
+        "Buyruk veya talimat",
+        "İş, mesele veya durum"
+      ]
+    },
+    {
+      "arabic": "اللَّهِ",
+      "literalMeaning": "Allah’ın",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "إِنَّ",
+      "literalMeaning": "şüphesiz; gerçekten",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "اللَّهَ",
+      "literalMeaning": "Allah",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "لَا",
+      "literalMeaning": "-maz, -mez",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يُغَيِّرُ",
+      "literalMeaning": "değiştirir",
+      "alternativeMeanings": [],
+      "rootArabic": "غ ي ر",
+      "rootTransliteration": "GH-Y-R",
+      "rootMeanings": [
+        "Başka olmak veya başka hâle gelmek",
+        "Değişmek, farklılaşmak",
+        "Değiştirmek, başka hâle sokmak"
+      ]
+    },
+    {
+      "arabic": "مَا",
+      "literalMeaning": "şeyi; durumu",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "بِقَوْمٍ",
+      "literalMeaning": "bir toplulukta; bir topluluğun",
+      "alternativeMeanings": [],
+      "rootArabic": "ق و م",
+      "rootTransliteration": "Q-W-M",
+      "rootMeanings": [
+        "Ayağa kalkmak, doğrulmak",
+        "Ayakta durmak, sürdürmek",
+        "Bir işi üstlenmek veya yerine getirmek",
+        "Topluluk, halk"
+      ]
+    },
+    {
+      "arabic": "حَتَّى",
+      "literalMeaning": "-medikçe; ... oluncaya kadar",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يُغَيِّرُوا",
+      "literalMeaning": "değiştirirler",
+      "alternativeMeanings": [],
+      "rootArabic": "غ ي ر",
+      "rootTransliteration": "GH-Y-R",
+      "rootMeanings": [
+        "Başka olmak veya başka hâle gelmek",
+        "Değişmek, farklılaşmak",
+        "Değiştirmek, başka hâle sokmak"
+      ]
+    },
+    {
+      "arabic": "مَا",
+      "literalMeaning": "şeyi; olanı",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "بِأَنْفُسِهِمْ",
+      "literalMeaning": "kendi içlerinde olanı; kendilerinde olanı",
+      "alternativeMeanings": [],
+      "rootArabic": "ن ف س",
+      "rootTransliteration": "N-F-S",
+      "rootMeanings": [
+        "Nefes almak veya soluk",
+        "Can, ruh veya kişi",
+        "Kişinin kendisi, öz benliği",
+        "Bir şeyin özü veya iç yüzü"
+      ]
+    },
+    {
+      "arabic": "وَإِذَا",
+      "literalMeaning": "ve ...-dığında; ve ...-ince",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أَرَادَ",
+      "literalMeaning": "diledi; istedi",
+      "alternativeMeanings": [],
+      "rootArabic": "ر و د",
+      "rootTransliteration": "R-W-D",
+      "rootMeanings": [
+        "Aramak, istemek",
+        "Bir şeyi amaçlamak veya dilemek"
+      ]
+    },
+    {
+      "arabic": "اللَّهُ",
+      "literalMeaning": "Allah",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "بِقَوْمٍ",
+      "literalMeaning": "bir topluluğa; bir topluluk hakkında",
+      "alternativeMeanings": [],
+      "rootArabic": "ق و م",
+      "rootTransliteration": "Q-W-M",
+      "rootMeanings": [
+        "Ayağa kalkmak, doğrulmak",
+        "Ayakta durmak, sürdürmek",
+        "Bir işi üstlenmek veya yerine getirmek",
+        "Topluluk, halk"
+      ]
+    },
+    {
+      "arabic": "سُوءًا",
+      "literalMeaning": "kötülük",
+      "alternativeMeanings": [
+        "kötü durum, zarar"
+      ],
+      "rootArabic": "س و أ",
+      "rootTransliteration": "S-W-ʾ",
+      "rootMeanings": [
+        "Kötü veya çirkin olmak",
+        "Kötülük, zarar veya sıkıntı",
+        "Bir şeyi kötü ve nahoş kılmak"
+      ]
+    },
+    {
+      "arabic": "فَلَا",
+      "literalMeaning": "artık ... yok; bu yüzden ... olmaz",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مَرَدَّ",
+      "literalMeaning": "geri çevirme; önleme",
+      "alternativeMeanings": [],
+      "rootArabic": "ر د د",
+      "rootTransliteration": "R-D-D",
+      "rootMeanings": [
+        "Geri döndürmek",
+        "Reddetmek, karşılık vermek",
+        "Bir şeyi engellemek veya geri çevirmek"
+      ]
+    },
+    {
+      "arabic": "لَهُ",
+      "literalMeaning": "onu; ona",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "وَمَا",
+      "literalMeaning": "ve ... yoktur",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "لَهُمْ",
+      "literalMeaning": "onlar için; onların",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مِنْ",
+      "literalMeaning": "-den başka; hiçbir",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "دُونِهِ",
+      "literalMeaning": "O’ndan başka; O’nun dışında",
+      "alternativeMeanings": [
+        "O’ndan aşağı veya O’nun ötesinde"
+      ],
+      "rootArabic": "د و ن",
+      "rootTransliteration": "D-W-N",
+      "rootMeanings": [
+        "Aşağıda veya daha alt düzeyde olmak",
+        "Bir şeyin ötesinde ya da dışında bulunmak",
+        "Bir şeyden daha aşağı veya daha az olmak"
+      ]
+    },
+    {
+      "arabic": "مِنْ",
+      "literalMeaning": "hiçbir; herhangi bir",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "وَالٍ",
+      "literalMeaning": "koruyucu; sahip çıkan",
+      "alternativeMeanings": [
+        "yakın dost, yönetici"
+      ],
+      "rootArabic": "و ل ي",
+      "rootTransliteration": "W-L-Y",
+      "rootMeanings": [
+        "Yakın olmak",
+        "Bir şeyin ardından gelmek veya onu izlemek",
+        "Bir işi üstlenmek, yönetmek",
+        "Dostluk, bağlılık ve koruyuculuk"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏ ‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏‏ ‏‏‏ ‏‏ ‏‏ ‏ ‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏ ‏",
+  "arabicEmlaey": "له معقبات من بين يديه ومن خلفه يحفظونه من أمر الله إن الله لا يغير ما بقوم حتى يغيروا ما بأنفسهم وإذا أراد الله بقوم سوءا فلا مرد له وما لهم من دونه من وال",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-27T23:55:42.921Z"
+}
