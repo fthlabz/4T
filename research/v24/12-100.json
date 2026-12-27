@@ -1,0 +1,502 @@
+{
+  "reference": "12:100",
+  "translation": "Ana babasını tahtın üzerine çıkardı (tahta oturttu); hepsi onun önünde secde ederek yere kapandılar. Yusuf, “Babacığım! İşte bu, daha önce gördüğüm rüyanın yorumudur. Rabbim onu gerçekleşmiş kıldı. Beni zindandan çıkardığında ve sizi göçebe hayatından (kır hayatından) getirdiğinde bana iyilik etti. Şeytan benimle kardeşlerimin arasını bozduktan sonra da [bunu yaptı]. Şüphesiz Rabbim dilediği hususta ince lütuf sahibidir. O, her şeyi bilendir, hikmet sahibidir.” dedi.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَرَفَعَ",
+      "literalMeaning": "ve yükseltti, yukarı çıkardı",
+      "alternativeMeanings": [],
+      "rootArabic": "ر ف ع",
+      "rootTransliteration": "R-F-ʿ",
+      "rootMeanings": [
+        "Yükselmek, yukarı çıkmak",
+        "Yükseltmek, yukarı kaldırmak",
+        "Makamını veya değerini artırmak"
+      ]
+    },
+    {
+      "arabic": "أَبَوَيْهِ",
+      "literalMeaning": "ana babasını",
+      "alternativeMeanings": [],
+      "rootArabic": "أ ب و",
+      "rootTransliteration": "ʾ-B-W",
+      "rootMeanings": [
+        "Baba",
+        "Babalık ve ebeveynlik bağı"
+      ]
+    },
+    {
+      "arabic": "عَلَى",
+      "literalMeaning": "üzerine",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الْعَرْشِ",
+      "literalMeaning": "taht",
+      "alternativeMeanings": [],
+      "rootArabic": "ع ر ش",
+      "rootTransliteration": "ʿ-R-Š",
+      "rootMeanings": [
+        "Yapı kurmak veya yükseltmek",
+        "Çardak, örtülü yapı",
+        "Taht"
+      ]
+    },
+    {
+      "arabic": "وَخَرُّوا",
+      "literalMeaning": "ve yere kapandılar",
+      "alternativeMeanings": [],
+      "rootArabic": "خ ر ر",
+      "rootTransliteration": "Ḫ-R-R",
+      "rootMeanings": [
+        "Düşmek",
+        "Yere yıkılmak veya kapanmak"
+      ]
+    },
+    {
+      "arabic": "لَهُ",
+      "literalMeaning": "ona, onun önünde",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "سُجَّدًا",
+      "literalMeaning": "secde eder hâlde",
+      "alternativeMeanings": [],
+      "rootArabic": "س ج د",
+      "rootTransliteration": "S-J-D",
+      "rootMeanings": [
+        "Eğilmek",
+        "Yere kapanmak, secde etmek"
+      ]
+    },
+    {
+      "arabic": "وَقَالَ",
+      "literalMeaning": "ve dedi",
+      "alternativeMeanings": [],
+      "rootArabic": "ق و ل",
+      "rootTransliteration": "Q-W-L",
+      "rootMeanings": [
+        "Söylemek",
+        "Söz söylemek veya ifade etmek"
+      ]
+    },
+    {
+      "arabic": "يَا",
+      "literalMeaning": "ey",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أَبَتِ",
+      "literalMeaning": "babacığım",
+      "alternativeMeanings": [],
+      "rootArabic": "أ ب و",
+      "rootTransliteration": "ʾ-B-W",
+      "rootMeanings": [
+        "Baba",
+        "Babalık ve ebeveynlik bağı"
+      ]
+    },
+    {
+      "arabic": "هَذَا",
+      "literalMeaning": "bu",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "تَأْوِيلُ",
+      "literalMeaning": "yorum, gerçekleşme biçimi",
+      "alternativeMeanings": [
+        "Sonuç"
+      ],
+      "rootArabic": "أ و ل",
+      "rootTransliteration": "ʾ-W-L",
+      "rootMeanings": [
+        "Dönmek, geri dönmek",
+        "Bir şeyin vardığı sonuç veya son",
+        "Bir sözü ya da durumu yorumlamak"
+      ]
+    },
+    {
+      "arabic": "رُؤْيَايَ",
+      "literalMeaning": "rüyam",
+      "alternativeMeanings": [],
+      "rootArabic": "ر أ ي",
+      "rootTransliteration": "R-ʾ-Y",
+      "rootMeanings": [
+        "Görmek",
+        "Görüş ve algı",
+        "Bir şeyi değerlendirmek veya kanaat bildirmek"
+      ]
+    },
+    {
+      "arabic": "مِنْ",
+      "literalMeaning": "-den, -dan",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "قَبْلُ",
+      "literalMeaning": "önce",
+      "alternativeMeanings": [],
+      "rootArabic": "ق ب ل",
+      "rootTransliteration": "Q-B-L",
+      "rootMeanings": [
+        "Ön, karşı taraf",
+        "Önce olmak",
+        "Kabul etmek veya karşılamak"
+      ]
+    },
+    {
+      "arabic": "قَدْ",
+      "literalMeaning": "gerçekten; olmuş olduğunu vurgular",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "جَعَلَهَا",
+      "literalMeaning": "onu kıldı, onu yaptı",
+      "alternativeMeanings": [],
+      "rootArabic": "ج ع ل",
+      "rootTransliteration": "J-ʿ-L",
+      "rootMeanings": [
+        "Yapmak",
+        "Kılmak veya hâle getirmek",
+        "Yerleştirmek, tayin etmek"
+      ]
+    },
+    {
+      "arabic": "رَبِّي",
+      "literalMeaning": "Rabbim",
+      "alternativeMeanings": [],
+      "rootArabic": "ر ب ب",
+      "rootTransliteration": "R-B-B",
+      "rootMeanings": [
+        "Sahip olmak ve yönetmek",
+        "Besleyip büyütmek",
+        "Gözetip yetiştirmek"
+      ]
+    },
+    {
+      "arabic": "حَقًّا",
+      "literalMeaning": "gerçek, gerçekleşmiş",
+      "alternativeMeanings": [],
+      "rootArabic": "ح ق ق",
+      "rootTransliteration": "Ḥ-Q-Q",
+      "rootMeanings": [
+        "Gerçek ve doğruluk",
+        "Sabit ve kesin olmak",
+        "Hak veya yükümlülük"
+      ]
+    },
+    {
+      "arabic": "وَقَدْ",
+      "literalMeaning": "ve gerçekten; olmuş olduğunu vurgular",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أَحْسَنَ",
+      "literalMeaning": "iyilik etti, güzel davrandı",
+      "alternativeMeanings": [],
+      "rootArabic": "ح س ن",
+      "rootTransliteration": "Ḥ-S-N",
+      "rootMeanings": [
+        "Güzel ve iyi olmak",
+        "İyilik etmek",
+        "Güzel veya uygun hâle getirmek"
+      ]
+    },
+    {
+      "arabic": "بِي",
+      "literalMeaning": "bana, benimle ilgili olarak",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "إِذْ",
+      "literalMeaning": "-dığında, o sırada",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أَخْرَجَنِي",
+      "literalMeaning": "beni çıkardı",
+      "alternativeMeanings": [],
+      "rootArabic": "خ ر ج",
+      "rootTransliteration": "Ḫ-R-J",
+      "rootMeanings": [
+        "Çıkmak",
+        "Dışarı çıkarmak",
+        "Ortaya çıkmak veya çıkarmak"
+      ]
+    },
+    {
+      "arabic": "مِنَ",
+      "literalMeaning": "-den, -dan",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "السِّجْنِ",
+      "literalMeaning": "zindan, hapishane",
+      "alternativeMeanings": [],
+      "rootArabic": "س ج ن",
+      "rootTransliteration": "S-J-N",
+      "rootMeanings": [
+        "Alıkoymak",
+        "Hapsetmek",
+        "Hapsedilme yeri"
+      ]
+    },
+    {
+      "arabic": "وَجَاءَ",
+      "literalMeaning": "ve getirdi",
+      "alternativeMeanings": [],
+      "rootArabic": "ج ي أ",
+      "rootTransliteration": "J-Y-ʾ",
+      "rootMeanings": [
+        "Gelmek",
+        "Bir şeyi veya birini getirmek"
+      ]
+    },
+    {
+      "arabic": "بِكُمْ",
+      "literalMeaning": "sizi, sizinle birlikte",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مِنَ",
+      "literalMeaning": "-den, -dan",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الْبَدْوِ",
+      "literalMeaning": "göçebe hayatı, kır",
+      "alternativeMeanings": [
+        "Bedevî yaşam"
+      ],
+      "rootArabic": "ب د و",
+      "rootTransliteration": "B-D-W",
+      "rootMeanings": [
+        "Görünür hâle gelmek",
+        "Açık ve görünür olmak",
+        "Açık kır veya çöl çevresi"
+      ]
+    },
+    {
+      "arabic": "مِنْ",
+      "literalMeaning": "-den sonra yapısını kuran edat",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "بَعْدِ",
+      "literalMeaning": "sonra",
+      "alternativeMeanings": [],
+      "rootArabic": "ب ع د",
+      "rootTransliteration": "B-ʿ-D",
+      "rootMeanings": [
+        "Uzak olmak",
+        "Uzaklık",
+        "Sonralık"
+      ]
+    },
+    {
+      "arabic": "أَنْ",
+      "literalMeaning": "-dığı/-diği",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "نَزَغَ",
+      "literalMeaning": "arayı bozdu, aralarına fitne soktu",
+      "alternativeMeanings": [],
+      "rootArabic": "ن ز غ",
+      "rootTransliteration": "N-Z-Ġ",
+      "rootMeanings": [
+        "İğnelemek veya dürtmek",
+        "Kışkırtmak",
+        "Araya anlaşmazlık sokmak"
+      ]
+    },
+    {
+      "arabic": "الشَّيْطَانُ",
+      "literalMeaning": "şeytan",
+      "alternativeMeanings": [],
+      "rootArabic": "ش ط ن",
+      "rootTransliteration": "Š-Ṭ-N",
+      "rootMeanings": [
+        "Uzak olmak",
+        "Uzaklık ve ayrılık"
+      ]
+    },
+    {
+      "arabic": "بَيْنِي",
+      "literalMeaning": "benimle ... arasına",
+      "alternativeMeanings": [],
+      "rootArabic": "ب ي ن",
+      "rootTransliteration": "B-Y-N",
+      "rootMeanings": [
+        "Aralık ve ayrılık",
+        "Arasında olmak",
+        "Açık ve belirgin olmak"
+      ]
+    },
+    {
+      "arabic": "وَبَيْنَ",
+      "literalMeaning": "ve ... arasına",
+      "alternativeMeanings": [],
+      "rootArabic": "ب ي ن",
+      "rootTransliteration": "B-Y-N",
+      "rootMeanings": [
+        "Aralık ve ayrılık",
+        "Arasında olmak",
+        "Açık ve belirgin olmak"
+      ]
+    },
+    {
+      "arabic": "إِخْوَتِي",
+      "literalMeaning": "kardeşlerim",
+      "alternativeMeanings": [],
+      "rootArabic": "أ خ و",
+      "rootTransliteration": "ʾ-Ḫ-W",
+      "rootMeanings": [
+        "Kardeşlik",
+        "Yakınlık ve bağlılık"
+      ]
+    },
+    {
+      "arabic": "إِنَّ",
+      "literalMeaning": "şüphesiz",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "رَبِّي",
+      "literalMeaning": "Rabbim",
+      "alternativeMeanings": [],
+      "rootArabic": "ر ب ب",
+      "rootTransliteration": "R-B-B",
+      "rootMeanings": [
+        "Sahip olmak ve yönetmek",
+        "Besleyip büyütmek",
+        "Gözetip yetiştirmek"
+      ]
+    },
+    {
+      "arabic": "لَطِيفٌ",
+      "literalMeaning": "ince lütuf sahibi, lütfuyla iş gören",
+      "alternativeMeanings": [
+        "Lütfu ince ve nazik olan"
+      ],
+      "rootArabic": "ل ط ف",
+      "rootTransliteration": "L-Ṭ-F",
+      "rootMeanings": [
+        "İncelik ve nezaket",
+        "Yumuşak ve nazik davranmak",
+        "İnce ve dikkat çekmeden gerçekleşen iyilik"
+      ]
+    },
+    {
+      "arabic": "لِمَا",
+      "literalMeaning": "dilediği şeye, dilediği hususta",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يَشَاءُ",
+      "literalMeaning": "diler",
+      "alternativeMeanings": [],
+      "rootArabic": "ش ي أ",
+      "rootTransliteration": "Š-Y-ʾ",
+      "rootMeanings": [
+        "İstemek",
+        "Dilemek",
+        "Bir şeyi irade etmek"
+      ]
+    },
+    {
+      "arabic": "إِنَّهُ",
+      "literalMeaning": "şüphesiz O",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "هُوَ",
+      "literalMeaning": "O",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الْعَلِيمُ",
+      "literalMeaning": "her şeyi bilen",
+      "alternativeMeanings": [],
+      "rootArabic": "ع ل م",
+      "rootTransliteration": "ʿ-L-M",
+      "rootMeanings": [
+        "Bilmek",
+        "İşaret veya alamet",
+        "Bir şeyi tanıyıp ayırt etmek"
+      ]
+    },
+    {
+      "arabic": "الْحَكِيمُ",
+      "literalMeaning": "hikmet sahibi, hükmü yerinde olan",
+      "alternativeMeanings": [],
+      "rootArabic": "ح ك م",
+      "rootTransliteration": "Ḥ-K-M",
+      "rootMeanings": [
+        "Hükmetmek ve yargılamak",
+        "Engellemek veya dizginlemek",
+        "Hikmet ve sağlam hüküm"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏‏‏ ‏‏‏‏‏ ‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏ ‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏ ‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏",
+  "arabicEmlaey": "ورفع أبويه على العرش وخروا له سجدا وقال ياأبت هذا تأويل رؤياي من قبل قد جعلها ربي حقا وقد أحسن بي إذ أخرجني من السجن وجاء بكم من البدو من بعد أن نزغ الشيطان بيني وبين إخوتي إن ربي لطيف لما يشاء إنه هو العليم الحكيم",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-27T23:41:04.054Z"
+}
