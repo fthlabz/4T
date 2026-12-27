@@ -1,0 +1,193 @@
+{
+  "reference": "11:114",
+  "translation": "Namazı gündüzün iki ucunda ve gecenin gündüze yakın vakitlerinde kıl. Şüphesiz iyilikler kötülükleri giderir. Bu, hatırında tutanlar için bir hatırlatmadır.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أَقِمْ",
+      "literalMeaning": "Kıl; dosdoğru yerine getir",
+      "alternativeMeanings": [],
+      "rootArabic": "ق و م",
+      "rootTransliteration": "Q-W-M",
+      "rootMeanings": [
+        "Ayağa kalkmak, durmak",
+        "Doğrulmak, dik durmak",
+        "Bir işi yürütmek, yerine getirmek",
+        "Ayakta tutmak, sürdürmek"
+      ]
+    },
+    {
+      "arabic": "الصَّلَاةَ",
+      "literalMeaning": "Namazı",
+      "alternativeMeanings": [],
+      "rootArabic": "ص ل و",
+      "rootTransliteration": "Ṣ-L-W",
+      "rootMeanings": [
+        "Dua etmek, yakarmak",
+        "Namaz kılmak, ibadet etmek"
+      ]
+    },
+    {
+      "arabic": "طَرَفَيِ",
+      "literalMeaning": "İki ucunda, iki tarafında",
+      "alternativeMeanings": [],
+      "rootArabic": "ط ر ف",
+      "rootTransliteration": "Ṭ-R-F",
+      "rootMeanings": [
+        "Uç, kenar, sınır",
+        "Taraf, yan",
+        "Bakış, göz ucuyla bakma"
+      ]
+    },
+    {
+      "arabic": "النَّهَارِ",
+      "literalMeaning": "Gündüzün",
+      "alternativeMeanings": [],
+      "rootArabic": "ن ه ر",
+      "rootTransliteration": "N-H-R",
+      "rootMeanings": [
+        "Gündüz, aydınlık zaman",
+        "Nehir, akarsu",
+        "Akmak, akıtmak"
+      ]
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "زُلَفًا",
+      "literalMeaning": "Yakın vakitlerde, gecenin yakın bölümlerinde",
+      "alternativeMeanings": [
+        "Gecenin gündüze yakın saatlerinde"
+      ],
+      "rootArabic": "ز ل ف",
+      "rootTransliteration": "Z-L-F",
+      "rootMeanings": [
+        "Yakınlık",
+        "Yaklaşma, yaklaştırma",
+        "Yakınlaşma veya ilerleme"
+      ]
+    },
+    {
+      "arabic": "مِنَ",
+      "literalMeaning": "-den, içinden",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "اللَّيْلِ",
+      "literalMeaning": "Gecenin",
+      "alternativeMeanings": [],
+      "rootArabic": "ل ي ل",
+      "rootTransliteration": "L-Y-L",
+      "rootMeanings": [
+        "Gece",
+        "Gecenin karanlığı"
+      ]
+    },
+    {
+      "arabic": "إِنَّ",
+      "literalMeaning": "Şüphesiz",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الْحَسَنَاتِ",
+      "literalMeaning": "İyilikler",
+      "alternativeMeanings": [
+        "Güzel ve iyi işler"
+      ],
+      "rootArabic": "ح س ن",
+      "rootTransliteration": "Ḥ-S-N",
+      "rootMeanings": [
+        "Güzel olmak, güzellik",
+        "İyi olmak, iyilik",
+        "Güzel ve üstün nitelik"
+      ]
+    },
+    {
+      "arabic": "يُذْهِبْنَ",
+      "literalMeaning": "Giderirler, ortadan kaldırırlar",
+      "alternativeMeanings": [],
+      "rootArabic": "ذ ه ب",
+      "rootTransliteration": "Dh-H-B",
+      "rootMeanings": [
+        "Gitmek, uzaklaşmak",
+        "Kaybolmak, yok olmak",
+        "Götürmek, uzaklaştırmak"
+      ]
+    },
+    {
+      "arabic": "السَّيِّئَاتِ",
+      "literalMeaning": "Kötülükleri",
+      "alternativeMeanings": [
+        "Kötü işler"
+      ],
+      "rootArabic": "س و أ",
+      "rootTransliteration": "S-W-ʾ",
+      "rootMeanings": [
+        "Kötü olmak, kötülük",
+        "Çirkinlik, hoş olmayan hâl",
+        "Zarar, sıkıntı veren durum"
+      ]
+    },
+    {
+      "arabic": "ذَٰلِكَ",
+      "literalMeaning": "Bu",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "ذِكْرَىٰ",
+      "literalMeaning": "Bir hatırlatma, bir öğüt",
+      "alternativeMeanings": [],
+      "rootArabic": "ذ ك ر",
+      "rootTransliteration": "Dh-K-R",
+      "rootMeanings": [
+        "Anmak, hatırlamak",
+        "Hatırlatmak",
+        "Anma, hatırlama",
+        "Öğüt verme, uyarma"
+      ]
+    },
+    {
+      "arabic": "لِلذَّاكِرِينَ",
+      "literalMeaning": "Hatırında tutanlar için",
+      "alternativeMeanings": [
+        "Anıp düşünenler için"
+      ],
+      "rootArabic": "ذ ك ر",
+      "rootTransliteration": "Dh-K-R",
+      "rootMeanings": [
+        "Anmak, hatırlamak",
+        "Hatırlatmak",
+        "Anma, hatırlama",
+        "Öğüt verme, uyarma"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "وأقم الصلاة طرفي النهار وزلفا من الليل إن الحسنات يذهبن السيئات ذلك ذكرى للذاكرين",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-27T23:13:04.321Z"
+}
