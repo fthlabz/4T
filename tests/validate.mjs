@@ -16,6 +16,11 @@ assert.ok(server.includes("archived.arabicEmlaey = verse.aya_text_emlaey"));
 assert.ok(server.includes("function restoreWordHarakat(document, verse)"));
 assert.ok(server.includes("entry.arabic = sourceWords[match]"));
 assert.ok(server.includes("restoreWordHarakat(archived, verse)"));
+assert.ok(server.includes("const sourceWords = verse.aya_text_emlaey.split(/\\s+/).filter(Boolean)"));
+assert.ok(server.includes("document.wordAnalysis = matched"));
+assert.ok(server.includes("AYET SINIRI — KESİN KURAL"));
+assert.ok(server.includes("wordAnalysis dizisinde yalnızca AYET bölümündeki kelimeler bulunmalı"));
+
 assert.ok(html.includes('font-family:"hafssmart8","Geeza Pro","Noto Naskh Arabic",serif'));
 
 
