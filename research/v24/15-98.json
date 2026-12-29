@@ -1,0 +1,81 @@
+{
+  "reference": "15:98",
+  "translation": "Öyleyse Rabbini hamd ile tesbih et (hamd ederek yüceltip noksanlıklardan tenzih et) ve secde edenlerden ol.",
+  "wordAnalysis": [
+    {
+      "arabic": "فَسَبِّحْ",
+      "literalMeaning": "Öyleyse tesbih et",
+      "alternativeMeanings": [
+        "Yüceltip noksanlıklardan tenzih et"
+      ],
+      "rootArabic": "س ب ح",
+      "rootTransliteration": "S-B-Ḥ",
+      "rootMeanings": [
+        "Yüzmek, su üzerinde hareket etmek",
+        "Hızla hareket etmek",
+        "Allah’ı yüceltip noksanlıklardan tenzih etmek"
+      ]
+    },
+    {
+      "arabic": "بِحَمْدِ",
+      "literalMeaning": "Hamd ile",
+      "alternativeMeanings": [
+        "Övgüyle"
+      ],
+      "rootArabic": "ح م د",
+      "rootTransliteration": "Ḥ-M-D",
+      "rootMeanings": [
+        "Övmek, güzel niteliklerini anmak",
+        "Takdir etmek, övgüye layık bulmak"
+      ]
+    },
+    {
+      "arabic": "رَبِّكَ",
+      "literalMeaning": "Rabbinin",
+      "alternativeMeanings": [],
+      "rootArabic": "ر ب ب",
+      "rootTransliteration": "R-B-B",
+      "rootMeanings": [
+        "Rab, efendi ve sahip olmak",
+        "Yetiştirmek, büyütmek",
+        "Yönetmek ve gözetmek"
+      ]
+    },
+    {
+      "arabic": "وَكُنْ",
+      "literalMeaning": "Ve ol",
+      "alternativeMeanings": [],
+      "rootArabic": "ك و ن",
+      "rootTransliteration": "K-W-N",
+      "rootMeanings": [
+        "Olmak, var olmak",
+        "Meydana gelmek, hâle gelmek"
+      ]
+    },
+    {
+      "arabic": "مِنَ",
+      "literalMeaning": "…den, …arasında",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "السَّاجِدِينَ",
+      "literalMeaning": "Secde edenler",
+      "alternativeMeanings": [],
+      "rootArabic": "س ج د",
+      "rootTransliteration": "S-J-D",
+      "rootMeanings": [
+        "Yere kapanmak, secde etmek",
+        "Eğilmek, boyun eğmek"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏ ‏‏ ‏‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "فسبح بحمد ربك وكن من الساجدين",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-29T21:41:04.989Z"
+}
