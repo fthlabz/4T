@@ -1,0 +1,85 @@
+{
+  "reference": "14:16",
+  "translation": "Ardından (önünde/ilerisinde) Cehennem vardır; ona irinli sudan içirilecektir.",
+  "wordAnalysis": [
+    {
+      "arabic": "مِنْ",
+      "literalMeaning": "-den/-dan; burada وَرَائِهِ ile birlikte “ardında/ötesinde” anlamına katkı verir",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "وَرَائِهِ",
+      "literalMeaning": "onun ardında, ötesinde",
+      "alternativeMeanings": [
+        "Onun önünde, ileride"
+      ],
+      "rootArabic": "و ر ي",
+      "rootTransliteration": "W-R-Y",
+      "rootMeanings": [
+        "Arka, gerisi",
+        "Öte, ötesi"
+      ]
+    },
+    {
+      "arabic": "جَهَنَّمُ",
+      "literalMeaning": "Cehennem",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "وَيُسْقَى",
+      "literalMeaning": "ve ona içirilir",
+      "alternativeMeanings": [],
+      "rootArabic": "س ق ي",
+      "rootTransliteration": "S-Q-Y",
+      "rootMeanings": [
+        "Su içmek veya içirmek",
+        "Sulamak, su vermek"
+      ]
+    },
+    {
+      "arabic": "مِنْ",
+      "literalMeaning": "-den/-dan",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مَاءٍ",
+      "literalMeaning": "su",
+      "alternativeMeanings": [],
+      "rootArabic": "م و ه",
+      "rootTransliteration": "M-W-H",
+      "rootMeanings": [
+        "Su",
+        "Islaklık, nem"
+      ]
+    },
+    {
+      "arabic": "صَدِيدٍ",
+      "literalMeaning": "irin, yara akıntısı",
+      "alternativeMeanings": [
+        "İrinli akıntı"
+      ],
+      "rootArabic": "ص د د",
+      "rootTransliteration": "Ṣ-D-D",
+      "rootMeanings": [
+        "Engellemek, alıkoymak",
+        "Yüz çevirmek, uzaklaştırmak",
+        "Yara akıntısı, irin"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏ ‏‏‏‏ ‏",
+  "arabicEmlaey": "من ورائه جهنم ويسقى من ماء صديد",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-29T19:39:40.082Z"
+}
