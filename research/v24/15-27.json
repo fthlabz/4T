@@ -1,0 +1,82 @@
+{
+  "reference": "15:27",
+  "translation": "Cinleri de daha önce kavurucu ateşten (yakıcı sıcak rüzgârın ateşinden) yaratmıştık.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَالْجَانَّ",
+      "literalMeaning": "Ve cinleri / cin türünü",
+      "alternativeMeanings": [],
+      "rootArabic": "ج ن ن",
+      "rootTransliteration": "J-N-N",
+      "rootMeanings": [
+        "Örtmek, gizlemek",
+        "Gizli veya görünmeyen olmak",
+        "Örtülü hâle gelmek"
+      ]
+    },
+    {
+      "arabic": "خَلَقْنَاهُ",
+      "literalMeaning": "Onu yarattık",
+      "alternativeMeanings": [],
+      "rootArabic": "خ ل ق",
+      "rootTransliteration": "Kh-L-Q",
+      "rootMeanings": [
+        "Yaratmak, var etmek",
+        "Ölçüp biçim vermek",
+        "Bir şeyi belirli bir ölçü ve düzene göre oluşturmak"
+      ]
+    },
+    {
+      "arabic": "مِنْ قَبْلُ",
+      "literalMeaning": "Daha önce",
+      "alternativeMeanings": [],
+      "rootArabic": "ق ب ل",
+      "rootTransliteration": "Q-B-L",
+      "rootMeanings": [
+        "Ön, ön taraf",
+        "Önce olmak",
+        "Karşılamak, yönelmek",
+        "Kabul etmek, almak"
+      ]
+    },
+    {
+      "arabic": "مِنْ",
+      "literalMeaning": "-den, -dan; kaynak bildiren edat",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "نَارِ",
+      "literalMeaning": "Ateş",
+      "alternativeMeanings": [],
+      "rootArabic": "ن و ر",
+      "rootTransliteration": "N-W-R",
+      "rootMeanings": [
+        "Işık, aydınlık",
+        "Ateş, yanma"
+      ]
+    },
+    {
+      "arabic": "السَّمُومِ",
+      "literalMeaning": "Kavurucu, yakıcı sıcaklık",
+      "alternativeMeanings": [
+        "Yakıcı sıcak rüzgâr"
+      ],
+      "rootArabic": "س م م",
+      "rootTransliteration": "S-M-M",
+      "rootMeanings": [
+        "Zehir",
+        "İşleyici veya nüfuz edici olmak",
+        "Yakıcı sıcak rüzgâr"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏ ‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "والجان خلقناه من قبل من نار السموم",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-29T21:27:40.944Z"
+}
