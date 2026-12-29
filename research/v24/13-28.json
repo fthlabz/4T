@@ -1,0 +1,156 @@
+{
+  "reference": "13:28",
+  "translation": "Bunlar, iman eden ve kalpleri Allah’ı anmakla huzur bulan kimselerdir. Şunu iyi bilin: Kalpler Allah’ı anmakla huzur bulur.",
+  "wordAnalysis": [
+    {
+      "arabic": "الَّذِينَ",
+      "literalMeaning": "…olan kimseler; o kimseler ki",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "آمَنُوا",
+      "literalMeaning": "İman ettiler; inandılar",
+      "alternativeMeanings": [],
+      "rootArabic": "أ م ن",
+      "rootTransliteration": "ʾ-M-N",
+      "rootMeanings": [
+        "Güvende olmak, güvenlik",
+        "Güven duymak, güvenmek",
+        "İnanmak, tasdik etmek"
+      ]
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "تَطْمَئِنُّ",
+      "literalMeaning": "Huzur bulur; yatışır",
+      "alternativeMeanings": [],
+      "rootArabic": "ط م أ ن",
+      "rootTransliteration": "Ṭ-M-ʾ-N",
+      "rootMeanings": [
+        "Sakinleşmek, yatışmak",
+        "Huzura ve güvene kavuşmak",
+        "Yerleşmek, kararlı hâle gelmek"
+      ]
+    },
+    {
+      "arabic": "قُلُوبُهُمْ",
+      "literalMeaning": "Kalpleri",
+      "alternativeMeanings": [],
+      "rootArabic": "ق ل ب",
+      "rootTransliteration": "Q-L-B",
+      "rootMeanings": [
+        "Dönmek, çevirmek",
+        "Değişmek, tersine dönmek",
+        "Kalp; iç, öz"
+      ]
+    },
+    {
+      "arabic": "بِ",
+      "literalMeaning": "İle; sayesinde",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "ذِكْرِ",
+      "literalMeaning": "Anma; hatırlama",
+      "alternativeMeanings": [
+        "Zikretme"
+      ],
+      "rootArabic": "ذ ك ر",
+      "rootTransliteration": "Dh-K-R",
+      "rootMeanings": [
+        "Anmak, hatırlamak",
+        "Anmakla dile getirmek, zikretmek",
+        "Hatırlatmak, öğüt vermek"
+      ]
+    },
+    {
+      "arabic": "اللَّهِ",
+      "literalMeaning": "Allah’ın",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أَلَا",
+      "literalMeaning": "İyi bilin ki; dikkat edin",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "بِ",
+      "literalMeaning": "İle; sayesinde",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "ذِكْرِ",
+      "literalMeaning": "Anma; hatırlama",
+      "alternativeMeanings": [
+        "Zikretme"
+      ],
+      "rootArabic": "ذ ك ر",
+      "rootTransliteration": "Dh-K-R",
+      "rootMeanings": [
+        "Anmak, hatırlamak",
+        "Anmakla dile getirmek, zikretmek",
+        "Hatırlatmak, öğüt vermek"
+      ]
+    },
+    {
+      "arabic": "اللَّهِ",
+      "literalMeaning": "Allah’ın",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "تَطْمَئِنُّ",
+      "literalMeaning": "Huzur bulur; yatışır",
+      "alternativeMeanings": [],
+      "rootArabic": "ط م أ ن",
+      "rootTransliteration": "Ṭ-M-ʾ-N",
+      "rootMeanings": [
+        "Sakinleşmek, yatışmak",
+        "Huzura ve güvene kavuşmak",
+        "Yerleşmek, kararlı hâle gelmek"
+      ]
+    },
+    {
+      "arabic": "الْقُلُوبُ",
+      "literalMeaning": "Kalpler",
+      "alternativeMeanings": [],
+      "rootArabic": "ق ل ب",
+      "rootTransliteration": "Q-L-B",
+      "rootMeanings": [
+        "Dönmek, çevirmek",
+        "Değişmek, tersine dönmek",
+        "Kalp; iç, öz"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "الذين آمنوا وتطمئن قلوبهم بذكر الله ألا بذكر الله تطمئن القلوب",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-29T01:36:41.991Z"
+}
