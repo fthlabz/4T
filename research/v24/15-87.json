@@ -1,0 +1,89 @@
+{
+  "reference": "15:87",
+  "translation": "Andolsun, sana tekrarlananlardan (tekrar tekrar okunanlardan) yedisini ve yüce Kur’an’ı verdik.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَلَقَدْ",
+      "literalMeaning": "Ve elbette; andolsun ki",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "آتَيْنَاكَ",
+      "literalMeaning": "Sana verdik",
+      "alternativeMeanings": [],
+      "rootArabic": "أ ت ي",
+      "rootTransliteration": "ʾ-T-Y",
+      "rootMeanings": [
+        "Gelmek, varmak, ulaşmak",
+        "Gelip erişmek; bir şeyin gerçekleşmesi"
+      ]
+    },
+    {
+      "arabic": "سَبْعًا",
+      "literalMeaning": "Yedi (tane)",
+      "alternativeMeanings": [],
+      "rootArabic": "س ب ع",
+      "rootTransliteration": "S-B-ʿ",
+      "rootMeanings": [
+        "Yedi sayısı; yedi olmak",
+        "Yırtıcı hayvan"
+      ]
+    },
+    {
+      "arabic": "مِنَ",
+      "literalMeaning": "-den, içinden",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الْمَثَانِي",
+      "literalMeaning": "Tekrarlananlar",
+      "alternativeMeanings": [
+        "Tekrar tekrar okunanlar"
+      ],
+      "rootArabic": "ث ن ي",
+      "rootTransliteration": "Ṯ-N-Y",
+      "rootMeanings": [
+        "Katlamak, bükmek",
+        "Çevirmek, yönünü başka tarafa döndürmek",
+        "İkili hâle getirmek, iki kat yapmak",
+        "Tekrarlamak",
+        "İkinci olmak"
+      ]
+    },
+    {
+      "arabic": "وَالْقُرْآنَ",
+      "literalMeaning": "Ve Kur’an’ı",
+      "alternativeMeanings": [],
+      "rootArabic": "ق ر أ",
+      "rootTransliteration": "Q-R-ʾ",
+      "rootMeanings": [
+        "Okumak, tilavet etmek",
+        "Bir araya getirmek, toplamak"
+      ]
+    },
+    {
+      "arabic": "الْعَظِيمَ",
+      "literalMeaning": "Yüce, büyük",
+      "alternativeMeanings": [],
+      "rootArabic": "ع ظ م",
+      "rootTransliteration": "ʿ-Ẓ-M",
+      "rootMeanings": [
+        "Büyük olmak, büyüklük",
+        "Güçlü ve heybetli olmak",
+        "İrileşmek, güçlenmek"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "ولقد آتيناك سبعا من المثاني والقرآن العظيم",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-29T21:37:54.676Z"
+}
