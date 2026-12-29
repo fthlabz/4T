@@ -1,0 +1,68 @@
+{
+  "reference": "15:17",
+  "translation": "Ve göğü her taşlanmış (lanetlenmiş) şeytandan koruduk.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَحَفِظْنَاهَا",
+      "literalMeaning": "Ve onu koruduk",
+      "alternativeMeanings": [],
+      "rootArabic": "ح ف ظ",
+      "rootTransliteration": "Ḥ-F-Ẓ",
+      "rootMeanings": [
+        "Korumak, gözetmek",
+        "Saklamak, muhafaza etmek",
+        "Ezberlemek, bellekte tutmak",
+        "Gözetip yerine getirmek"
+      ]
+    },
+    {
+      "arabic": "مِنْ",
+      "literalMeaning": "-den, -dan",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "كُلِّ",
+      "literalMeaning": "Her, bütün",
+      "alternativeMeanings": [],
+      "rootArabic": "ك ل ل",
+      "rootTransliteration": "K-L-L",
+      "rootMeanings": [
+        "Bütünlük, tamamlık",
+        "Kapsama, kuşatıcılık"
+      ]
+    },
+    {
+      "arabic": "شَيْطَانٍ",
+      "literalMeaning": "Şeytan",
+      "alternativeMeanings": [],
+      "rootArabic": "ش ط ن",
+      "rootTransliteration": "Sh-Ṭ-N",
+      "rootMeanings": [
+        "Uzaklaşmak, uzak olmak"
+      ]
+    },
+    {
+      "arabic": "رَجِيمٍ",
+      "literalMeaning": "Taşlanmış",
+      "alternativeMeanings": [
+        "Lanetlenmiş, kovulmuş"
+      ],
+      "rootArabic": "ر ج م",
+      "rootTransliteration": "R-J-M",
+      "rootMeanings": [
+        "Taş atmak, taşlamak",
+        "Lanetlemek, kovmak",
+        "Tahminde bulunmak, zan yürütmek"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏‏‏‏‏ ‏‏ ‏ ‏‏‏‏ ‏‏‏‏ ‏",
+  "arabicEmlaey": "وحفظناها من كل شيطان رجيم",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-29T21:24:25.006Z"
+}
