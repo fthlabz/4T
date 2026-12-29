@@ -193,7 +193,7 @@ function arabicBase(value) {
 }
 function restoreWordHarakat(document, verse) {
   if (!Array.isArray(document?.wordAnalysis) || !verse?.aya_text_emlaey) return document;
-  const sourceWords = verse.aya_text_emlaey.split(/\\s+/).filter(Boolean);
+  const sourceWords = verse.aya_text_emlaey.split(/\s+/).filter(Boolean);
   const base = arabicBase;
   const variants = value => {
     const v = base(value);
@@ -203,6 +203,7 @@ function restoreWordHarakat(document, verse) {
     return out;
   };
   const used = new Set();
+  const matched = [];
   for (const entry of document.wordAnalysis) {
     if (!entry || typeof entry.arabic !== "string") continue;
     const wanted = variants(entry.arabic);
@@ -215,8 +216,10 @@ function restoreWordHarakat(document, verse) {
     if (match >= 0) {
       entry.arabic = sourceWords[match];
       used.add(match);
+      matched.push(entry);
     }
   }
+  document.wordAnalysis = matched;
   return document;
 }
 function publicVerse(verse) {
@@ -502,6 +505,13 @@ Sure: ${verse.sura_name_tr || verse.sura_name || "Sure adı kaynakta belirtilmem
 Referans: ${reference}
 Arapça (KFGQPC Hafs):
 ${verse.aya_text}
+
+AYET SINIRI — KESİN KURAL:
+- Çeviride yalnızca yukarıda AYET başlığı altında verilen tek ayetin Arapça metnini çevir.
+- BAĞLAM bölümündeki önceki/sonraki ayetler yalnızca siyak-sibak içindir; onların hiçbir cümlesini, hükmünü veya anlamını mevcut ayetin mealine taşıma.
+- Meali, verilen Arapça ayetin son kelimesinin Türkçe karşılığıyla kesin olarak bitir. Sonraki ayetin ilk kelimesi veya devamındaki olay/sonuç mealde yer alamaz.
+- wordAnalysis dizisinde yalnızca AYET bölümündeki kelimeler bulunmalı; yakın ayetlerden tek bir kelime bile ekleme.
+- Son kontrolde wordAnalysis kelimelerinin sayısını ve sırasını verilen tek ayetle karşılaştır; ayet dışı kayıtları çıkar.
 
 YALNIZCA geçerli JSON döndür. Açıklama veya Markdown ekleme:
 {
