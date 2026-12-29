@@ -1,0 +1,216 @@
+{
+  "reference": "16:70",
+  "translation": "Allah sizi yarattı, sonra canınızı alacaktır. İçinizden kimi, bilgi sahibi olduktan sonra hiçbir şey bilmez hâle gelsin diye ömrün en düşkün çağına (ihtiyarlığın en ileri çağına) döndürülür. Şüphesiz Allah her şeyi bilendir, her şeye gücü yetendir.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَاللَّهُ",
+      "literalMeaning": "Ve Allah",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": [
+        "Özel ad; kök çözümlemesi kesin değildir"
+      ]
+    },
+    {
+      "arabic": "خَلَقَكُمْ",
+      "literalMeaning": "Sizi yarattı",
+      "alternativeMeanings": [],
+      "rootArabic": "خ ل ق",
+      "rootTransliteration": "KH-L-Q",
+      "rootMeanings": [
+        "Yaratmak, var etmek",
+        "Biçim vermek",
+        "Ölçmek, takdir etmek"
+      ]
+    },
+    {
+      "arabic": "ثُمَّ",
+      "literalMeaning": "Sonra",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يَتَوَفَّاكُمْ",
+      "literalMeaning": "Canınızı alır",
+      "alternativeMeanings": [
+        "Sizi vefat ettirir"
+      ],
+      "rootArabic": "و ف ي",
+      "rootTransliteration": "W-F-Y",
+      "rootMeanings": [
+        "Tamamlamak, eksiksiz kılmak",
+        "Hakkını bütünüyle vermek",
+        "Vefa göstermek, sözünü yerine getirmek"
+      ]
+    },
+    {
+      "arabic": "وَمِنْكُمْ",
+      "literalMeaning": "Ve içinizden",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مَنْ",
+      "literalMeaning": "Kimisi, kimi",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يُرَدُّ",
+      "literalMeaning": "Döndürülür",
+      "alternativeMeanings": [
+        "Geri çevrilir"
+      ],
+      "rootArabic": "ر د د",
+      "rootTransliteration": "R-D-D",
+      "rootMeanings": [
+        "Geri döndürmek",
+        "Geri çevirmek, uzaklaştırmak",
+        "Karşılık vermek, cevaplamak"
+      ]
+    },
+    {
+      "arabic": "إِلَى",
+      "literalMeaning": "-e, -a; ...-e doğru",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "أَرْذَلِ",
+      "literalMeaning": "En düşkün, en aşağı",
+      "alternativeMeanings": [
+        "En zayıf"
+      ],
+      "rootArabic": "ر ذ ل",
+      "rootTransliteration": "R-DH-L",
+      "rootMeanings": [
+        "Aşağı, değersiz veya bayağı olmak",
+        "Düşük ve itibarsız olmak"
+      ]
+    },
+    {
+      "arabic": "الْعُمُرِ",
+      "literalMeaning": "Ömür, yaşam süresi",
+      "alternativeMeanings": [],
+      "rootArabic": "ع م ر",
+      "rootTransliteration": "ʿ-M-R",
+      "rootMeanings": [
+        "Yaşamak, ömür sürmek",
+        "Bir yerde oturmak, orayı imar etmek",
+        "Bayındır ve mamur olmak"
+      ]
+    },
+    {
+      "arabic": "لِكَيْلَا",
+      "literalMeaning": "…-mesin diye",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يَعْلَمَ",
+      "literalMeaning": "Bilsin",
+      "alternativeMeanings": [],
+      "rootArabic": "ع ل م",
+      "rootTransliteration": "ʿ-L-M",
+      "rootMeanings": [
+        "Bilmek, bilgi sahibi olmak",
+        "Belirti veya işaret olmak",
+        "İşaretlemek, tanımlamak"
+      ]
+    },
+    {
+      "arabic": "بَعْدَ",
+      "literalMeaning": "Sonra",
+      "alternativeMeanings": [],
+      "rootArabic": "ب ع د",
+      "rootTransliteration": "B-ʿ-D",
+      "rootMeanings": [
+        "Uzak olmak",
+        "Sonra gelmek, daha sonra olmak"
+      ]
+    },
+    {
+      "arabic": "عِلْمٍ",
+      "literalMeaning": "Bilgi",
+      "alternativeMeanings": [],
+      "rootArabic": "ع ل م",
+      "rootTransliteration": "ʿ-L-M",
+      "rootMeanings": [
+        "Bilmek, bilgi sahibi olmak",
+        "Belirti veya işaret olmak",
+        "İşaretlemek, tanımlamak"
+      ]
+    },
+    {
+      "arabic": "شَيْئًا",
+      "literalMeaning": "Bir şey",
+      "alternativeMeanings": [],
+      "rootArabic": "ش ي ء",
+      "rootTransliteration": "SH-Y-ʾ",
+      "rootMeanings": [
+        "Şey, var olan veya düşünülebilen nesne",
+        "İstemek, dilemek"
+      ]
+    },
+    {
+      "arabic": "إِنَّ",
+      "literalMeaning": "Şüphesiz",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "اللَّهَ",
+      "literalMeaning": "Allah",
+      "alternativeMeanings": [],
+      "rootArabic": "—",
+      "rootTransliteration": "—",
+      "rootMeanings": [
+        "Özel ad; kök çözümlemesi kesin değildir"
+      ]
+    },
+    {
+      "arabic": "عَلِيمٌ",
+      "literalMeaning": "Her şeyi bilen",
+      "alternativeMeanings": [],
+      "rootArabic": "ع ل م",
+      "rootTransliteration": "ʿ-L-M",
+      "rootMeanings": [
+        "Bilmek, bilgi sahibi olmak",
+        "Belirti veya işaret olmak",
+        "İşaretlemek, tanımlamak"
+      ]
+    },
+    {
+      "arabic": "قَدِيرٌ",
+      "literalMeaning": "Gücü yeten, kudret sahibi",
+      "alternativeMeanings": [],
+      "rootArabic": "ق د ر",
+      "rootTransliteration": "Q-D-R",
+      "rootMeanings": [
+        "Ölçmek, miktarını belirlemek",
+        "Takdir etmek, hükme bağlamak",
+        "Gücü yetmek, kudret sahibi olmak",
+        "Daraltmak, sınırlamak"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏ ‏ ‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏ ‏",
+  "arabicEmlaey": "والله خلقكم ثم يتوفاكم ومنكم من يرد إلى أرذل العمر لكي لا يعلم بعد علم شيئا إن الله عليم قدير",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-29T22:02:09.577Z"
+}
