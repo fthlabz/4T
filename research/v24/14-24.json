@@ -1,0 +1,348 @@
+{
+  "reference": "14:24",
+  "translation": "Allah’ın nasıl bir örnek verdiğini görmedin mi? Güzel bir söz, kökü sağlam, dalı gökte olan güzel bir ağaç gibidir. Ağaç, Rabbinin izniyle her vakit meyvesini verir. Allah insanlara örnekleri, düşünüp öğüt alsınlar diye verir.",
+  "wordAnalysis": [
+    {
+      "arabic": "أَلَمْ",
+      "literalMeaning": "…medin mi? (soru ve olumsuzluk)",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "تَرَ",
+      "literalMeaning": "gördün",
+      "alternativeMeanings": [],
+      "rootArabic": "ر أ ي",
+      "rootTransliteration": "R-ʾ-Y",
+      "rootMeanings": [
+        "Görmek",
+        "Bakmak",
+        "Bir şeyi görüş veya kanaat olarak değerlendirmek"
+      ]
+    },
+    {
+      "arabic": "كَيْفَ",
+      "literalMeaning": "nasıl",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "ضَرَبَ",
+      "literalMeaning": "ortaya koydu, verdi",
+      "alternativeMeanings": [
+        "sundu"
+      ],
+      "rootArabic": "ض ر ب",
+      "rootTransliteration": "Ḍ-R-B",
+      "rootMeanings": [
+        "Vurmak, çarpmak",
+        "Örnek ortaya koymak",
+        "Yola çıkmak veya yol almak"
+      ]
+    },
+    {
+      "arabic": "اللَّهُ",
+      "literalMeaning": "Allah",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "مَثَلًا",
+      "literalMeaning": "bir örnek",
+      "alternativeMeanings": [
+        "bir temsil"
+      ],
+      "rootArabic": "م ث ل",
+      "rootTransliteration": "M-TH-L",
+      "rootMeanings": [
+        "Benzerlik, benzer olma",
+        "Eş veya benzer",
+        "Örnek, temsil",
+        "Biçim, görünüş"
+      ]
+    },
+    {
+      "arabic": "كَلِمَةٌ",
+      "literalMeaning": "bir söz",
+      "alternativeMeanings": [
+        "bir kelime"
+      ],
+      "rootArabic": "ك ل م",
+      "rootTransliteration": "K-L-M",
+      "rootMeanings": [
+        "Konuşmak, söz söylemek",
+        "Söz, ifade",
+        "Yaralamak"
+      ]
+    },
+    {
+      "arabic": "طَيِّبَةٌ",
+      "literalMeaning": "güzel, iyi",
+      "alternativeMeanings": [
+        "hoş, temiz"
+      ],
+      "rootArabic": "ط ي ب",
+      "rootTransliteration": "Ṭ-Y-B",
+      "rootMeanings": [
+        "İyi, güzel ve hoş olmak",
+        "Temiz, arı ve yararlı olmak",
+        "Güzel veya hoş hâle gelmek"
+      ]
+    },
+    {
+      "arabic": "كَشَجَرَةٍ",
+      "literalMeaning": "bir ağaç gibi",
+      "alternativeMeanings": [],
+      "rootArabic": "ش ج ر",
+      "rootTransliteration": "SH-J-R",
+      "rootMeanings": [
+        "Ağaç",
+        "Dallanmak, birbirine geçmek",
+        "Çatışmak, çekişmek"
+      ]
+    },
+    {
+      "arabic": "طَيِّبَةٍ",
+      "literalMeaning": "güzel, iyi",
+      "alternativeMeanings": [
+        "hoş, temiz"
+      ],
+      "rootArabic": "ط ي ب",
+      "rootTransliteration": "Ṭ-Y-B",
+      "rootMeanings": [
+        "İyi, güzel ve hoş olmak",
+        "Temiz, arı ve yararlı olmak",
+        "Güzel veya hoş hâle gelmek"
+      ]
+    },
+    {
+      "arabic": "أَصْلُهَا",
+      "literalMeaning": "onun kökü",
+      "alternativeMeanings": [
+        "onun temeli"
+      ],
+      "rootArabic": "أ ص ل",
+      "rootTransliteration": "ʾ-Ṣ-L",
+      "rootMeanings": [
+        "Kök, asıl",
+        "Temel, dayanak",
+        "Kaynak, başlangıç"
+      ]
+    },
+    {
+      "arabic": "ثَابِتٌ",
+      "literalMeaning": "sağlam, sabit",
+      "alternativeMeanings": [
+        "yerleşik"
+      ],
+      "rootArabic": "ث ب ت",
+      "rootTransliteration": "TH-B-T",
+      "rootMeanings": [
+        "Sabit ve sağlam olmak",
+        "Yerleşmek, kararlı durmak",
+        "Süreklilik göstermek"
+      ]
+    },
+    {
+      "arabic": "وَفَرْعُهَا",
+      "literalMeaning": "ve onun dalı",
+      "alternativeMeanings": [
+        "ve onun kolu"
+      ],
+      "rootArabic": "ف ر ع",
+      "rootTransliteration": "F-R-ʿ",
+      "rootMeanings": [
+        "Dal, kol",
+        "Dallanmak, ayrılmak",
+        "Bir şeyin üst veya ikincil kısmı"
+      ]
+    },
+    {
+      "arabic": "فِي",
+      "literalMeaning": "-de, içinde",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "السَّمَاءِ",
+      "literalMeaning": "gökte",
+      "alternativeMeanings": [
+        "gökyüzünde"
+      ],
+      "rootArabic": "س م و",
+      "rootTransliteration": "S-M-W",
+      "rootMeanings": [
+        "Yükselmek, yüksek olmak",
+        "Yükseklik, yücelik",
+        "Yükselme ve üstte bulunma"
+      ]
+    },
+    {
+      "arabic": "تُؤْتِي",
+      "literalMeaning": "verir",
+      "alternativeMeanings": [
+        "sunur"
+      ],
+      "rootArabic": "أ ت ي",
+      "rootTransliteration": "ʾ-T-Y",
+      "rootMeanings": [
+        "Gelmek",
+        "Bir yere ulaşmak",
+        "Getirmek, vermek veya meydana getirmek"
+      ]
+    },
+    {
+      "arabic": "أُكُلَهَا",
+      "literalMeaning": "onun meyvesini",
+      "alternativeMeanings": [
+        "onun ürününü"
+      ],
+      "rootArabic": "أ ك ل",
+      "rootTransliteration": "ʾ-K-L",
+      "rootMeanings": [
+        "Yemek, tüketmek",
+        "Yenen şey, yiyecek",
+        "Ürün veya meyve"
+      ]
+    },
+    {
+      "arabic": "كُلَّ",
+      "literalMeaning": "her",
+      "alternativeMeanings": [
+        "bütün"
+      ],
+      "rootArabic": "ك ل ل",
+      "rootTransliteration": "K-L-L",
+      "rootMeanings": [
+        "Bütün, tüm",
+        "Her bir, tamamı"
+      ]
+    },
+    {
+      "arabic": "حِينٍ",
+      "literalMeaning": "vakit",
+      "alternativeMeanings": [
+        "zaman, dönem"
+      ],
+      "rootArabic": "ح ي ن",
+      "rootTransliteration": "Ḥ-Y-N",
+      "rootMeanings": [
+        "Zaman, vakit",
+        "Belirlenmiş veya uygun zaman",
+        "Zamanı gelmek"
+      ]
+    },
+    {
+      "arabic": "بِإِذْنِ",
+      "literalMeaning": "izniyle",
+      "alternativeMeanings": [],
+      "rootArabic": "أ ذ ن",
+      "rootTransliteration": "ʾ-DH-N",
+      "rootMeanings": [
+        "İzin vermek",
+        "Bildirmek, duyurmak",
+        "Kulak ve işitme"
+      ]
+    },
+    {
+      "arabic": "رَبِّهَا",
+      "literalMeaning": "onun Rabbinin",
+      "alternativeMeanings": [],
+      "rootArabic": "ر ب ب",
+      "rootTransliteration": "R-B-B",
+      "rootMeanings": [
+        "Rab, sahip ve yönetici",
+        "Besleyip büyütmek",
+        "Gözetip geliştirmek"
+      ]
+    },
+    {
+      "arabic": "وَيَضْرِبُ",
+      "literalMeaning": "ve ortaya koyar",
+      "alternativeMeanings": [
+        "ve verir"
+      ],
+      "rootArabic": "ض ر ب",
+      "rootTransliteration": "Ḍ-R-B",
+      "rootMeanings": [
+        "Vurmak, çarpmak",
+        "Örnek ortaya koymak",
+        "Yola çıkmak veya yol almak"
+      ]
+    },
+    {
+      "arabic": "اللَّهُ",
+      "literalMeaning": "Allah",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الْأَمْثَالَ",
+      "literalMeaning": "örnekleri",
+      "alternativeMeanings": [
+        "temsilleri"
+      ],
+      "rootArabic": "م ث ل",
+      "rootTransliteration": "M-TH-L",
+      "rootMeanings": [
+        "Benzerlik, benzer olma",
+        "Eş veya benzer",
+        "Örnek, temsil",
+        "Biçim, görünüş"
+      ]
+    },
+    {
+      "arabic": "لِلنَّاسِ",
+      "literalMeaning": "insanlara",
+      "alternativeMeanings": [],
+      "rootArabic": "أ ن س",
+      "rootTransliteration": "ʾ-N-S",
+      "rootMeanings": [
+        "Yakınlık ve aşinalık",
+        "Ünsiyet kurmak, alışmak",
+        "İnsan, insan topluluğu",
+        "Algılamak veya fark etmek"
+      ]
+    },
+    {
+      "arabic": "لَعَلَّهُمْ",
+      "literalMeaning": "umulur ki onlar",
+      "alternativeMeanings": [
+        "belki onlar"
+      ],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يَتَذَكَّرُونَ",
+      "literalMeaning": "hatırlarlar",
+      "alternativeMeanings": [
+        "öğüt alırlar"
+      ],
+      "rootArabic": "ذ ك ر",
+      "rootTransliteration": "DH-K-R",
+      "rootMeanings": [
+        "Anmak, sözünü etmek",
+        "Hatırlamak, zihinde tutmak",
+        "Erkek olma, eril"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏ ‏‏ ‏‏‏ ‏‏‏ ‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏ ‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "ألم تر كيف ضرب الله مثلا كلمة طيبة كشجرة طيبة أصلها ثابت وفرعها في السماء",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-29T20:51:07.071Z"
+}
