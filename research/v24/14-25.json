@@ -1,0 +1,167 @@
+{
+  "reference": "14:25",
+  "translation": "(O ağaç), Rabbinin izniyle her vakit meyvesini verir. Allah, insanlar düşünüp öğüt alsınlar diye onlara misaller verir.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَتُؤْتِي",
+      "literalMeaning": "ve verir, ürün verir",
+      "alternativeMeanings": [
+        "meyve verir"
+      ],
+      "rootArabic": "أ ت ي",
+      "rootTransliteration": "ʾ-T-Y",
+      "rootMeanings": [
+        "Gelmek, ulaşmak",
+        "Getirmek",
+        "Meydana gelmek, gerçekleşmek"
+      ]
+    },
+    {
+      "arabic": "أُكُلَهَا",
+      "literalMeaning": "onun meyvesini, ürününü",
+      "alternativeMeanings": [
+        "onun yiyeceğini"
+      ],
+      "rootArabic": "أ ك ل",
+      "rootTransliteration": "ʾ-K-L",
+      "rootMeanings": [
+        "Yemek",
+        "Tüketmek",
+        "Yiyecek, besin",
+        "Ürün, meyve"
+      ]
+    },
+    {
+      "arabic": "كُلَّ",
+      "literalMeaning": "her, bütün",
+      "alternativeMeanings": [],
+      "rootArabic": "ك ل ل",
+      "rootTransliteration": "K-L-L",
+      "rootMeanings": [
+        "Bütün, tamam",
+        "Her biri, hepsi"
+      ]
+    },
+    {
+      "arabic": "حِينٍ",
+      "literalMeaning": "vakit, zaman",
+      "alternativeMeanings": [
+        "dönem"
+      ],
+      "rootArabic": "ح ي ن",
+      "rootTransliteration": "Ḥ-Y-N",
+      "rootMeanings": [
+        "Zaman, vakit",
+        "Bir sürenin veya olayın gelmesi, vaktin yetişmesi"
+      ]
+    },
+    {
+      "arabic": "بِإِذْنِ",
+      "literalMeaning": "izniyle",
+      "alternativeMeanings": [
+        "müsaadesiyle"
+      ],
+      "rootArabic": "أ ذ ن",
+      "rootTransliteration": "ʾ-Dh-N",
+      "rootMeanings": [
+        "İşitmek, dinlemek",
+        "İzin vermek, yetkilendirmek",
+        "Bildirmek, duyurmak"
+      ]
+    },
+    {
+      "arabic": "رَبِّهَا",
+      "literalMeaning": "onun Rabbi",
+      "alternativeMeanings": [],
+      "rootArabic": "ر ب ب",
+      "rootTransliteration": "R-B-B",
+      "rootMeanings": [
+        "Besleyip büyütmek, yetiştirmek",
+        "Gözetip yönetmek",
+        "Sahip olmak, efendilik etmek"
+      ]
+    },
+    {
+      "arabic": "وَيَضْرِبُ",
+      "literalMeaning": "ve ortaya koyar",
+      "alternativeMeanings": [
+        "ve verir, sunar"
+      ],
+      "rootArabic": "ض ر ب",
+      "rootTransliteration": "Ḍ-R-B",
+      "rootMeanings": [
+        "Vurmak",
+        "Bir benzetme veya örnek ortaya koymak",
+        "Bir şeyi belirlemek ya da uygulamak",
+        "Yolculuk etmek, yola çıkmak"
+      ]
+    },
+    {
+      "arabic": "اللَّهُ",
+      "literalMeaning": "Allah",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الْأَمْثَالَ",
+      "literalMeaning": "misalleri",
+      "alternativeMeanings": [
+        "örnekleri",
+        "benzetmeleri"
+      ],
+      "rootArabic": "م ث ل",
+      "rootTransliteration": "M-Th-L",
+      "rootMeanings": [
+        "Benzerlik, benzer olma",
+        "Eş, karşılık",
+        "Örnek, model",
+        "Benzetme, temsil"
+      ]
+    },
+    {
+      "arabic": "لِلنَّاسِ",
+      "literalMeaning": "insanlara",
+      "alternativeMeanings": [],
+      "rootArabic": "أ ن س",
+      "rootTransliteration": "ʾ-N-S",
+      "rootMeanings": [
+        "Yakınlık, ünsiyet",
+        "Sosyallik, insanlarla beraber olma",
+        "Fark etmek, algılamak"
+      ]
+    },
+    {
+      "arabic": "لَعَلَّهُمْ",
+      "literalMeaning": "umulur ki onlar",
+      "alternativeMeanings": [
+        "belki onlar"
+      ],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يَتَذَكَّرُونَ",
+      "literalMeaning": "hatırlarlar, düşünüp öğüt alırlar",
+      "alternativeMeanings": [
+        "ibret alırlar"
+      ],
+      "rootArabic": "ذ ك ر",
+      "rootTransliteration": "Dh-K-R",
+      "rootMeanings": [
+        "Hatırlamak, anmak",
+        "Sözünü etmek, zikretmek",
+        "Hatırlatmak, öğüt vermek",
+        "Anıp çağırmak"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏ ‏‏‏‏‏ ‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "تؤتي أكلها كل حين بإذن ربها ويضرب الله الأمثال للناس لعلهم يتذكرون",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-29T20:54:04.014Z"
+}
