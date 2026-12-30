@@ -305,6 +305,9 @@
     .home-premium:where(:not([hidden])){background-attachment:scroll}
     .home-premium .home-heading,.home-premium .home-logo,.home-premium .home-terms,.home-premium .home-actions,.home-premium .home-footer{ text-shadow:0 1px 5px rgba(0,0,0,.85)}
     .home-premium .home-field{background:rgba(8,9,12,.78);border-color:rgba(255,255,255,.3);box-shadow:0 5px 24px rgba(0,0,0,.42)}
+    .home-resume{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:10px 16px;border:1px solid rgba(200,163,95,.48);border-radius:18px;background:rgba(10,11,14,.78);color:#f0e6d4;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:0 5px 20px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer;touch-action:manipulation}
+    .home-resume[hidden]{display:none}
+    .home-resume span:first-child{font-size:20px;line-height:1;color:#c8a35f}
     .lexical-root{margin-top:10px;padding-top:9px;border-top:1px solid rgba(198,169,107,.18);font-size:14px;line-height:1.75;color:#cfc4af}
     .lexical-root-name{font-weight:650;color:#d8bd83}
     .lexical-root-label{margin-top:5px;color:#aaa294;font-size:13px}
@@ -342,6 +345,7 @@
           <span class="home-field-icon" aria-hidden="true">☷</span>
           <select id="surahPicker" aria-label="Sure seç"><option value="">Sureler</option></select>
         </div>
+        <button type="button" class="home-resume" id="homeResumeBookmark" hidden><span aria-hidden="true">↶</span><span>Okumaya Devam Et</span></button>
         <div class="home-footer-divider" aria-hidden="true"></div>
         <footer class="home-footer">
           <div>Kur’an’ın daha iyi anlaşılması için tasarlandı.</div>
@@ -370,7 +374,7 @@
   <script>
     const homeView=document.getElementById("homeView"),readerView=document.getElementById("readerView");
     const readerToolbar=document.getElementById("readerToolbar");
-    function showHome(){readerView.hidden=true;homeView.hidden=false;readerToolbar.hidden=true;field.value="";message.textContent="Ayet metni ve meal kaynağı yüklendi.";surahPicker.value="";window.scrollTo({top:0,behavior:"instant"});}
+    function showHome(){readerView.hidden=true;homeView.hidden=false;readerToolbar.hidden=true;field.value="";message.textContent="Ayet metni ve meal kaynağı yüklendi.";surahPicker.value="";updateHomeResumeButton();window.scrollTo({top:0,behavior:"instant"});}
     function showReader(){homeView.hidden=true;readerView.hidden=false;readerToolbar.hidden=false;window.scrollTo({top:0,behavior:"instant"});}
     const form=document.getElementById("search"),field=document.getElementById("reference"),message=document.getElementById("message"),result=document.getElementById("result");
     const heading=document.getElementById("heading"),content=document.getElementById("content"),readerTitle=document.getElementById("readerTitle");
@@ -392,12 +396,16 @@
     function visibleVerseCard(){const cards=[...document.querySelectorAll(".verse-card")];if(!cards.length)return null;return cards.find(card=>{const r=card.getBoundingClientRect();return r.top<=150&&r.bottom>150;})||cards.reduce((best,card)=>Math.abs(card.getBoundingClientRect().top-150)<Math.abs(best.getBoundingClientRect().top-150)?card:best,cards[0]);}
     function saveReaderBookmark(){const card=visibleVerseCard();if(!card)return;const ref=card.querySelector(".verse-ref")?.textContent?.trim();if(!ref)return;const rect=card.getBoundingClientRect();const bookmark={reference:ref,offset:Math.max(0,-rect.top),savedAt:Date.now()};try{localStorage.setItem("4t-reader-bookmark",JSON.stringify(bookmark));const btn=document.getElementById("setBookmark");btn.innerHTML="<span>✓</span><span>Kaydedildi</span>";setTimeout(()=>{btn.innerHTML="<span>⚑</span><span>Ayraç Ekle</span>";},1600);}catch{}}
     async function resumeReaderBookmark(){let bookmark;try{bookmark=JSON.parse(localStorage.getItem("4t-reader-bookmark")||"null");}catch{}if(!bookmark?.reference)return;const match=String(bookmark.reference).match(/^(\d+):(\d+)$/);if(!match)return;const surah=surahs.find(item=>item.number===Number(match[1]));if(!surah)return;await openSurah(surah);requestAnimationFrame(()=>{const card=[...document.querySelectorAll(".verse-card")].find(item=>item.querySelector(".verse-ref")?.textContent?.trim()===bookmark.reference);if(card)window.scrollTo({top:window.scrollY+card.getBoundingClientRect().top+Number(bookmark.offset||0),behavior:"instant"});});}
+    function updateHomeResumeButton(){const button=document.getElementById("homeResumeBookmark");if(!button)return;let bookmark=null;try{bookmark=JSON.parse(localStorage.getItem("4t-reader-bookmark")||"null");}catch{}button.hidden=!bookmark?.reference;}
+
     function changeReaderFont(delta){const y=window.scrollY;readerFontSize=Math.min(30,Math.max(16,readerFontSize+delta));document.documentElement.style.setProperty("--reader-size",readerFontSize+"px");document.getElementById("fontSizeValue").textContent=String(readerFontSize);try{localStorage.setItem("4t-reader-font-size",String(readerFontSize));}catch{}requestAnimationFrame(()=>window.scrollTo({top:y,behavior:"instant"}));}
     const fontToggle=document.getElementById("fontToggle"),fontPanel=document.getElementById("fontPanel");
     fontToggle.addEventListener("click",()=>{fontPanel.hidden=!fontPanel.hidden;fontToggle.setAttribute("aria-expanded",String(!fontPanel.hidden));});
     document.getElementById("readerHome").addEventListener("click",showHome);
     document.getElementById("setBookmark").addEventListener("click",saveReaderBookmark);
     document.getElementById("resumeBookmark").addEventListener("click",resumeReaderBookmark);
+    document.getElementById("homeResumeBookmark").addEventListener("click",resumeReaderBookmark);
+    updateHomeResumeButton();
     document.getElementById("fontDown").addEventListener("click",()=>changeReaderFont(-2));
     document.getElementById("fontUp").addEventListener("click",()=>changeReaderFont(2));
     document.getElementById("nextSurah").addEventListener("click",()=>{if(!currentSurahNumber)return;const next=surahs.find(item=>item.number===currentSurahNumber+1);if(next)openSurah(next);else{const label=document.querySelector("#nextSurah span:last-child");label.textContent="Son Sure";setTimeout(()=>label.textContent="Sonraki Sure",1400);}});
