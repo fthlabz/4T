@@ -1,0 +1,184 @@
+{
+  "reference": "17:29",
+  "translation": "Elini boynuna bağlanmış hâle getirme (cimrilik etme); onu da büsbütün açıp saçma; yoksa kınanmış ve eli boş kalmış (tükenmiş) olarak kalırsın.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "لَا",
+      "literalMeaning": "-me / -ma (yasaklama)",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "تَجْعَلْ",
+      "literalMeaning": "Yapma, hâle getirme",
+      "alternativeMeanings": [],
+      "rootArabic": "ج ع ل",
+      "rootTransliteration": "J-ʿ-L",
+      "rootMeanings": [
+        "Yapmak, meydana getirmek",
+        "Kılmak, hâle getirmek",
+        "Koymak, yerleştirmek"
+      ]
+    },
+    {
+      "arabic": "يَدَكَ",
+      "literalMeaning": "Elini",
+      "alternativeMeanings": [],
+      "rootArabic": "ي د",
+      "rootTransliteration": "Y-D",
+      "rootMeanings": [
+        "El",
+        "Güç, kudret",
+        "Lütuf, yardım"
+      ]
+    },
+    {
+      "arabic": "مَغْلُولَةً",
+      "literalMeaning": "Bağlanmış, bukağılanmış",
+      "alternativeMeanings": [
+        "Kısıtlanmış"
+      ],
+      "rootArabic": "غ ل ل",
+      "rootTransliteration": "Gh-L-L",
+      "rootMeanings": [
+        "Bağlamak, kısıtlamak",
+        "Gizlice almak, zimmete geçirmek",
+        "İçte taşınan kin veya düşmanlık"
+      ]
+    },
+    {
+      "arabic": "إِلَى",
+      "literalMeaning": "-e / -a, doğru",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "عُنُقِكَ",
+      "literalMeaning": "Boynuna",
+      "alternativeMeanings": [],
+      "rootArabic": "ع ن ق",
+      "rootTransliteration": "ʿ-N-Q",
+      "rootMeanings": [
+        "Boyun"
+      ]
+    },
+    {
+      "arabic": "وَ",
+      "literalMeaning": "Ve",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "لَا",
+      "literalMeaning": "-me / -ma (yasaklama)",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "تَبْسُطْهَا",
+      "literalMeaning": "Onu açma, uzatma",
+      "alternativeMeanings": [
+        "Onu saçıp savurma"
+      ],
+      "rootArabic": "ب س ط",
+      "rootTransliteration": "B-S-Ṭ",
+      "rootMeanings": [
+        "Yaymak, genişletmek",
+        "Açmak, uzatmak",
+        "Genişletmek, artırmak"
+      ]
+    },
+    {
+      "arabic": "كُلَّ",
+      "literalMeaning": "Bütün, tamamen",
+      "alternativeMeanings": [],
+      "rootArabic": "ك ل ل",
+      "rootTransliteration": "K-L-L",
+      "rootMeanings": [
+        "Bütün, tüm",
+        "Her biri, her"
+      ]
+    },
+    {
+      "arabic": "الْبَسْطِ",
+      "literalMeaning": "Açma, uzatma",
+      "alternativeMeanings": [
+        "Saçıp savurma"
+      ],
+      "rootArabic": "ب س ط",
+      "rootTransliteration": "B-S-Ṭ",
+      "rootMeanings": [
+        "Yaymak, genişletmek",
+        "Açmak, uzatmak",
+        "Genişletmek, artırmak"
+      ]
+    },
+    {
+      "arabic": "فَ",
+      "literalMeaning": "Böylece, bunun sonucunda",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "تَقْعُدَ",
+      "literalMeaning": "Kalırsın, oturup kalırsın",
+      "alternativeMeanings": [],
+      "rootArabic": "ق ع د",
+      "rootTransliteration": "Q-ʿ-D",
+      "rootMeanings": [
+        "Oturmak",
+        "Kalmak, yerleşmek",
+        "Geri durmak, bir işi yapmaktan alıkoyulmak"
+      ]
+    },
+    {
+      "arabic": "مَلُومًا",
+      "literalMeaning": "Kınanmış, ayıplanmış",
+      "alternativeMeanings": [],
+      "rootArabic": "ل و م",
+      "rootTransliteration": "L-W-M",
+      "rootMeanings": [
+        "Kınamak, ayıplamak",
+        "Sitem etmek, kusur bulmak"
+      ]
+    },
+    {
+      "arabic": "مَحْسُورًا",
+      "literalMeaning": "Tükenmiş, eli boş kalmış",
+      "alternativeMeanings": [
+        "Gücü kesilmiş"
+      ],
+      "rootArabic": "ح س ر",
+      "rootTransliteration": "Ḥ-S-R",
+      "rootMeanings": [
+        "Örtüyü kaldırmak, açığa çıkarmak",
+        "Yorup tüketmek, gücünü azaltmak",
+        "Üzüntü ve pişmanlık duymak"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏ ‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "ولا تجعل يدك مغلولة إلى عنقك ولا تبسطها كل البسط فتقعد ملوما محسورا",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-30T15:48:56.364Z"
+}
