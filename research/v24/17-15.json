@@ -1,0 +1,243 @@
+{
+  "reference": "17:15",
+  "translation": "Kim doğru yolu bulursa (hidayete ererse), ancak kendi lehine bulmuş olur; kim de saparsa, ancak kendi aleyhine sapar. Hiçbir yük taşıyan başkasının yükünü taşımaz. Biz bir elçi göndermedikçe azap edecek değildik.",
+  "wordAnalysis": [
+    {
+      "arabic": "مَنِ",
+      "literalMeaning": "Kim",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "اهْتَدَىٰ",
+      "literalMeaning": "Doğru yolu buldu, hidayete erdi",
+      "alternativeMeanings": [],
+      "rootArabic": "ه د ي",
+      "rootTransliteration": "H-D-Y",
+      "rootMeanings": [
+        "Yol göstermek, yönlendirmek",
+        "Yolu göstermek",
+        "Doğru yolu bulmak veya o yolu izlemek"
+      ]
+    },
+    {
+      "arabic": "فَإِنَّمَا",
+      "literalMeaning": "Öyleyse ancak, yalnızca",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يَهْتَدِي",
+      "literalMeaning": "Doğru yolu bulur, hidayete erer",
+      "alternativeMeanings": [],
+      "rootArabic": "ه د ي",
+      "rootTransliteration": "H-D-Y",
+      "rootMeanings": [
+        "Yol göstermek, yönlendirmek",
+        "Yolu göstermek",
+        "Doğru yolu bulmak veya o yolu izlemek"
+      ]
+    },
+    {
+      "arabic": "لِنَفْسِهِ",
+      "literalMeaning": "Kendi nefsi için, kendisi lehine",
+      "alternativeMeanings": [
+        "Kendi yararına"
+      ],
+      "rootArabic": "ن ف س",
+      "rootTransliteration": "N-F-S",
+      "rootMeanings": [
+        "Nefes alıp verme, soluk",
+        "Kişinin kendisi, nefsi",
+        "Kişi, can"
+      ]
+    },
+    {
+      "arabic": "وَمَن",
+      "literalMeaning": "Ve kim",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "ضَلَّ",
+      "literalMeaning": "Saptı, yolunu kaybetti",
+      "alternativeMeanings": [
+        "Yanıldı"
+      ],
+      "rootArabic": "ض ل ل",
+      "rootTransliteration": "Ḍ-L-L",
+      "rootMeanings": [
+        "Yolunu kaybetmek",
+        "Yoldan sapmak",
+        "Kaybolmak, şaşırmak"
+      ]
+    },
+    {
+      "arabic": "فَإِنَّمَا",
+      "literalMeaning": "Öyleyse ancak, yalnızca",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يَضِلُّ",
+      "literalMeaning": "Sapar, yolunu kaybeder",
+      "alternativeMeanings": [
+        "Yanılır"
+      ],
+      "rootArabic": "ض ل ل",
+      "rootTransliteration": "Ḍ-L-L",
+      "rootMeanings": [
+        "Yolunu kaybetmek",
+        "Yoldan sapmak",
+        "Kaybolmak, şaşırmak"
+      ]
+    },
+    {
+      "arabic": "عَلَيْهَا",
+      "literalMeaning": "Onun üzerine, onun aleyhine",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "وَلَا",
+      "literalMeaning": "Ve ...mez; ve ... değil",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "تَزِرُ",
+      "literalMeaning": "Yük taşır",
+      "alternativeMeanings": [],
+      "rootArabic": "و ز ر",
+      "rootTransliteration": "W-Z-R",
+      "rootMeanings": [
+        "Yük taşımak, yüklenmek",
+        "Yük, ağırlık",
+        "Sığınak, korunma yeri"
+      ]
+    },
+    {
+      "arabic": "وَازِرَةٌ",
+      "literalMeaning": "Yük taşıyan",
+      "alternativeMeanings": [],
+      "rootArabic": "و ز ر",
+      "rootTransliteration": "W-Z-R",
+      "rootMeanings": [
+        "Yük taşımak, yüklenmek",
+        "Yük, ağırlık",
+        "Sığınak, korunma yeri"
+      ]
+    },
+    {
+      "arabic": "وِزْرَ",
+      "literalMeaning": "Yükünü, günah yükünü",
+      "alternativeMeanings": [],
+      "rootArabic": "و ز ر",
+      "rootTransliteration": "W-Z-R",
+      "rootMeanings": [
+        "Yük taşımak, yüklenmek",
+        "Yük, ağırlık",
+        "Sığınak, korunma yeri"
+      ]
+    },
+    {
+      "arabic": "أُخْرَىٰ",
+      "literalMeaning": "Başka birinin, bir başkasının",
+      "alternativeMeanings": [],
+      "rootArabic": "أ خ ر",
+      "rootTransliteration": "ʾ-KH-R",
+      "rootMeanings": [
+        "Sonra gelmek, geride kalmak",
+        "Sonraki, daha sonra olan",
+        "Başka, öteki"
+      ]
+    },
+    {
+      "arabic": "وَمَا",
+      "literalMeaning": "Ve ... değil; ve ... olmadı",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "كُنَّا",
+      "literalMeaning": "Bizdik, biz ... idik",
+      "alternativeMeanings": [],
+      "rootArabic": "ك و ن",
+      "rootTransliteration": "K-W-N",
+      "rootMeanings": [
+        "Olmak, var olmak",
+        "Meydana gelmek, oluşmak"
+      ]
+    },
+    {
+      "arabic": "مُعَذِّبِينَ",
+      "literalMeaning": "Azap edenler, azap edecek olanlar",
+      "alternativeMeanings": [
+        "Cezalandıranlar"
+      ],
+      "rootArabic": "ع ذ ب",
+      "rootTransliteration": "ʿ-DH-B",
+      "rootMeanings": [
+        "Azap etmek, cezalandırmak",
+        "Tatlı veya hoş olmak",
+        "Tatlı, hoş ya da içilebilir su"
+      ]
+    },
+    {
+      "arabic": "حَتَّىٰ",
+      "literalMeaning": "-e kadar; -medikçe",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "نَبْعَثَ",
+      "literalMeaning": "Gönderelim, gönderinceye kadar",
+      "alternativeMeanings": [
+        "Görevlendirelim"
+      ],
+      "rootArabic": "ب ع ث",
+      "rootTransliteration": "B-ʿ-TH",
+      "rootMeanings": [
+        "Göndermek, yollamak",
+        "Uyandırmak, harekete geçirmek",
+        "Diriltmek, yeniden kaldırmak"
+      ]
+    },
+    {
+      "arabic": "رَسُولًا",
+      "literalMeaning": "Bir elçi",
+      "alternativeMeanings": [
+        "Bir gönderilmiş"
+      ],
+      "rootArabic": "ر س ل",
+      "rootTransliteration": "R-S-L",
+      "rootMeanings": [
+        "Göndermek, yollamak",
+        "Gönderilme, iletilme",
+        "Peş peşe veya akış hâlinde ilerlemek"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏ ‏‏‏‏‏ ‏‏ ‏‏‏‏ ‏‏‏‏ ‏",
+  "arabicEmlaey": "من اهتدى فإنما يهتدي لنفسه ومن ضل فإنما يضل عليها ولا تزر وازرة وزر أخرى وما كنا معذبين حتى نبعث رسولا",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-30T15:34:00.585Z"
+}
