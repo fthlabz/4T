@@ -1,0 +1,123 @@
+{
+  "reference": "17:41",
+  "translation": "Gerçekten, düşünüp öğüt almaları için bu Kur’an’da çeşitli biçimlerde açıklamalar yaptık; fakat bu, onların ancak yüz çevirmelerini (uzaklaşıp kaçınmalarını) artırıyor.",
+  "wordAnalysis": [
+    {
+      "arabic": "وَلَقَدْ",
+      "literalMeaning": "Ve gerçekten; elbette",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "صَرَّفْنَا",
+      "literalMeaning": "Çeşitli biçimlerde ortaya koyduk, açıkladık",
+      "alternativeMeanings": [
+        "Çeşitlendirdik"
+      ],
+      "rootArabic": "ص ر ف",
+      "rootTransliteration": "Ṣ-R-F",
+      "rootMeanings": [
+        "Çevirmek, yönünü değiştirmek",
+        "Uzaklaştırmak, başka yöne yöneltmek",
+        "Değiştirmek, dönüştürmek",
+        "Çeşitlendirmek, farklı biçimlerde sunmak",
+        "Dağıtmak, paylaştırmak",
+        "Yönetmek, tasarrufta bulunmak"
+      ]
+    },
+    {
+      "arabic": "فِي",
+      "literalMeaning": "İçinde, -de/-da",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "هَذَا",
+      "literalMeaning": "Bu",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "الْقُرْآنِ",
+      "literalMeaning": "Kur’an",
+      "alternativeMeanings": [],
+      "rootArabic": "ق ر أ",
+      "rootTransliteration": "Q-R-ʾ",
+      "rootMeanings": [
+        "Okumak",
+        "Tilavet etmek, sesli okumak"
+      ]
+    },
+    {
+      "arabic": "لِيَذَّكَّرُوا",
+      "literalMeaning": "Öğüt alsınlar, düşünüp hatırlasınlar diye",
+      "alternativeMeanings": [
+        "İbret alıp akıllarında tutsunlar diye"
+      ],
+      "rootArabic": "ذ ك ر",
+      "rootTransliteration": "Dh-K-R",
+      "rootMeanings": [
+        "Hatırlamak, anımsamak",
+        "Anmak, sözünü etmek",
+        "Zikretmek, dile getirmek",
+        "Dikkate almak, öğüt veya ibret almak"
+      ]
+    },
+    {
+      "arabic": "وَمَا",
+      "literalMeaning": "Ve ... değil; fakat ... ancak",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "يَزِيدُهُمْ",
+      "literalMeaning": "Onları artırır; onlarda artırır",
+      "alternativeMeanings": [],
+      "rootArabic": "ز ي د",
+      "rootTransliteration": "Z-Y-D",
+      "rootMeanings": [
+        "Artmak",
+        "Artırmak, eklemek",
+        "Büyümek, çoğalmak",
+        "Aşmak, fazlalaşmak"
+      ]
+    },
+    {
+      "arabic": "إِلَّا",
+      "literalMeaning": "Ancak, dışında",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "نُفُورًا",
+      "literalMeaning": "Yüz çevirme, uzaklaşma",
+      "alternativeMeanings": [
+        "Kaçınma, ürküp uzak durma"
+      ],
+      "rootArabic": "ن ف ر",
+      "rootTransliteration": "N-F-R",
+      "rootMeanings": [
+        "Ayrılmak, yola çıkmak",
+        "Kaçmak, geri çekilmek",
+        "Ürküp uzaklaşmak, kaçınmak",
+        "Topluca harekete geçmek veya sefere çıkmak"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏‏‏ ‏‏‏‏‏ ‏ ‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏‏‏‏‏ ‏‏‏ ‏‏‏‏‏‏ ‏‏ ‏‏‏‏‏‏ ‏",
+  "arabicEmlaey": "ولقد صرفنا في هذا القرآن ليذكروا وما يزيدهم إلا نفورا",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-31T20:44:39.395Z"
+}
