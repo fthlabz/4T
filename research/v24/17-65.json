@@ -1,0 +1,107 @@
+{
+  "reference": "17:65",
+  "translation": "Şüphesiz benim kullarım üzerinde senin hiçbir hâkimiyetin (nüfuzun) yoktur; Rabbin vekil (koruyucu, işleri üstlenen) olarak yeter.",
+  "wordAnalysis": [
+    {
+      "arabic": "إِنَّ",
+      "literalMeaning": "Şüphesiz; gerçekten",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "عِبَادِي",
+      "literalMeaning": "Benim kullarım",
+      "alternativeMeanings": [],
+      "rootArabic": "ع ب د",
+      "rootTransliteration": "ʿ-B-D",
+      "rootMeanings": [
+        "Hizmet etmek, kulluk etmek",
+        "Tapınmak, ibadet etmek",
+        "Bağımlı veya boyun eğmiş olmak"
+      ]
+    },
+    {
+      "arabic": "لَيْسَ",
+      "literalMeaning": "Değildir; yoktur",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "لَكَ",
+      "literalMeaning": "Senin için; sana ait",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "عَلَيْهِمْ",
+      "literalMeaning": "Onların üzerinde",
+      "alternativeMeanings": [],
+      "rootArabic": "",
+      "rootTransliteration": "",
+      "rootMeanings": []
+    },
+    {
+      "arabic": "سُلْطَانٌ",
+      "literalMeaning": "Yetki; hâkimiyet",
+      "alternativeMeanings": [
+        "Nüfuz"
+      ],
+      "rootArabic": "س ل ط",
+      "rootTransliteration": "S-L-Ṭ",
+      "rootMeanings": [
+        "Güçlü ve etkili olmak",
+        "Güç, yetki ve hâkimiyet",
+        "Delil veya kanıt"
+      ]
+    },
+    {
+      "arabic": "وَكَفَىٰ",
+      "literalMeaning": "Ve yeter",
+      "alternativeMeanings": [],
+      "rootArabic": "ك ف ي",
+      "rootTransliteration": "K-F-Y",
+      "rootMeanings": [
+        "Yeterli olmak",
+        "İhtiyacı karşılamak, kâfi gelmek"
+      ]
+    },
+    {
+      "arabic": "بِرَبِّكَ",
+      "literalMeaning": "Rabbin ile; Rabbin",
+      "alternativeMeanings": [],
+      "rootArabic": "ر ب ب",
+      "rootTransliteration": "R-B-B",
+      "rootMeanings": [
+        "Efendi, sahip ve otorite olmak",
+        "Gözetip yönetmek",
+        "Büyütüp yetiştirmek"
+      ]
+    },
+    {
+      "arabic": "وَكِيلًا",
+      "literalMeaning": "Vekil olarak; işleri üstlenen kimse olarak",
+      "alternativeMeanings": [
+        "Koruyucu olarak"
+      ],
+      "rootArabic": "و ك ل",
+      "rootTransliteration": "W-K-L",
+      "rootMeanings": [
+        "Bir işi veya sorumluluğu birine bırakmak",
+        "Güvenmek, dayanmak",
+        "Vekil veya işi üstlenen kimse"
+      ]
+    }
+  ],
+  "analysisSchemaVersion": "2026-12-23-v24",
+  "arabic": "‏‏ ‏‏‏‏‏ ‏‏ ‏‏ ‏‏‏‏‏ ‏‏‏‏‏ ‏‏‏ ‏‏‏‏ ‏‏‏‏ ‏",
+  "arabicEmlaey": "إن عبادي ليس لك عليهم سلطان وكفى بربك وكيلا",
+  "source": "KFGQPC Hafs Smart v0.8",
+  "sourceCommit": "25f2f8886d6ad0b47190f252d9d7fb1e296f3231",
+  "createdAt": "2026-12-31T21:58:41.834Z"
+}
